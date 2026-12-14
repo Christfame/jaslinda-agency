@@ -1,0 +1,52 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "atlas-pitch-deck",
+  "title": "Atlas Grid",
+  "subtitle": "Pitch deck & presentation design concept",
+  "type": "concept",
+  "featured": false,
+  "order": 15,
+  "departments": [
+    "creative-design-branding",
+    "seo-strategy"
+  ],
+  "services": [
+    "pitch-deck-design",
+    "infographic-design",
+    "market-research"
+  ],
+  "categories": [
+    "graphic-design"
+  ],
+  "summary": "A 14-slide investor deck concept for a fictional energy-storage start-up, with research-backed market slides and clear data visualisation.",
+  "objective": "Tell a fundable story in 14 slides: problem, insight, product, market, model, team, ask.",
+  "decisions": [
+    "One idea per slide, headline written as a full sentence.",
+    "Charts simplified to the single comparison that matters.",
+    "A grid system that lets the founders add slides without breaking layout.",
+    "All market figures cited on-slide with sources."
+  ],
+  "deliverables": [
+    "Narrative outline",
+    "14-slide deck",
+    "Editable master layouts",
+    "Chart templates"
+  ],
+  "tools": [
+    "Keynote",
+    "Figma",
+    "Google Slides"
+  ],
+  "art": {
+    "kind": "deck",
+    "bg": "#0F140F",
+    "fg": "#E9F0E3",
+    "accent": "#C6F432",
+    "muted": "#253025",
+    "headline": "Storage is the bottleneck.",
+    "sub": "Atlas Grid · Seed round"
+  }
+}

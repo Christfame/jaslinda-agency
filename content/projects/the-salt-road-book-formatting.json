@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "the-salt-road-book-formatting",
+  "title": "The Salt Road",
+  "subtitle": "Book interior & cover formatting sample",
+  "type": "sample",
+  "featured": true,
+  "order": 7,
+  "departments": [
+    "publishing-writing",
+    "creative-design-branding"
+  ],
+  "services": [
+    "book-formatting",
+    "amazon-kdp-formatting",
+    "book-cover-design"
+  ],
+  "categories": [
+    "book-publishing",
+    "graphic-design"
+  ],
+  "summary": "A formatting sample for an original literary novel excerpt: 5.5 × 8.5 in print interior, EPUB and a matching cover.",
+  "objective": "Show the typographic decisions that make a self-published book read like a traditionally published one.",
+  "decisions": [
+    "Body set in a classic book serif at 11.5/15 with justified text and hyphenation tuned to avoid rivers.",
+    "Chapter openings with a drop cap, small-caps lead-in and generous sink.",
+    "Running heads: author on verso, title on recto; none on chapter openers.",
+    "Margins calculated for page count, with a larger gutter for binding."
+  ],
+  "deliverables": [
+    "Print-ready PDF (KDP spec)",
+    "Reflowable EPUB",
+    "Cover front, spine and back",
+    "Formatting style sheet"
+  ],
+  "tools": [
+    "InDesign",
+    "Vellum",
+    "Amazon KDP"
+  ],
+  "art": {
+    "kind": "book",
+    "bg": "#E9E0CF",
+    "fg": "#22180F",
+    "accent": "#9C2B1E",
+    "muted": "#CFC0A5",
+    "headline": "The Salt Road",
+    "sub": "A novel"
+  }
+}

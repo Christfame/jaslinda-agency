@@ -1,0 +1,165 @@
+{
+  "slug": "ecommerce",
+  "number": "06",
+  "name": "E-commerce & Online Business",
+  "shortName": "E-commerce",
+  "tagline": "Stores that sell while you sleep.",
+  "intro": "Store builds, product content and commerce operations across Shopify, WooCommerce, Etsy and Amazon — designed around how customers actually buy.",
+  "theme": {
+    "bg": "#E6ECE4",
+    "fg": "#0F1A14",
+    "accent": "#1F6B4A"
+  },
+  "motif": "tiles",
+  "tools": [
+    "Shopify",
+    "WooCommerce",
+    "Etsy",
+    "Amazon Seller Central",
+    "Printful",
+    "Printify",
+    "Klaviyo",
+    "Judge.me"
+  ],
+  "problems": [
+    {
+      "title": "Browsers who never buy",
+      "body": "Weak product pages and friction at checkout lose sales you already paid to attract."
+    },
+    {
+      "title": "Listings that don't rank",
+      "body": "Marketplaces reward complete, keyword-aware listings with strong imagery."
+    },
+    {
+      "title": "Operations held together by hand",
+      "body": "Manual order handling and inventory updates don't scale."
+    }
+  ],
+  "deliverables": [
+    "Store architecture & navigation",
+    "Theme design and customisation",
+    "Product page templates",
+    "Product copy and imagery",
+    "Apps and integrations",
+    "Launch QA and analytics"
+  ],
+  "services": [
+    {
+      "slug": "shopify-store-development",
+      "name": "Shopify store development",
+      "summary": "New Shopify stores designed and built to launch ready to sell.",
+      "featured": true,
+      "whatItIs": "A complete Shopify store: structure, theme design, product setup, payments, shipping, apps and analytics — built so your team can run it confidently after launch.",
+      "problems": [
+        "You're launching and don't know where to start",
+        "Your current platform is holding sales back",
+        "Product pages don't convert",
+        "Store admin feels chaotic"
+      ],
+      "creates": [
+        "Store architecture and navigation",
+        "Custom theme design",
+        "Product and collection setup",
+        "Payments, shipping and tax configuration",
+        "Email capture and Klaviyo integration",
+        "Launch QA and training"
+      ]
+    },
+    {
+      "slug": "shopify-store-redesign",
+      "name": "Shopify store redesign",
+      "summary": "Refreshing an existing Shopify store's design and customer journey."
+    },
+    {
+      "slug": "shopify-theme-customization",
+      "name": "Shopify theme customization",
+      "summary": "Custom sections, templates and styling on top of your current theme."
+    },
+    {
+      "slug": "shopify-product-page-development",
+      "name": "Shopify product page development",
+      "summary": "Product pages built to answer questions and drive add-to-cart."
+    },
+    {
+      "slug": "shopify-seo",
+      "name": "Shopify SEO",
+      "summary": "Collections, products and technical settings optimised for search."
+    },
+    {
+      "slug": "woocommerce-development",
+      "name": "WooCommerce development",
+      "summary": "WordPress-based stores with custom checkout and plugin integration."
+    },
+    {
+      "slug": "etsy-shop-setup",
+      "name": "Etsy shop setup",
+      "summary": "Shop branding, listings, policies and SEO for Etsy sellers."
+    },
+    {
+      "slug": "amazon-product-listing-optimization",
+      "name": "Amazon product listing optimization",
+      "summary": "Titles, bullets, descriptions and images improved for Amazon search and conversion."
+    },
+    {
+      "slug": "print-on-demand-store-setup",
+      "name": "Print-on-demand store setup",
+      "summary": "Stores connected to Printful, Printify or similar with product mockups."
+    },
+    {
+      "slug": "dropshipping-store-development",
+      "name": "Dropshipping store development",
+      "summary": "Dropshipping stores with supplier integration and honest product pages."
+    },
+    {
+      "slug": "product-research",
+      "name": "Product research",
+      "summary": "Market and competitor research to validate product ideas."
+    },
+    {
+      "slug": "product-descriptions",
+      "name": "Product descriptions",
+      "summary": "Benefit-led product copy written for buyers and search."
+    },
+    {
+      "slug": "product-mockups",
+      "name": "Product mockups",
+      "summary": "Lifestyle and studio mockups for product pages and ads."
+    },
+    {
+      "slug": "product-image-optimization",
+      "name": "Product image optimization",
+      "summary": "Consistent, compressed, correctly sized product imagery."
+    },
+    {
+      "slug": "e-commerce-automation",
+      "name": "E-commerce automation",
+      "summary": "Automated order tagging, inventory alerts, reviews requests and reporting."
+    },
+    {
+      "slug": "shopping-cart-optimization",
+      "name": "Shopping cart optimization",
+      "summary": "Reducing friction in cart and checkout."
+    },
+    {
+      "slug": "conversion-optimization",
+      "name": "Conversion optimization",
+      "summary": "Testing and improving store pages to lift conversion."
+    },
+    {
+      "slug": "order-management-workflows",
+      "name": "Order management workflows",
+      "summary": "Order routing, fulfilment and customer updates streamlined."
+    },
+    {
+      "slug": "e-commerce-email-marketing",
+      "name": "E-commerce email marketing",
+      "summary": "Welcome, browse, cart and post-purchase flows for stores."
+    },
+    {
+      "slug": "online-store-maintenance",
+      "name": "Online store maintenance",
+      "summary": "Ongoing updates, app management and seasonal changes."
+    }
+  ],
+  "order": 6
+}

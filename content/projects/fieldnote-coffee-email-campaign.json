@@ -1,0 +1,54 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "fieldnote-coffee-email-campaign",
+  "title": "Fieldnote Coffee",
+  "subtitle": "Email marketing programme concept",
+  "type": "concept",
+  "featured": true,
+  "order": 6,
+  "departments": [
+    "digital-marketing",
+    "ecommerce"
+  ],
+  "services": [
+    "email-marketing",
+    "email-automation",
+    "klaviyo",
+    "email-campaign-design"
+  ],
+  "categories": [
+    "email-marketing"
+  ],
+  "summary": "A welcome series, subscription flow and seasonal campaign concept for a fictional specialty coffee roaster.",
+  "objective": "Design an email programme that teaches before it sells — turning first-time buyers into subscribers through brewing guidance and origin stories.",
+  "decisions": [
+    "A modular template system: header, story block, product block, brew-tip block — reusable across every send.",
+    "Welcome series of four emails over ten days: story, brew guide, origin, subscription offer.",
+    "Post-purchase flow timed to when a bag is likely running out.",
+    "Dark-mode safe colours and live text instead of image-only emails."
+  ],
+  "deliverables": [
+    "Programme map",
+    "Template system",
+    "4-email welcome series",
+    "Post-purchase and replenishment flows",
+    "Campaign calendar"
+  ],
+  "tools": [
+    "Klaviyo",
+    "Figma",
+    "Shopify"
+  ],
+  "art": {
+    "kind": "email",
+    "bg": "#EFE4D2",
+    "fg": "#2A1D14",
+    "accent": "#B5532B",
+    "muted": "#D9C6A8",
+    "headline": "Your first bag, brewed right",
+    "sub": "A 4-minute guide to the pour-over"
+  }
+}

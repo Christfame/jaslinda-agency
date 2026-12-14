@@ -1,0 +1,183 @@
+{
+  "slug": "creative-design-branding",
+  "number": "04",
+  "name": "Creative Design & Branding",
+  "shortName": "Design & Brand",
+  "tagline": "Identities with a point of view.",
+  "intro": "Brand systems, print and digital design that make businesses recognisable and consistent — from the logo to the last social template.",
+  "theme": {
+    "bg": "#EFE9DF",
+    "fg": "#0D0C0A",
+    "accent": "#F2471B"
+  },
+  "motif": "glyph",
+  "tools": [
+    "Illustrator",
+    "Photoshop",
+    "InDesign",
+    "Figma",
+    "Blender",
+    "Procreate",
+    "Canva (for client templates)"
+  ],
+  "problems": [
+    {
+      "title": "A brand nobody remembers",
+      "body": "Generic marks and inconsistent colours make a business forgettable."
+    },
+    {
+      "title": "Every asset looks different",
+      "body": "Without a system, each flyer, post and deck is reinvented — and the brand dilutes."
+    },
+    {
+      "title": "Design that doesn't communicate",
+      "body": "Pretty isn't enough. Design should make the message clearer, faster."
+    }
+  ],
+  "deliverables": [
+    "Brand strategy & creative direction",
+    "Logo suite and marks",
+    "Colour and typography system",
+    "Brand guidelines document",
+    "Templates for everyday use",
+    "Print-ready and web-ready files"
+  ],
+  "services": [
+    {
+      "slug": "logo-design",
+      "name": "Logo design",
+      "summary": "Distinctive logos and logo suites built from strategy, not trends."
+    },
+    {
+      "slug": "brand-identity-development",
+      "name": "Brand identity development",
+      "summary": "Complete visual identities: strategy, logo, colour, type, imagery and voice.",
+      "featured": true,
+      "whatItIs": "A brand identity is the full system that makes a business recognisable: its logo, colours, typography, imagery style, layouts and tone. We build it from a short strategy phase so every design decision has a reason.",
+      "problems": [
+        "Your brand looks inconsistent across channels",
+        "You've outgrown a DIY logo",
+        "Competitors look more established",
+        "New team members don't know how to apply the brand"
+      ],
+      "creates": [
+        "Brand positioning workshop",
+        "Logo system with variations",
+        "Colour, type and graphic language",
+        "Application mockups",
+        "Brand guidelines PDF and asset library"
+      ]
+    },
+    {
+      "slug": "brand-guidelines",
+      "name": "Brand guidelines",
+      "summary": "Clear rulebooks so anyone can apply your brand correctly."
+    },
+    {
+      "slug": "visual-identity-systems",
+      "name": "Visual identity systems",
+      "summary": "Graphic languages, patterns, icon sets and layout grids."
+    },
+    {
+      "slug": "business-card-design",
+      "name": "Business card design",
+      "summary": "Print-ready business cards with considered paper and finish recommendations."
+    },
+    {
+      "slug": "flyer-design",
+      "name": "Flyer design",
+      "summary": "Flyers that communicate in a glance — print and digital."
+    },
+    {
+      "slug": "poster-design",
+      "name": "Poster design",
+      "summary": "Posters for events, campaigns and art prints."
+    },
+    {
+      "slug": "brochure-design",
+      "name": "Brochure design",
+      "summary": "Multi-page brochures with strong editorial layout."
+    },
+    {
+      "slug": "packaging-design",
+      "name": "Packaging design",
+      "summary": "Packaging that stands out on shelf and in unboxing videos."
+    },
+    {
+      "slug": "label-design",
+      "name": "Label design",
+      "summary": "Product labels that meet print specs and regulatory space needs."
+    },
+    {
+      "slug": "social-media-graphics",
+      "name": "Social media graphics",
+      "summary": "On-brand graphics for posts, stories and carousels."
+    },
+    {
+      "slug": "social-media-templates",
+      "name": "Social media templates",
+      "summary": "Editable template systems so your team can publish consistently."
+    },
+    {
+      "slug": "presentation-design",
+      "name": "Presentation design",
+      "summary": "Keynote, PowerPoint and Google Slides designs that hold attention."
+    },
+    {
+      "slug": "pitch-deck-design",
+      "name": "Pitch deck design",
+      "summary": "Investor and sales decks with clear narrative and visual hierarchy."
+    },
+    {
+      "slug": "infographic-design",
+      "name": "Infographic design",
+      "summary": "Data and processes turned into readable visuals."
+    },
+    {
+      "slug": "book-cover-design",
+      "name": "Book cover design",
+      "summary": "Genre-aware covers for print and ebook, sized to platform specs."
+    },
+    {
+      "slug": "magazine-design",
+      "name": "Magazine design",
+      "summary": "Editorial layouts for magazines, zines and annual reports."
+    },
+    {
+      "slug": "catalog-design",
+      "name": "Catalog design",
+      "summary": "Product catalogues that are easy to browse and update."
+    },
+    {
+      "slug": "digital-illustrations",
+      "name": "Digital illustrations",
+      "summary": "Custom illustration for brands, editorial and products."
+    },
+    {
+      "slug": "youtube-thumbnail-design",
+      "name": "YouTube thumbnail design",
+      "summary": "Click-worthy thumbnails with strong composition and type."
+    },
+    {
+      "slug": "product-mockups",
+      "name": "Product mockups",
+      "summary": "Realistic mockups for presentations, stores and campaigns."
+    },
+    {
+      "slug": "3d-product-visualization",
+      "name": "3D product visualization",
+      "summary": "3D renders of products before or instead of photography."
+    },
+    {
+      "slug": "advertising-creatives",
+      "name": "Advertising creatives",
+      "summary": "Static and animated ad creatives sized for every placement."
+    },
+    {
+      "slug": "merchandise-design",
+      "name": "Merchandise design",
+      "summary": "Apparel, accessories and merch graphics ready for production."
+    }
+  ],
+  "order": 4
+}

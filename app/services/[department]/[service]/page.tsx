@@ -1,0 +1,174 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Motif from "@/components/art/Motif";
+import ProjectCard from "@/components/ui/ProjectCard";
+import FinalCTA from "@/components/ui/FinalCTA";
+import Magnetic from "@/components/motion/Magnetic";
+import Demo from "@/components/demos/Demo";
+import { getCategories, getDepartments, getService, getSite, projectsFor } from "@/lib/content";
+import { themeVars } from "@/lib/theme";
+
+export function generateStaticParams() {
+  return getDepartments().flatMap((d) => d.services.map((s) => ({ department: d.slug, service: s.slug })));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ department: string; service: string }> }): Promise<Metadata> {
+  const { department, service } = await params;
+  const r = getService(department, service);
+  return r ? { title: `${r.service.name} — ${r.department.shortName}`, description: r.service.summary } : {};
+}
+
+const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+export default async function ServicePage({ params }: { params: Promise<{ department: string; service: string }> }) {
+  const { department, service } = await params;
+  const r = getService(department, service);
+  if (!r) notFound();
+  const { department: d, service: s } = r;
+  const site = getSite();
+  const categories = getCategories();
+  const variant = hash(s.slug) % 3;
+  const examples = projectsFor({ department: d.slug, service: s.slug }).slice(0, 4);
+  const exact = examples.some((p) => p.services.includes(s.slug));
+  const idx = d.services.findIndex((x) => x.slug === s.slug);
+  const related = [...d.services.slice(idx + 1), ...d.services.slice(0, idx)].slice(0, 6);
+  const what = s.whatItIs ?? `${s.summary} It sits within our ${d.name} department, where ${d.intro.charAt(0).toLowerCase()}${d.intro.slice(1)}`;
+  const problems = s.problems ?? d.problems.map((p) => `${p.title} — ${p.body}`);
+  const creates = s.creates ?? d.deliverables;
+  const enquire = `/contact?service=${encodeURIComponent(s.name)}`;
+
+  const Title = <h1 data-split="load" data-delay="0.15" className={`display ${s.name.length > 28 ? "fs-xl" : "fs-xxl"}`}>{s.name}</h1>;
+
+  return (
+    <div style={themeVars(d.theme)}>
+      {/* Hero — three layout variants keep 245 pages from feeling identical */}
+      <section className="relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+8vh)]">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb" className="mono mb-10 flex flex-wrap gap-2 opacity-70">
+            <Link href="/services" className="ulink">Services</Link><span>/</span>
+            <Link href={`/services/${d.slug}`} className="ulink">{d.number} {d.shortName}</Link><span>/</span><span aria-current="page">{s.name}</span>
+          </nav>
+          {variant === 0 && (
+            <div className="grid grid-cols-12 items-end gap-6">
+              <div className="col-span-12 lg:col-span-9">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-3xl opacity-85">{s.summary}</p></div>
+              <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="col-span-6 col-start-7 h-auto w-full lg:col-span-3" />
+            </div>
+          )}
+          {variant === 1 && (
+            <div className="relative text-center">
+              <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="pointer-events-none absolute left-1/2 top-1/2 -z-0 h-[140%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-25" />
+              <div className="relative">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mx-auto mt-8 max-w-3xl opacity-85">{s.summary}</p></div>
+            </div>
+          )}
+          {variant === 2 && (
+            <div className="grid grid-cols-12 gap-6">
+              <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-[22px] md:col-span-5" style={{ background: d.theme.accent }}>
+                <Motif motif={d.motif} accent={d.theme.bg} fg={d.theme.bg} className="absolute inset-[10%]" />
+              </div>
+              <div className="col-span-12 flex flex-col justify-end md:col-span-7">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-2xl opacity-85">{s.summary}</p></div>
+            </div>
+          )}
+          <div className={`mt-10 flex flex-wrap gap-3 ${variant === 1 ? "justify-center" : ""}`}>
+            <Magnetic><Link href={enquire} className="btn btn-solid">Enquire about this service <span className="arrow">→</span></Link></Magnetic>
+            {s.demo && <Link href="#demo" className="btn btn-ghost">Try the demo</Link>}
+            <Link href={`/services/${d.slug}`} className="btn btn-ghost">More in {d.shortName}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* What it is */}
+      <section className="border-t border-current/15 py-[10vh]">
+        <div className="wrap grid grid-cols-12 gap-6">
+          <p className="mono col-span-12 md:col-span-3" style={{ color: d.theme.accent }}>What it is</p>
+          <p data-reveal="fade" className="serif col-span-12 text-[clamp(1.6rem,2.8vw,2.8rem)] leading-[1.12] md:col-span-9">{what}</p>
+        </div>
+      </section>
+
+      {/* Problems + creates */}
+      <section className="py-[8vh]">
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-14">
+          <div className="col-span-12 md:col-span-6">
+            <h2 className="display fs-l mb-8">Problems it solves</h2>
+            <ul className="space-y-0" data-stagger>
+              {problems.map((p, i) => (
+                <li key={p} className="flex gap-5 border-t border-current/15 py-5">
+                  <span className="mono pt-1" style={{ color: d.theme.accent }}>0{i + 1}</span><span className="text-lg">{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-span-12 md:col-span-6">
+            <div className="rounded-[22px] p-8 md:p-10" style={{ background: d.theme.accent, color: d.theme.bg }}>
+              <h2 className="display fs-l mb-8">What we create</h2>
+              <ul className="space-y-3" data-stagger>{creates.map((c) => <li key={c} className="flex items-baseline gap-3 text-lg"><span aria-hidden>✦</span>{c}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Demo */}
+      {s.demo && (
+        <section id="demo" className="scroll-mt-20 py-[8vh]">
+          <div className="wrap">
+            <p className="mono mb-4" style={{ color: d.theme.accent }}>Interactive demonstration</p>
+            <h2 data-split className="display fs-l mb-10">See it working.</h2>
+            <Demo kind={s.demo} />
+          </div>
+        </section>
+      )}
+
+      {/* Examples */}
+      <section className="py-[10vh]">
+        <div className="wrap">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 data-split className="display fs-l">{exact ? "Examples" : `Related work from ${d.shortName}`}</h2>
+            <p className="max-w-sm text-sm opacity-60">Concept projects and demonstrations are labelled. Client work is published with permission.</p>
+          </div>
+          {examples.length ? (
+            <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">{examples.map((p) => <ProjectCard key={p.slug} project={p} categoryLabel={categories.find((c) => c.slug === p.categories[0])?.label} />)}</div>
+          ) : (
+            <div className="rounded-[22px] border border-dashed border-current/30 p-10 md:p-14">
+              <p className="serif-i fs-m">Examples for {s.name.toLowerCase()} are being prepared.</p>
+              <p className="mt-3 max-w-xl opacity-70">Ask us for relevant samples when you enquire — we&apos;ll share what we can, and we never present concept work as client work.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="py-[10vh]">
+        <div className="wrap">
+          <h2 className="display fs-l mb-10">How a project runs</h2>
+          <ol className="grid gap-px overflow-hidden rounded-[20px] border border-current/15 bg-current/15 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+            {site.approach.map((st, i) => (
+              <li key={st.title} className="p-7" style={{ background: d.theme.bg }}>
+                <span className="mono" style={{ color: d.theme.accent }}>0{i + 1}</span>
+                <h3 className="mt-3 text-2xl font-semibold">{st.title}</h3>
+                <p className="mt-2 text-sm opacity-70">{st.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Related */}
+      <section className="py-[10vh]">
+        <div className="wrap">
+          <p className="mono mb-8" style={{ color: d.theme.accent }}>Related services in {d.shortName}</p>
+          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((x) => (
+              <li key={x.slug} className="border-t border-current/15">
+                <Link href={`/services/${d.slug}/${x.slug}`} className="group block py-5">
+                  <span className="text-lg font-semibold transition-transform duration-500 group-hover:translate-x-1">{x.name} <span style={{ color: d.theme.accent }}>→</span></span>
+                  <span className="mt-1 block text-sm opacity-60">{x.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <FinalCTA headline={`Need ${s.name.toLowerCase()}? Let's talk it through.`} button="Enquire now" service={s.name} />
+    </div>
+  );
+}

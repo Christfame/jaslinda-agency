@@ -1,0 +1,244 @@
+{
+  "slug": "web-design-technology",
+  "number": "01",
+  "name": "Web Design & Technology",
+  "shortName": "Web & Tech",
+  "tagline": "Websites engineered to be felt, found and used.",
+  "intro": "From a single high-converting landing page to complex web applications, we design and build digital products that load fast, read beautifully and do real work for the business behind them.",
+  "theme": {
+    "bg": "#0D0C0A",
+    "fg": "#EFE9DF",
+    "accent": "#F2471B"
+  },
+  "motif": "grid",
+  "tools": [
+    "Next.js",
+    "React",
+    "WordPress",
+    "Shopify",
+    "Webflow",
+    "Framer",
+    "Wix",
+    "Squarespace",
+    "Lovable",
+    "Figma",
+    "Stripe"
+  ],
+  "problems": [
+    {
+      "title": "A site that looks dated",
+      "body": "Visitors judge credibility in seconds. An outdated interface quietly sends them to competitors."
+    },
+    {
+      "title": "Traffic that never converts",
+      "body": "Unclear structure, weak calls to action and slow pages leak enquiries at every step."
+    },
+    {
+      "title": "A platform you can't manage",
+      "body": "If every text change needs a developer, the website stops keeping up with the business."
+    }
+  ],
+  "deliverables": [
+    "Information architecture & sitemap",
+    "UI design system in Figma",
+    "Responsive build on the right platform",
+    "CMS setup and editor training",
+    "On-page SEO foundations",
+    "Analytics and conversion tracking",
+    "Launch checklist and handover"
+  ],
+  "services": [
+    {
+      "slug": "website-design-and-development",
+      "name": "Website design and development",
+      "summary": "End-to-end website projects: strategy, UX, visual design, build and launch on the platform that suits you.",
+      "featured": true,
+      "demo": "responsive",
+      "whatItIs": "A complete website engagement. We start with your goals and audience, map the content, design a bespoke interface and build it on a platform chosen for how your team will actually use it — custom code, WordPress, Webflow, Shopify, Framer or similar.",
+      "problems": [
+        "Your current site doesn't reflect the quality of your work",
+        "Visitors can't find what they need quickly",
+        "You can't edit content without technical help",
+        "The site is slow or breaks on mobile"
+      ],
+      "creates": [
+        "Bespoke visual design — not a reskinned template",
+        "Mobile-first responsive layouts",
+        "Editable CMS-driven pages",
+        "Enquiry, booking or checkout flows",
+        "Performance and SEO foundations built in"
+      ]
+    },
+    {
+      "slug": "business-website-development",
+      "name": "Business website development",
+      "summary": "Professional websites for service businesses that need to look credible and generate enquiries."
+    },
+    {
+      "slug": "portfolio-website-development",
+      "name": "Portfolio website development",
+      "summary": "Image-led portfolio sites for creatives, studios and freelancers that let the work speak."
+    },
+    {
+      "slug": "corporate-website-development",
+      "name": "Corporate website development",
+      "summary": "Structured, multi-section sites for organisations with multiple teams, audiences and content owners."
+    },
+    {
+      "slug": "landing-page-design",
+      "name": "Landing page design",
+      "summary": "Focused single pages for campaigns, launches and ads — built around one clear action."
+    },
+    {
+      "slug": "website-redesign",
+      "name": "Website redesign",
+      "summary": "A considered rebuild of an existing site: keep what works, fix what doesn't, protect your SEO."
+    },
+    {
+      "slug": "website-optimization",
+      "name": "Website optimization",
+      "summary": "Audits and improvements to structure, copy, speed and calls to action on an existing site."
+    },
+    {
+      "slug": "wordpress-development",
+      "name": "WordPress development",
+      "summary": "Custom WordPress themes, block-editor builds and plugin configuration that stay maintainable."
+    },
+    {
+      "slug": "shopify-development",
+      "name": "Shopify development",
+      "summary": "Shopify theme builds and customisation for brands that sell online.",
+      "featured": true,
+      "whatItIs": "Design and development on Shopify — from a polished theme customisation to a bespoke Online Store 2.0 theme with custom sections your team can rearrange without code.",
+      "problems": [
+        "Your store looks like every other theme demo",
+        "Product pages don't answer buyers' questions",
+        "Apps are slowing the store down",
+        "Merchandising changes need a developer"
+      ],
+      "creates": [
+        "Custom Shopify theme sections",
+        "Product, collection and cart templates",
+        "App selection and integration",
+        "Speed and Core Web Vitals improvements",
+        "Editor documentation"
+      ]
+    },
+    {
+      "slug": "wix-development",
+      "name": "Wix development",
+      "summary": "Well-structured Wix sites for small businesses that want to self-manage."
+    },
+    {
+      "slug": "squarespace-development",
+      "name": "Squarespace development",
+      "summary": "Refined Squarespace builds with custom styling beyond the stock templates."
+    },
+    {
+      "slug": "webflow-development",
+      "name": "Webflow development",
+      "summary": "Webflow builds with clean class systems, CMS collections and interactions."
+    },
+    {
+      "slug": "framer-development",
+      "name": "Framer development",
+      "summary": "Fast, animated marketing sites built in Framer for teams that iterate often."
+    },
+    {
+      "slug": "lovable-development",
+      "name": "Lovable development",
+      "summary": "Rapid web app prototypes and MVPs built and refined with Lovable."
+    },
+    {
+      "slug": "e-commerce-website-development",
+      "name": "E-commerce website development",
+      "summary": "Online stores on Shopify, WooCommerce or custom stacks, designed to convert."
+    },
+    {
+      "slug": "saas-website-development",
+      "name": "SaaS website development",
+      "summary": "Marketing sites for software products: positioning, pricing, docs and sign-up flows."
+    },
+    {
+      "slug": "web-application-development",
+      "name": "Web application development",
+      "summary": "Custom web apps with authentication, dashboards and databases, built in modern frameworks."
+    },
+    {
+      "slug": "membership-websites",
+      "name": "Membership websites",
+      "summary": "Gated content, subscriptions and member areas with payment and access control."
+    },
+    {
+      "slug": "booking-websites",
+      "name": "Booking websites",
+      "summary": "Sites with real-time availability, appointment or reservation booking built in."
+    },
+    {
+      "slug": "directory-websites",
+      "name": "Directory websites",
+      "summary": "Searchable listing directories with filters, submissions and moderation."
+    },
+    {
+      "slug": "real-estate-websites",
+      "name": "Real estate websites",
+      "summary": "Property listings, search, agent profiles and enquiry routing for real estate businesses."
+    },
+    {
+      "slug": "restaurant-websites",
+      "name": "Restaurant websites",
+      "summary": "Menus, reservations, ordering links and atmosphere — designed for phones first."
+    },
+    {
+      "slug": "educational-websites",
+      "name": "Educational websites",
+      "summary": "Course catalogues, learning portals and school sites that are clear and accessible."
+    },
+    {
+      "slug": "nonprofit-websites",
+      "name": "Nonprofit websites",
+      "summary": "Mission-led sites with donations, campaigns and volunteer sign-up."
+    },
+    {
+      "slug": "ui-ux-design",
+      "name": "UI/UX design",
+      "summary": "Research, user flows, wireframes, prototypes and interface design in Figma."
+    },
+    {
+      "slug": "mobile-first-website-design",
+      "name": "Mobile-first website design",
+      "summary": "Layouts conceived for small screens first, then expanded for desktop."
+    },
+    {
+      "slug": "website-maintenance",
+      "name": "Website maintenance",
+      "summary": "Updates, backups, security monitoring and small content changes on a retainer."
+    },
+    {
+      "slug": "website-migration",
+      "name": "Website migration",
+      "summary": "Moving sites between platforms or hosts without losing content, rankings or data."
+    },
+    {
+      "slug": "website-speed-optimization",
+      "name": "Website speed optimization",
+      "summary": "Image, script, font and hosting improvements measured against Core Web Vitals."
+    },
+    {
+      "slug": "website-seo",
+      "name": "Website SEO",
+      "summary": "Technical and on-page SEO built into the site structure from day one."
+    },
+    {
+      "slug": "api-and-third-party-integrations",
+      "name": "API and third-party integrations",
+      "summary": "Connecting your site to CRMs, booking tools, payment providers and internal systems."
+    },
+    {
+      "slug": "payment-gateway-integration",
+      "name": "Payment gateway integration",
+      "summary": "Stripe, PayPal and regional payment providers integrated securely into checkouts."
+    }
+  ],
+  "order": 1
+}

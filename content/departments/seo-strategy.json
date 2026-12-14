@@ -1,0 +1,164 @@
+{
+  "slug": "seo-strategy",
+  "number": "10",
+  "name": "SEO, Research & Digital Strategy",
+  "shortName": "SEO & Strategy",
+  "tagline": "Be found. Know why. Decide better.",
+  "intro": "Search optimisation, research and strategy that turn guesswork into evidence — so your digital decisions have data behind them.",
+  "theme": {
+    "bg": "#0F140F",
+    "fg": "#E9F0E3",
+    "accent": "#C6F432"
+  },
+  "motif": "radar",
+  "tools": [
+    "Google Search Console",
+    "GA4",
+    "Ahrefs",
+    "Semrush",
+    "Screaming Frog",
+    "PageSpeed Insights",
+    "Looker Studio",
+    "Google Business Profile"
+  ],
+  "problems": [
+    {
+      "title": "Invisible in search",
+      "body": "If customers can't find you on Google, they find someone else."
+    },
+    {
+      "title": "Decisions without data",
+      "body": "Without research and analytics, strategy is opinion."
+    },
+    {
+      "title": "Technical issues holding you back",
+      "body": "Crawl errors, slow pages and poor structure suppress rankings quietly."
+    }
+  ],
+  "deliverables": [
+    "Technical audit",
+    "Keyword and competitor research",
+    "Prioritised action plan",
+    "On-page optimisation",
+    "Tracking setup",
+    "Monthly reporting"
+  ],
+  "services": [
+    {
+      "slug": "technical-seo",
+      "name": "Technical SEO",
+      "summary": "Crawlability, indexation, site structure, schema and Core Web Vitals.",
+      "featured": true,
+      "whatItIs": "Technical SEO makes sure search engines can crawl, render, understand and index your site efficiently. It covers site architecture, internal linking, canonicalisation, structured data, page speed and error handling.",
+      "problems": [
+        "Pages aren't being indexed",
+        "Duplicate or thin pages compete with each other",
+        "The site is slow on mobile",
+        "Search Console shows errors you don't understand"
+      ],
+      "creates": [
+        "Full technical audit",
+        "Prioritised fix list with effort estimates",
+        "Structured data implementation",
+        "Redirect and canonical strategy",
+        "Core Web Vitals improvements"
+      ]
+    },
+    {
+      "slug": "on-page-seo",
+      "name": "On-page SEO",
+      "summary": "Titles, headings, content and internal links optimised page by page."
+    },
+    {
+      "slug": "off-page-seo",
+      "name": "Off-page SEO",
+      "summary": "Ethical link earning, digital PR and citation building."
+    },
+    {
+      "slug": "local-seo",
+      "name": "Local SEO",
+      "summary": "Local rankings via Google Business Profile, citations and location pages."
+    },
+    {
+      "slug": "keyword-research",
+      "name": "Keyword research",
+      "summary": "Search demand mapped to intent, difficulty and business value."
+    },
+    {
+      "slug": "competitor-analysis",
+      "name": "Competitor analysis",
+      "summary": "What competitors rank for, how, and where the gaps are."
+    },
+    {
+      "slug": "website-audits",
+      "name": "Website audits",
+      "summary": "Comprehensive audits of SEO, UX, content and performance."
+    },
+    {
+      "slug": "google-business-profile-optimization",
+      "name": "Google Business Profile optimization",
+      "summary": "Complete, accurate profiles with categories, photos and posts."
+    },
+    {
+      "slug": "google-analytics-setup",
+      "name": "Google Analytics setup",
+      "summary": "GA4 properties, events and conversions configured correctly."
+    },
+    {
+      "slug": "google-search-console-setup",
+      "name": "Google Search Console setup",
+      "summary": "Verification, sitemaps and monitoring set up."
+    },
+    {
+      "slug": "backlink-research",
+      "name": "Backlink research",
+      "summary": "Analysing link profiles and identifying opportunities."
+    },
+    {
+      "slug": "market-research",
+      "name": "Market research",
+      "summary": "Market size, segments, trends and customer insights."
+    },
+    {
+      "slug": "business-research",
+      "name": "Business research",
+      "summary": "Company, supplier and industry research for decisions."
+    },
+    {
+      "slug": "lead-research",
+      "name": "Lead research",
+      "summary": "Qualified lead lists built from defined criteria."
+    },
+    {
+      "slug": "conversion-optimization",
+      "name": "Conversion optimization",
+      "summary": "Analysis and testing to turn more visitors into customers."
+    },
+    {
+      "slug": "website-performance-analysis",
+      "name": "Website performance analysis",
+      "summary": "Speed, engagement and funnel performance diagnosed."
+    },
+    {
+      "slug": "digital-strategy",
+      "name": "Digital strategy",
+      "summary": "A clear plan for channels, priorities and measurement."
+    },
+    {
+      "slug": "sales-funnel-strategy",
+      "name": "Sales funnel strategy",
+      "summary": "Mapping the journey from first touch to purchase."
+    },
+    {
+      "slug": "content-strategy",
+      "name": "Content strategy",
+      "summary": "Topics, formats and distribution planned around goals."
+    },
+    {
+      "slug": "search-visibility-improvements",
+      "name": "Search visibility improvements",
+      "summary": "Ongoing work to grow impressions, clicks and rankings."
+    }
+  ],
+  "order": 10
+}

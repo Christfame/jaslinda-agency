@@ -1,0 +1,53 @@
+{
+  "name": "Jaslinda Agency",
+  "motto": "Creative thinking. Digital execution. Endless possibilities.",
+  "description": "Jaslinda Agency is a multidisciplinary creative and technology agency for web design, AI automation, video, branding, marketing, e-commerce, publishing, hospitality, virtual assistance and SEO.",
+  "siteUrl": "https://jaslinda.agency",
+  "hero": {
+    "eyebrow": "Creative technology studio",
+    "headline": "Welcome to Jaslinda Agency.",
+    "statement": "Where creativity, technology and intelligent digital solutions come together to shape what comes next.",
+    "video": {
+      "src": "",
+      "srcMobile": "",
+      "poster": "",
+      "hasAudio": true,
+      "note": "Add the finished welcome film here (MP4/WebM). Until then, the homepage plays the interactive placeholder film."
+    }
+  },
+  "intro": {
+    "kicker": "One studio. Many disciplines.",
+    "statement": "Jaslinda Agency brings designers, developers, writers, editors, marketers, automation specialists and researchers into one collaborative team — so a brand, its website, its content and the systems behind them are made to work together.",
+    "body": "Most businesses juggle a web developer, a designer, a social media freelancer and someone who 'does the automations'. Nobody sees the whole picture. We built Jaslinda Agency to be that whole picture: specialists who share one brief, one design language and one standard of execution."
+  },
+  "approach": [
+    { "title": "Discover", "body": "We listen first: your goals, audience, constraints and what success looks like. We review what exists before proposing anything new." },
+    { "title": "Strategize", "body": "We turn findings into a plan — scope, priorities, the right platforms and the disciplines involved — and agree it with you in writing." },
+    { "title": "Create", "body": "Designers, writers and producers develop the creative direction, then the assets themselves, with review points you can respond to." },
+    { "title": "Develop", "body": "Developers and automation specialists build, integrate and connect — on staging environments you can click through." },
+    { "title": "Refine", "body": "We test on real devices, check accessibility and performance, proofread everything and act on your feedback." },
+    { "title": "Deliver", "body": "Launch, handover, documentation and training — plus an optional plan for ongoing support and growth." }
+  ],
+  "cta": {
+    "headline": "Have an idea? Let's make something remarkable.",
+    "button": "Start a project"
+  },
+  "contact": {
+    "email": "",
+    "phone": "",
+    "whatsapp": "",
+    "whatsappMessage": "Hello Jaslinda Agency, I'd like to talk about a project.",
+    "location": "",
+    "hours": "",
+    "responseNote": "We reply to every enquiry personally."
+  },
+  "socials": [
+    { "label": "Instagram", "url": "" },
+    { "label": "LinkedIn", "url": "" },
+    { "label": "TikTok", "url": "" },
+    { "label": "YouTube", "url": "" },
+    { "label": "Behance", "url": "" }
+  ],
+  "budgets": ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"],
+  "timelines": ["As soon as possible", "Within 1 month", "1 – 3 months", "3+ months", "Flexible"]
+}

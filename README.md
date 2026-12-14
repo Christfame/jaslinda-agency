@@ -1,0 +1,205 @@
+# Jaslinda Agency — website
+
+A multi-page creative-technology agency site: cinematic welcome film, ten department landing pages, 245 individual service pages, a filterable portfolio with case studies, a working AI lab, team directory, journal, and a real project-enquiry system — all driven by editable content files and a visual CMS.
+
+**Creative thinking. Digital execution. Endless possibilities.**
+
+---
+
+## Contents
+
+1. [Quick start](#quick-start)
+2. [What's real, what's placeholder](#whats-real-whats-placeholder)
+3. [Things you need to supply or configure](#things-you-need-to-supply-or-configure)
+4. [Content management (CMS)](#content-management-cms)
+5. [Replacing the welcome video](#replacing-the-welcome-video)
+6. [Adding your real websites to the portfolio](#adding-your-real-websites-to-the-portfolio)
+7. [Enquiry form & integrations](#enquiry-form--integrations)
+8. [Deploying](#deploying)
+9. [Architecture](#architecture)
+10. [Design system](#design-system)
+11. [Accessibility & performance](#accessibility--performance)
+
+---
+
+## Quick start
+
+Requires Node.js 20+.
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in what you have
+npm run dev                  # http://localhost:3000
+```
+
+Production build: `npm run build && npm start`. Type-check: `npm run typecheck`.
+
+---
+
+## What's real, what's placeholder
+
+Built to the brief's authenticity rules — nothing invented is presented as fact.
+
+| Area | Status |
+|---|---|
+| Site structure, design, animation, navigation, all pages | ✅ Complete |
+| 10 departments / 245 service pages | ✅ Complete, from `content/departments/*.json` |
+| Interactive demos (chatbot, automation workflow, AI UGC planner, YouTube pipeline, email preview, book formatter, listing before/after, responsive preview) | ✅ Working in the browser. Labelled as demos. The chatbot does keyword retrieval over the real service catalogue; it is **not** connected to an AI model (see below to add one). |
+| Enquiry form, newsletter | ✅ Working — **once a destination is configured** (see below). Until then they show an honest "not connected yet" message instead of pretending to send. |
+| Welcome video | ⏳ **Placeholder.** A real-time, code-rendered 8-scene film plays and is labelled "Placeholder film · final video pending". Upload the real film in the CMS and it swaps in automatically. |
+| Portfolio | ⏳ 15 **concept projects, demonstrations and samples**, each labelled as such, with a disclaimer that they are not client work. Your real client websites are added via the intake script below. |
+| Team | ⏳ No names, photos or bios were invented. The team page shows the ten specialist disciplines with "profiles coming soon" until real profiles are published in the CMS. |
+| Journal | ✅ 5 original, genuinely useful articles, credited to "Jaslinda Editorial". |
+| Contact details & social links | ⏳ Empty in `content/site.json` — anything left blank is hidden. |
+| Statistics on the homepage | Only factual counts (10 departments, 245 services). No client numbers, results or awards are claimed anywhere. |
+
+---
+
+## Things you need to supply or configure
+
+1. **Your website URLs** for the portfolio → run the intake script (below), then send them over or write the descriptions in the CMS.
+2. **The welcome film** (MP4/WebM, ideally a desktop cut ≤ 15 MB and an optional vertical mobile cut) + a poster image.
+3. **Team profiles**: name, role, department, photo, bio, specialisations, skills.
+4. **Contact details & socials**: email, phone, WhatsApp number (enables the floating WhatsApp button), location, social URLs.
+5. **An enquiry destination**: a Resend API key + inbox address, and/or a webhook URL.
+6. **A GitHub repository + hosting** (Vercel or Netlify recommended) — needed for the CMS to save edits.
+7. *(Optional)* Analytics ID, Mailchimp audience, an LLM API key if you want the chatbot to use a real model.
+
+---
+
+## Content management (CMS)
+
+All content lives in plain files under `content/` — nothing editorial is hard-coded in components:
+
+```
+content/
+  site.json              homepage hero & video, intro, approach steps, CTA, contact, socials, form options
+  categories.json        portfolio categories
+  departments/*.json     one file per department, including its services and service-page detail
+  projects/*.json        portfolio projects (client, concept, demonstration, sample)
+  team/*.json            team members (files starting with "_" are ignored; set "published": true to show)
+  journal/*.md           articles (Markdown with front-matter)
+public/uploads/          images, videos and files uploaded through the CMS
+```
+
+### The admin panel — `/admin`
+
+[Decap CMS](https://decapcms.org) (open source, free) provides a visual editor at `https://your-domain/admin`. Administrators can add/edit services and departments, add portfolio projects with images and video, manage team profiles, publish articles, change homepage copy, replace the welcome video, update contact details and social links, and add portfolio categories.
+
+**How saving works:** every save is committed to your GitHub repository and the host redeploys automatically — changes are live in roughly 1–2 minutes. Editors never touch code or run a build themselves. (If you later need instant, no-redeploy publishing, the same `content/` model can be moved to a hosted CMS such as Sanity or Payload; the components wouldn't change.)
+
+**One-time setup:**
+
+1. Push this project to a GitHub repository.
+2. In `public/admin/config.yml` set `backend.repo` to `your-user/your-repo`.
+3. Choose an authentication route:
+   - **Netlify hosting (simplest):** change the backend to `name: git-gateway`, enable *Identity* and *Git Gateway* in Netlify, and invite editors by email.
+   - **Vercel or elsewhere:** create a GitHub OAuth App and deploy a small OAuth proxy (e.g. [decap-proxy](https://github.com/sterlingwes/decap-proxy) on Cloudflare Workers, free), then set `backend.base_url` to it. Editors sign in with their GitHub accounts (they need write access to the repo).
+4. **Local editing without login:** run `npx decap-server` in one terminal and `npm run dev` in another, then open `http://localhost:3000/admin`.
+
+---
+
+## Replacing the welcome video
+
+In the CMS: **Site settings → Homepage, contact & socials → Homepage hero & welcome video**. Upload:
+
+- **Video (desktop)** — landscape MP4 (H.264) or WebM, 1920×1080, 20–60 s, ≤ 15 MB ideally.
+- **Video (mobile)** — optional vertical 1080×1920 cut, served to phones automatically.
+- **Poster image** — shown while the video loads.
+- Tick **Video has a soundtrack** if it has audio (enables the unmute button).
+
+The hero then plays the real film with play/pause, mute/unmute, a scrub bar, "skip film", responsive sources and a poster. It starts muted (browsers block autoplay with sound). Leave the video empty to return to the placeholder film. For large files, host the video on a CDN (Cloudflare Stream, Mux, Bunny) and paste the URL instead of uploading.
+
+---
+
+## Adding your real websites to the portfolio
+
+```bash
+npm i -D playwright && npx playwright install chromium    # first time only
+# list your URLs one per line in scripts/sites.txt, then:
+npm run capture
+# or pass them directly:
+npm run capture -- https://site-one.com https://site-two.com
+```
+
+For each site the script visits it, dismisses common cookie banners, captures **desktop, mobile and full-page screenshots** into `public/uploads/work/`, detects the platform (Shopify, WordPress, Wix, Webflow, Squarespace…), and scaffolds `content/projects/<domain>.json` as a **client project** linked to the live URL.
+
+The scaffold deliberately has `TODO` description fields and `featured: false`: someone who has actually reviewed the site writes the summary, objective, creative decisions and deliverables (in the CMS or the JSON), then sets it to featured. Client projects automatically sort to the front of the portfolio and get a distinct "Client project" badge. **Results** are only displayed for client projects, and should only ever contain verified outcomes.
+
+---
+
+## Enquiry form & integrations
+
+`/contact` collects name, email, company, **multiple services/departments** (pre-filled when arriving from a service or department page), description, budget, timeline and an optional attachment (PDF, image, DOC/DOCX, TXT, ZIP; ≤ 5 MB). It validates on both client and server, includes a honeypot and a per-IP rate limit, and shows clear confirmation and error states.
+
+Delivery (`app/api/enquiry/route.ts`) — configure one or both:
+
+| Destination | Variables | Notes |
+|---|---|---|
+| Email via [Resend](https://resend.com) | `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` | Formatted email with the attachment; reply-to is the visitor. Verify your sending domain in Resend. |
+| Webhook | `ENQUIRY_WEBHOOK_URL` | JSON POST (attachment as base64). Point it at Make.com / Zapier / n8n to also log to a sheet, CRM or Slack. |
+
+If neither is set the API returns 503 and the form tells the visitor online enquiries aren't connected yet — it never fakes success.
+
+| Integration | How |
+|---|---|
+| **WhatsApp** | Set `contact.whatsapp` in the CMS → floating button + contact-page link with a pre-filled message. |
+| **Newsletter** | `MAILCHIMP_API_KEY` + `MAILCHIMP_AUDIENCE_ID` (double opt-in), or `NEWSLETTER_WEBHOOK_URL` (e.g. Klaviyo via Zapier). |
+| **Analytics** | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` or `NEXT_PUBLIC_GA_ID`. Vercel Speed Insights can be enabled in the Vercel dashboard for performance monitoring. |
+| **Real AI chatbot** | The demo UI (`components/demos/ChatDemo.tsx`) is ready to call an API route. Add an LLM provider key and a `/api/chat` route that answers from the same service catalogue; keep the human hand-off. |
+| **Rate limiting** | The built-in limiter is per server instance. For strict limits on serverless hosting, add Upstash Redis. |
+
+---
+
+## Deploying
+
+**Vercel (recommended):** import the GitHub repo → framework is detected → add the environment variables from `.env.example` → deploy. Add your domain under *Settings → Domains* and set `NEXT_PUBLIC_SITE_URL`.
+
+**Netlify:** works the same with the Next.js runtime; switch the CMS backend to `git-gateway` for the simplest editor login.
+
+The site is statically generated (≈ 294 pages) with two server routes (`/api/enquiry`, `/api/newsletter`). `sitemap.xml` and `robots.txt` are generated automatically.
+
+---
+
+## Architecture
+
+- **Next.js 15 (App Router) + React 19 + TypeScript**, statically generated from `content/`.
+- **Tailwind CSS v4** with design tokens in `app/globals.css`.
+- **GSAP + ScrollTrigger** for scroll storytelling (split-text reveals, clip-path image reveals, parallax, pinned horizontal showcase, sticky process timeline), **Lenis** for smooth scrolling.
+- **Three.js** (lazy-loaded) for the interactive shader "orb" on the homepage and AI lab — pauses off-screen.
+- Canvas 2D for the placeholder welcome film.
+
+```
+app/                         routes (home, about, services/[department]/[service], work/[slug],
+                             ai-innovation, team/[slug], journal/[slug], contact, api/*)
+components/motion/           MotionProvider (smooth scroll, reveals, page transitions), Cursor, Magnetic, Loader
+components/layout/           Header + full-screen menu, Footer, Newsletter, WhatsApp
+components/home/             HeroFilm (+ filmScenes), DepartmentIndex, HorizontalWork, Approach
+components/art/              Motif (generative department artwork), ProjectArt (art-directed project visuals)
+components/demos/            the eight interactive demos
+components/ui/               cards, grids, search, enquiry form, Orb, CTA
+lib/                         content loaders, types, delivery (email/webhook), motion helpers
+public/admin/                Decap CMS
+scripts/capture-sites.mjs    portfolio intake
+```
+
+**Animation conventions** (usable on any element, no extra code):
+`data-split` (word-by-word rise on scroll; `data-split="load"` on page load), `data-reveal="fade"`, `data-reveal="clip"` (image unmask), `data-parallax="12"`, `data-stagger` (children cascade in), `data-cursor="Label"` (custom cursor label).
+
+---
+
+## Design system
+
+- **Environments:** *Ink* `#0D0C0A` and *Paper* `#EFE9DF` — the site alternates between night and day sections.
+- **Brand signal:** *Vermilion* `#F2471B`. *Cobalt* `#2B3BFF` is reserved for rare technology accents.
+- **Departments** each carry their own sub-palette (bg / fg / accent) and generative motif, editable in the CMS — e.g. AI uses deep navy + signal mint, Travel uses lagoon + sand, Publishing uses paper + oxblood.
+- **Type:** Archivo (variable width axis — expanded for display, condensed for marquees), Instrument Serif (editorial italics), JetBrains Mono (labels).
+
+---
+
+## Accessibility & performance
+
+- `prefers-reduced-motion` disables smooth scroll, the loader, page curtains and scroll animation; content appears immediately and the film starts paused.
+- Keyboard-navigable menu (Escape closes), skip link, visible focus states, ARIA on filters, tabs, sliders and live regions.
+- The custom cursor only activates on fine pointers; magnetic effects are desktop-only; touch gets native swipe rails and expandable rows instead of hover previews.
+- Static generation, self-hosted fonts via `next/font`, Three.js code-split and lazy-loaded, canvases and WebGL pause when off-screen, lazy-loaded images. Homepage first-load JS ≈ 180 kB.

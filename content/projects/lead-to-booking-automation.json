@@ -1,0 +1,56 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "lead-to-booking-automation",
+  "title": "Lead-to-Booking Engine",
+  "subtitle": "AI automation workflow demonstration",
+  "type": "demonstration",
+  "featured": true,
+  "order": 8,
+  "departments": [
+    "ai-automation",
+    "virtual-assistance"
+  ],
+  "services": [
+    "ai-workflow-automation",
+    "crm-automation",
+    "ai-appointment-booking",
+    "make-com-automation"
+  ],
+  "categories": [
+    "ai-automation"
+  ],
+  "summary": "A working blueprint for turning website enquiries into qualified, booked calls — with AI classification, CRM updates and human approval.",
+  "objective": "Demonstrate a realistic automation that removes manual steps without removing human judgement.",
+  "decisions": [
+    "AI classifies each enquiry by service and urgency, and extracts budget and timeline into structured fields.",
+    "High-intent leads get an instant personalised reply with a booking link; others get a helpful resource.",
+    "Every AI-drafted message above a set value waits for human approval.",
+    "Errors notify a Slack channel and retry, so nothing fails silently."
+  ],
+  "deliverables": [
+    "Process map",
+    "Make.com scenario blueprint",
+    "Prompt and classification spec",
+    "CRM field mapping",
+    "Runbook"
+  ],
+  "tools": [
+    "Make.com",
+    "OpenAI API",
+    "HubSpot",
+    "Calendly",
+    "Slack"
+  ],
+  "art": {
+    "kind": "workflow",
+    "bg": "#0A0F1C",
+    "fg": "#E7ECF5",
+    "accent": "#7CF2C4",
+    "muted": "#1C2540",
+    "headline": "Enquiry → Booked call",
+    "sub": "6 steps · 1 human approval"
+  }
+}

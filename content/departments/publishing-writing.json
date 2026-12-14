@@ -1,0 +1,195 @@
+{
+  "slug": "publishing-writing",
+  "number": "07",
+  "name": "Publishing, Writing & Author Services",
+  "shortName": "Publishing & Writing",
+  "tagline": "Words, carefully made.",
+  "intro": "Writing, editing, formatting and publishing support for authors and businesses — from a first manuscript to a launch-ready book, and from website copy to proposals.",
+  "theme": {
+    "bg": "#F3ECDD",
+    "fg": "#1C1410",
+    "accent": "#9C2B1E"
+  },
+  "motif": "pages",
+  "tools": [
+    "Microsoft Word",
+    "Google Docs",
+    "Vellum",
+    "Adobe InDesign",
+    "Atticus",
+    "Amazon KDP",
+    "IngramSpark",
+    "Grammarly"
+  ],
+  "problems": [
+    {
+      "title": "A manuscript stuck in draft",
+      "body": "Many books stall between writing and publishing. Structure and editing get them moving."
+    },
+    {
+      "title": "Self-published but looks it",
+      "body": "Formatting and covers signal quality before a reader reads a word."
+    },
+    {
+      "title": "Copy that doesn't persuade",
+      "body": "Websites and proposals often describe instead of convince."
+    }
+  ],
+  "deliverables": [
+    "Editorial assessment",
+    "Edited manuscript with tracked changes",
+    "Print and ebook interior files",
+    "Cover files to platform spec",
+    "Metadata and book description",
+    "Publishing checklist"
+  ],
+  "services": [
+    {
+      "slug": "ghostwriting",
+      "name": "Ghostwriting",
+      "summary": "Books, articles and thought-leadership written in your voice, credited to you."
+    },
+    {
+      "slug": "book-writing",
+      "name": "Book writing",
+      "summary": "Collaborative book writing from outline to final draft."
+    },
+    {
+      "slug": "e-book-writing",
+      "name": "E-book writing",
+      "summary": "Lead-magnet and commercial ebooks, researched and written."
+    },
+    {
+      "slug": "manuscript-editing",
+      "name": "Manuscript editing",
+      "summary": "Comprehensive editing to strengthen clarity, flow and consistency."
+    },
+    {
+      "slug": "developmental-editing",
+      "name": "Developmental editing",
+      "summary": "Big-picture feedback on structure, pacing, character and argument."
+    },
+    {
+      "slug": "copy-editing",
+      "name": "Copy editing",
+      "summary": "Line-level corrections for grammar, consistency and style."
+    },
+    {
+      "slug": "proofreading",
+      "name": "Proofreading",
+      "summary": "A final careful pass for typos and formatting errors."
+    },
+    {
+      "slug": "beta-reading",
+      "name": "Beta reading",
+      "summary": "Honest reader feedback before you publish."
+    },
+    {
+      "slug": "book-formatting",
+      "name": "Book formatting",
+      "summary": "Professional print and ebook interiors with considered typography.",
+      "featured": true,
+      "demo": "book",
+      "whatItIs": "Book formatting (or interior design) turns a manuscript into a print-ready PDF and a reflowable ebook. It covers trim size, margins, fonts, chapter openings, headers, scene breaks and front and back matter — the details readers notice when they're wrong.",
+      "problems": [
+        "Your interior looks like a Word document",
+        "KDP keeps rejecting your files",
+        "The ebook breaks on some devices",
+        "Chapter openings and spacing are inconsistent"
+      ],
+      "creates": [
+        "Print-ready PDF at your chosen trim size",
+        "EPUB file for ebook stores",
+        "Front and back matter layout",
+        "Chapter opening and scene-break design",
+        "Platform validation for KDP and IngramSpark"
+      ]
+    },
+    {
+      "slug": "amazon-kdp-formatting",
+      "name": "Amazon KDP formatting",
+      "summary": "Interiors and covers prepared to Amazon KDP's specifications."
+    },
+    {
+      "slug": "kdp-publishing-assistance",
+      "name": "KDP publishing assistance",
+      "summary": "Guidance through KDP account setup, metadata, pricing and upload."
+    },
+    {
+      "slug": "book-cover-design",
+      "name": "Book cover design",
+      "summary": "Genre-appropriate covers for ebook, paperback and hardcover."
+    },
+    {
+      "slug": "book-descriptions",
+      "name": "Book descriptions",
+      "summary": "Back-cover and online descriptions that make readers click 'buy'."
+    },
+    {
+      "slug": "author-website-development",
+      "name": "Author website development",
+      "summary": "Author sites with books, newsletter sign-up and media kit."
+    },
+    {
+      "slug": "author-branding",
+      "name": "Author branding",
+      "summary": "Visual identity and positioning for authors across books and channels."
+    },
+    {
+      "slug": "book-trailers",
+      "name": "Book trailers",
+      "summary": "Short video trailers for launches and social media."
+    },
+    {
+      "slug": "book-marketing",
+      "name": "Book marketing",
+      "summary": "Launch plans, ARC outreach, ads and newsletter strategy."
+    },
+    {
+      "slug": "audiobook-production-coordination",
+      "name": "Audiobook production coordination",
+      "summary": "Coordinating narrators, producers and distribution."
+    },
+    {
+      "slug": "blog-writing",
+      "name": "Blog writing",
+      "summary": "Researched, SEO-aware blog articles in your brand voice."
+    },
+    {
+      "slug": "website-copywriting",
+      "name": "Website copywriting",
+      "summary": "Clear, persuasive website copy structured for skimming and search."
+    },
+    {
+      "slug": "seo-content-writing",
+      "name": "SEO content writing",
+      "summary": "Content planned around search intent and keyword research."
+    },
+    {
+      "slug": "business-proposal-writing",
+      "name": "Business proposal writing",
+      "summary": "Proposals and tenders that are structured, specific and persuasive."
+    },
+    {
+      "slug": "resume-writing",
+      "name": "Resume writing",
+      "summary": "Clear, achievement-focused resumes tailored to target roles."
+    },
+    {
+      "slug": "cover-letter-writing",
+      "name": "Cover letter writing",
+      "summary": "Tailored cover letters that connect experience to the role."
+    },
+    {
+      "slug": "document-preparation",
+      "name": "Document preparation",
+      "summary": "Reports, manuals and documents formatted professionally."
+    },
+    {
+      "slug": "manuscript-organization",
+      "name": "Manuscript organization",
+      "summary": "Restructuring notes and drafts into a workable manuscript."
+    }
+  ],
+  "order": 7
+}

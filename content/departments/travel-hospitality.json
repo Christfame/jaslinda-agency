@@ -1,0 +1,166 @@
+{
+  "slug": "travel-hospitality",
+  "number": "08",
+  "name": "Travel, Airbnb & Hospitality",
+  "shortName": "Travel & Hospitality",
+  "tagline": "Make the stay irresistible before it begins.",
+  "intro": "Listing content, booking websites, guest communication and promotion for hosts, tour operators, hotels and travel agencies.",
+  "theme": {
+    "bg": "#0E2A2B",
+    "fg": "#F1EADB",
+    "accent": "#F4C06A"
+  },
+  "motif": "contours",
+  "tools": [
+    "Airbnb",
+    "Vrbo",
+    "Booking.com",
+    "Viator",
+    "GetYourGuide",
+    "Tripadvisor",
+    "Hospitable",
+    "Lodgify",
+    "FareHarbor"
+  ],
+  "problems": [
+    {
+      "title": "Listings that blend in",
+      "body": "Weak photos order, generic titles and thin descriptions make great places look average."
+    },
+    {
+      "title": "Dependence on OTA fees",
+      "body": "Without a direct-booking site, every reservation carries a platform commission."
+    },
+    {
+      "title": "Guest messaging overload",
+      "body": "Check-in details, questions and reviews requests eat hours every week."
+    }
+  ],
+  "deliverables": [
+    "Listing audit and recommendations",
+    "Rewritten titles and descriptions",
+    "Photo sequencing and captions",
+    "Direct booking website",
+    "Guest messaging templates and automation",
+    "Promotional content"
+  ],
+  "services": [
+    {
+      "slug": "airbnb-listing-creation",
+      "name": "Airbnb listing creation",
+      "summary": "New listings set up completely: copy, photo order, amenities, house rules and pricing settings."
+    },
+    {
+      "slug": "airbnb-listing-optimization",
+      "name": "Airbnb listing optimization",
+      "summary": "Improving an existing listing's title, photos, description and settings for visibility and appeal.",
+      "featured": true,
+      "demo": "listing",
+      "whatItIs": "A structured review and rewrite of a short-term rental listing: title, photo sequence and captions, description, amenities, house rules and settings. The aim is a listing that is accurate, complete and compelling. No one can guarantee rankings or bookings — platforms decide placement — but a stronger listing gives guests better reasons to choose you.",
+      "problems": [
+        "Your listing looks like every other one nearby",
+        "Photos are out of order or uncaptioned",
+        "Guests ask questions the listing should answer",
+        "Amenities and settings are incomplete"
+      ],
+      "creates": [
+        "Listing audit with prioritised fixes",
+        "New title options and rewritten description",
+        "Photo sequence and caption plan",
+        "Amenity and settings checklist",
+        "Guest message templates"
+      ]
+    },
+    {
+      "slug": "airbnb-co-hosting-support",
+      "name": "Airbnb co-hosting support",
+      "summary": "Remote support with messaging, calendars and listing upkeep."
+    },
+    {
+      "slug": "short-term-rental-management-support",
+      "name": "Short-term rental management support",
+      "summary": "Operational systems for hosts managing multiple properties."
+    },
+    {
+      "slug": "vacation-rental-website-development",
+      "name": "Vacation rental website development",
+      "summary": "Direct-booking websites for rental properties."
+    },
+    {
+      "slug": "booking-system-integration",
+      "name": "Booking system integration",
+      "summary": "Connecting availability, payments and channel managers to your site."
+    },
+    {
+      "slug": "property-listing-management",
+      "name": "Property listing management",
+      "summary": "Keeping listings accurate and consistent across platforms."
+    },
+    {
+      "slug": "guest-communication-automation",
+      "name": "Guest communication automation",
+      "summary": "Automated, personalised messages from booking to review."
+    },
+    {
+      "slug": "travel-agency-website-development",
+      "name": "Travel agency website development",
+      "summary": "Websites for travel agencies with trips, enquiries and itineraries."
+    },
+    {
+      "slug": "tour-operator-website-development",
+      "name": "Tour operator website development",
+      "summary": "Tour sites with schedules, booking and reviews integration."
+    },
+    {
+      "slug": "hotel-website-development",
+      "name": "Hotel website development",
+      "summary": "Boutique hotel sites with room pages and booking engine integration."
+    },
+    {
+      "slug": "viator-listing-optimization",
+      "name": "Viator listing optimization",
+      "summary": "Improved tour listings for Viator: titles, inclusions, itineraries and photos."
+    },
+    {
+      "slug": "getyourguide-listing-optimization",
+      "name": "GetYourGuide listing optimization",
+      "summary": "Clearer, more complete GetYourGuide product pages."
+    },
+    {
+      "slug": "tripadvisor-listing-optimization",
+      "name": "Tripadvisor listing optimization",
+      "summary": "Profile completeness, photos and review response guidance."
+    },
+    {
+      "slug": "ota-content-management",
+      "name": "OTA content management",
+      "summary": "Consistent content across online travel agencies."
+    },
+    {
+      "slug": "tour-description-writing",
+      "name": "Tour description writing",
+      "summary": "Vivid, accurate tour descriptions that answer guest questions."
+    },
+    {
+      "slug": "travel-itinerary-design",
+      "name": "Travel itinerary design",
+      "summary": "Beautifully designed day-by-day itineraries for clients."
+    },
+    {
+      "slug": "hospitality-social-media-management",
+      "name": "Hospitality social media management",
+      "summary": "Social content for hotels, rentals and tours."
+    },
+    {
+      "slug": "travel-promotional-videos",
+      "name": "Travel promotional videos",
+      "summary": "Destination and property videos for social and websites."
+    },
+    {
+      "slug": "booking-and-enquiry-workflow-optimization",
+      "name": "Booking and enquiry workflow optimization",
+      "summary": "Faster, clearer routes from enquiry to confirmed booking."
+    }
+  ],
+  "order": 8
+}

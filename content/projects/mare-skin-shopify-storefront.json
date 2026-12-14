@@ -1,0 +1,55 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "mare-skin-shopify-storefront",
+  "title": "Maré Skin",
+  "subtitle": "Shopify storefront for a mineral skincare line",
+  "type": "concept",
+  "featured": true,
+  "order": 1,
+  "departments": [
+    "ecommerce",
+    "web-design-technology"
+  ],
+  "services": [
+    "shopify-store-development",
+    "shopify-product-page-development",
+    "product-descriptions"
+  ],
+  "categories": [
+    "ecommerce",
+    "website-design"
+  ],
+  "summary": "A calm, tactile Shopify storefront concept for a fictional mineral skincare brand, built around ingredient transparency and ritual.",
+  "objective": "Design a storefront where a first-time visitor understands each product's purpose within ten seconds, and the routine-builder replaces the need for a skin quiz.",
+  "decisions": [
+    "A sea-glass palette and generous whitespace signal clinical calm rather than glossy beauty.",
+    "Product pages lead with 'what it does' in one line, then ingredients with plain-language explanations.",
+    "A routine builder bundles AM/PM steps, replacing an overwhelming collection grid.",
+    "Custom Online Store 2.0 sections so merchandisers can rearrange pages without code."
+  ],
+  "deliverables": [
+    "Store architecture",
+    "Homepage, collection, product and cart templates",
+    "Routine-builder section",
+    "Product copy framework",
+    "Mobile-first checkout review"
+  ],
+  "tools": [
+    "Shopify",
+    "Liquid",
+    "Figma",
+    "Klaviyo"
+  ],
+  "art": {
+    "kind": "store",
+    "bg": "#DCE7E3",
+    "fg": "#1C2B29",
+    "accent": "#C46A4A",
+    "muted": "#AFC6C0",
+    "headline": "Mineral rituals",
+    "sub": "Skincare from the shoreline"
+  }
+}

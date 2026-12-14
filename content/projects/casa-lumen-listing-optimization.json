@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "casa-lumen-listing-optimization",
+  "title": "Casa Lumen",
+  "subtitle": "Short-term rental listing optimisation demonstration",
+  "type": "demonstration",
+  "featured": true,
+  "order": 3,
+  "departments": [
+    "travel-hospitality"
+  ],
+  "services": [
+    "airbnb-listing-optimization",
+    "airbnb-listing-creation",
+    "guest-communication-automation"
+  ],
+  "categories": [
+    "airbnb-travel",
+    "writing-editing"
+  ],
+  "summary": "A before-and-after demonstration of how a fictional city apartment listing can be restructured: title, photo sequence, description and guest messaging.",
+  "objective": "Show, step by step, what a listing optimisation changes — and why — using an invented property so nothing is overstated.",
+  "decisions": [
+    "Title rewritten to lead with the most distinctive feature rather than generic adjectives.",
+    "Photo order follows a guest's walk-through: hero view, living space, bedroom, bathroom, details, neighbourhood.",
+    "Description split into scannable sections: the space, sleeping arrangements, access, neighbourhood.",
+    "Message templates for booking confirmation, check-in, mid-stay and review request."
+  ],
+  "deliverables": [
+    "Listing audit",
+    "Title options",
+    "Rewritten description",
+    "Photo sequence plan",
+    "Guest message templates"
+  ],
+  "tools": [
+    "Airbnb host tools",
+    "Google Docs",
+    "Hospitable"
+  ],
+  "art": {
+    "kind": "listing",
+    "bg": "#F1EADB",
+    "fg": "#1D1A16",
+    "accent": "#E0663A",
+    "muted": "#D8CDB8",
+    "headline": "Sunlit loft above the old tram line",
+    "sub": "Entire loft · 2 guests · 1 bedroom"
+  }
+}

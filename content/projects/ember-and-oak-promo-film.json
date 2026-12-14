@@ -1,0 +1,52 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "ember-and-oak-promo-film",
+  "title": "Ember & Oak",
+  "subtitle": "Restaurant promotional video concept",
+  "type": "concept",
+  "featured": false,
+  "order": 13,
+  "departments": [
+    "video-production"
+  ],
+  "services": [
+    "promotional-videos",
+    "cinematic-video-editing",
+    "instagram-reels"
+  ],
+  "categories": [
+    "video-production",
+    "ai-video"
+  ],
+  "summary": "An edit plan and storyboard for a 45-second promotional film for a fictional wood-fire restaurant, with vertical cut-downs.",
+  "objective": "Capture warmth and craft in under a minute, then repurpose the same shoot into a month of Reels.",
+  "decisions": [
+    "Sound-led edit: the crackle of the fire as the opening beat.",
+    "Warm, low-key grade built around firelight.",
+    "Shot list designed for both 16:9 and 9:16 framing on the same day.",
+    "Text kept to three lines — the food carries the story."
+  ],
+  "deliverables": [
+    "Creative treatment",
+    "Storyboard",
+    "Shot list",
+    "Edit plan and cut-down map"
+  ],
+  "tools": [
+    "DaVinci Resolve",
+    "Premiere Pro",
+    "Frame.io"
+  ],
+  "art": {
+    "kind": "film",
+    "bg": "#140B09",
+    "fg": "#F3E9E1",
+    "accent": "#FF8A3D",
+    "muted": "#3A2018",
+    "headline": "Fire. Patience. Bread.",
+    "sub": "Promo film · 0:45 · 16:9 + 9:16"
+  }
+}

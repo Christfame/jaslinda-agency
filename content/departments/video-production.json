@@ -1,0 +1,200 @@
+{
+  "slug": "video-production",
+  "number": "03",
+  "name": "Video Production & Digital Media",
+  "shortName": "Video & Media",
+  "tagline": "Stories cut for the scroll and the big screen.",
+  "intro": "Editing, animation and channel production for brands and creators — from 9-second hooks to long-form YouTube, with AI tools woven in where they make the work faster or better.",
+  "theme": {
+    "bg": "#130B09",
+    "fg": "#F3E9E1",
+    "accent": "#FF8A3D"
+  },
+  "motif": "film",
+  "tools": [
+    "Premiere Pro",
+    "After Effects",
+    "DaVinci Resolve",
+    "CapCut",
+    "Blender",
+    "Runway",
+    "Descript",
+    "Frame.io"
+  ],
+  "problems": [
+    {
+      "title": "Footage that never gets edited",
+      "body": "Raw files pile up. Without an editing pipeline, good material never reaches an audience."
+    },
+    {
+      "title": "Videos that lose viewers early",
+      "body": "Weak openings and slow pacing kill retention in the first three seconds."
+    },
+    {
+      "title": "Inconsistent publishing",
+      "body": "Channels grow on consistency. One-off videos rarely build momentum."
+    }
+  ],
+  "deliverables": [
+    "Creative brief & script",
+    "Storyboard or edit plan",
+    "Edited master files",
+    "Platform cut-downs and aspect ratios",
+    "Captions and subtitles",
+    "Thumbnail and cover frames"
+  ],
+  "services": [
+    {
+      "slug": "ai-video-creation",
+      "name": "AI video creation",
+      "summary": "Video produced with generative AI footage, AI voice and professional editing."
+    },
+    {
+      "slug": "ai-ugc-advertisements",
+      "name": "AI UGC advertisements",
+      "summary": "UGC-style ads made with AI presenters, edited for paid social performance."
+    },
+    {
+      "slug": "youtube-video-editing",
+      "name": "YouTube video editing",
+      "summary": "Long-form YouTube edits with pacing, graphics and retention-focused structure."
+    },
+    {
+      "slug": "youtube-shorts",
+      "name": "YouTube Shorts",
+      "summary": "Vertical Shorts cut for hooks, loops and fast-paced storytelling."
+    },
+    {
+      "slug": "tiktok-videos",
+      "name": "TikTok videos",
+      "summary": "Native-feeling TikTok edits with trends, captions and sound design."
+    },
+    {
+      "slug": "instagram-reels",
+      "name": "Instagram Reels",
+      "summary": "Reels designed for brand consistency and discovery."
+    },
+    {
+      "slug": "promotional-videos",
+      "name": "Promotional videos",
+      "summary": "Brand and campaign films that explain what you do and why it matters."
+    },
+    {
+      "slug": "product-advertisements",
+      "name": "Product advertisements",
+      "summary": "Product-focused ads with clear benefits, demos and calls to action."
+    },
+    {
+      "slug": "explainer-videos",
+      "name": "Explainer videos",
+      "summary": "Animated or live-action explainers that make complex offers simple."
+    },
+    {
+      "slug": "motion-graphics",
+      "name": "Motion graphics",
+      "summary": "Animated typography, data, icons and brand elements."
+    },
+    {
+      "slug": "2d-animation",
+      "name": "2D animation",
+      "summary": "Character and illustrative 2D animation for stories and explainers."
+    },
+    {
+      "slug": "3d-animation",
+      "name": "3D animation",
+      "summary": "3D product renders, environments and animated sequences."
+    },
+    {
+      "slug": "logo-animation",
+      "name": "Logo animation",
+      "summary": "Animated logo stings for intros, outros and social."
+    },
+    {
+      "slug": "podcast-editing",
+      "name": "Podcast editing",
+      "summary": "Clean audio and video podcast edits with levelling and noise reduction."
+    },
+    {
+      "slug": "podcast-clipping",
+      "name": "Podcast clipping",
+      "summary": "Turning long episodes into captioned short clips for social."
+    },
+    {
+      "slug": "video-repurposing",
+      "name": "Video repurposing",
+      "summary": "One long video turned into a library of shorts, posts and quotes."
+    },
+    {
+      "slug": "faceless-youtube-videos",
+      "name": "Faceless YouTube videos",
+      "summary": "Narrated, research-driven videos built with stock, motion and AI visuals."
+    },
+    {
+      "slug": "youtube-automation",
+      "name": "YouTube automation",
+      "summary": "A production system for running a YouTube channel: research, scripts, voice, edit, thumbnails and publishing.",
+      "featured": true,
+      "demo": "channel",
+      "whatItIs": "'YouTube automation' means running a channel with a repeatable production pipeline rather than a single creator doing everything. We set up the system — topic research, scripting, voiceover, editing, thumbnails and scheduling — and can operate it with you. It is a production model, not a shortcut: channels still need a strong niche and quality content to grow.",
+      "problems": [
+        "You have a channel idea but no production capacity",
+        "Uploads are irregular and quality varies",
+        "You don't know which topics will perform",
+        "Thumbnails and titles are an afterthought"
+      ],
+      "creates": [
+        "Niche and competitor research",
+        "Content calendar and topic bank",
+        "Scripts, voiceover and edits",
+        "Thumbnail and title packages",
+        "Upload, metadata and scheduling workflow"
+      ]
+    },
+    {
+      "slug": "youtube-channel-setup",
+      "name": "YouTube channel setup",
+      "summary": "Channel branding, banners, playlists, descriptions and settings done properly."
+    },
+    {
+      "slug": "youtube-thumbnail-design",
+      "name": "YouTube thumbnail design",
+      "summary": "High-contrast, readable thumbnails designed to be clicked."
+    },
+    {
+      "slug": "video-captions-and-subtitles",
+      "name": "Video captions and subtitles",
+      "summary": "Accurate captions and translated subtitles for accessibility and reach."
+    },
+    {
+      "slug": "cinematic-video-editing",
+      "name": "Cinematic video editing",
+      "summary": "Colour-graded, sound-designed edits with a film-like finish."
+    },
+    {
+      "slug": "real-estate-promotional-videos",
+      "name": "Real estate promotional videos",
+      "summary": "Property tours and listing films that sell the space and the lifestyle."
+    },
+    {
+      "slug": "travel-promotional-videos",
+      "name": "Travel promotional videos",
+      "summary": "Destination and experience films for travel brands and hosts."
+    },
+    {
+      "slug": "product-demonstration-videos",
+      "name": "Product demonstration videos",
+      "summary": "Clear walkthroughs that show a product working."
+    },
+    {
+      "slug": "ai-image-to-video-production",
+      "name": "AI image-to-video production",
+      "summary": "Still images brought to life as animated video with AI tools."
+    },
+    {
+      "slug": "video-storytelling",
+      "name": "Video storytelling",
+      "summary": "Narrative development and editing for brand stories and documentaries."
+    }
+  ],
+  "order": 3
+}

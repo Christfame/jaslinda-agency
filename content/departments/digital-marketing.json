@@ -1,0 +1,201 @@
+{
+  "slug": "digital-marketing",
+  "number": "05",
+  "name": "Digital Marketing & Growth",
+  "shortName": "Marketing & Growth",
+  "tagline": "Attention, earned and measured.",
+  "intro": "Social, paid and email marketing run as a connected system — strategy first, then content, campaigns and analytics that show what's working.",
+  "theme": {
+    "bg": "#F6EEE6",
+    "fg": "#16110F",
+    "accent": "#E23B6B"
+  },
+  "motif": "orbit",
+  "tools": [
+    "Meta Ads Manager",
+    "Google Ads",
+    "Klaviyo",
+    "Mailchimp",
+    "HubSpot",
+    "Later",
+    "Metricool",
+    "GA4",
+    "Looker Studio"
+  ],
+  "problems": [
+    {
+      "title": "Posting without a plan",
+      "body": "Activity isn't strategy. Without clear goals, content drifts and results stay flat."
+    },
+    {
+      "title": "Ad spend with no clear return",
+      "body": "Campaigns launched without tracking or testing burn budget quietly."
+    },
+    {
+      "title": "An email list that's ignored",
+      "body": "Your list is an owned channel. Most businesses barely use it."
+    }
+  ],
+  "deliverables": [
+    "Channel strategy and goals",
+    "Content pillars and calendar",
+    "Campaign setup and creative",
+    "Tracking and attribution setup",
+    "Monthly reporting",
+    "Test-and-learn roadmap"
+  ],
+  "services": [
+    {
+      "slug": "social-media-marketing",
+      "name": "Social media marketing",
+      "summary": "Strategy, content and community across the platforms your audience uses."
+    },
+    {
+      "slug": "social-media-management",
+      "name": "Social media management",
+      "summary": "Day-to-day publishing, engagement and reporting handled for you."
+    },
+    {
+      "slug": "social-media-strategy",
+      "name": "Social media strategy",
+      "summary": "Audience research, positioning, content pillars and measurable goals."
+    },
+    {
+      "slug": "instagram-marketing",
+      "name": "Instagram marketing",
+      "summary": "Feed, Stories and Reels strategies for discovery and community."
+    },
+    {
+      "slug": "facebook-marketing",
+      "name": "Facebook marketing",
+      "summary": "Pages, groups and campaigns for audiences that still live on Facebook."
+    },
+    {
+      "slug": "tiktok-marketing",
+      "name": "TikTok marketing",
+      "summary": "Native TikTok content strategy, creator collaboration and Spark Ads."
+    },
+    {
+      "slug": "linkedin-marketing",
+      "name": "LinkedIn marketing",
+      "summary": "Company and founder-led LinkedIn content for B2B audiences."
+    },
+    {
+      "slug": "pinterest-marketing",
+      "name": "Pinterest marketing",
+      "summary": "Pin strategy and boards for search-driven discovery."
+    },
+    {
+      "slug": "youtube-marketing",
+      "name": "YouTube marketing",
+      "summary": "Channel strategy, SEO and promotion for YouTube growth."
+    },
+    {
+      "slug": "influencer-marketing",
+      "name": "Influencer marketing",
+      "summary": "Finding, briefing and managing creator partnerships."
+    },
+    {
+      "slug": "community-management",
+      "name": "Community management",
+      "summary": "Replying, moderating and nurturing your online community."
+    },
+    {
+      "slug": "content-creation",
+      "name": "Content creation",
+      "summary": "Photos, videos, copy and graphics produced for your channels."
+    },
+    {
+      "slug": "content-calendars",
+      "name": "Content calendars",
+      "summary": "Planned monthly calendars aligned with launches and seasons."
+    },
+    {
+      "slug": "paid-advertising",
+      "name": "Paid advertising",
+      "summary": "Paid campaigns planned around clear goals, budgets and tests."
+    },
+    {
+      "slug": "meta-ads-campaign-setup",
+      "name": "Meta Ads campaign setup",
+      "summary": "Facebook and Instagram ad accounts, pixels, audiences and campaigns set up correctly."
+    },
+    {
+      "slug": "google-ads-campaign-management",
+      "name": "Google Ads campaign management",
+      "summary": "Search, Performance Max and YouTube campaigns managed and optimised."
+    },
+    {
+      "slug": "email-marketing",
+      "name": "Email marketing",
+      "summary": "Strategy, design and automation for email programmes that people actually open.",
+      "featured": true,
+      "demo": "email",
+      "whatItIs": "Email marketing turns your list into a channel you own. We plan the programme — welcome series, campaigns, abandoned-cart and post-purchase flows — design responsive templates, write the copy and set up segmentation and reporting.",
+      "problems": [
+        "Your list exists but you rarely send",
+        "Emails look broken on mobile",
+        "There's no automated welcome or follow-up",
+        "You can't tell which emails drive revenue"
+      ],
+      "creates": [
+        "Email programme strategy",
+        "Responsive, on-brand templates",
+        "Automated flows (welcome, cart, post-purchase, win-back)",
+        "Campaign copy and subject line tests",
+        "Segmentation and reporting dashboards"
+      ]
+    },
+    {
+      "slug": "newsletter-creation",
+      "name": "Newsletter creation",
+      "summary": "Editorial newsletters with a consistent format and voice."
+    },
+    {
+      "slug": "email-campaign-design",
+      "name": "Email campaign design",
+      "summary": "Responsive campaign designs that render well across clients."
+    },
+    {
+      "slug": "email-automation",
+      "name": "Email automation",
+      "summary": "Behaviour-triggered flows that send the right message at the right time."
+    },
+    {
+      "slug": "klaviyo",
+      "name": "Klaviyo",
+      "summary": "Klaviyo setup, flows, segments and Shopify integration."
+    },
+    {
+      "slug": "mailchimp",
+      "name": "Mailchimp",
+      "summary": "Mailchimp audiences, templates, journeys and reporting."
+    },
+    {
+      "slug": "marketing-funnel-development",
+      "name": "Marketing funnel development",
+      "summary": "Landing pages, lead magnets and nurture sequences connected end to end."
+    },
+    {
+      "slug": "lead-generation",
+      "name": "Lead generation",
+      "summary": "Campaigns and offers designed to collect qualified leads."
+    },
+    {
+      "slug": "conversion-rate-optimization",
+      "name": "Conversion rate optimization",
+      "summary": "Testing pages, offers and flows to increase conversion."
+    },
+    {
+      "slug": "digital-marketing-analytics",
+      "name": "Digital marketing analytics",
+      "summary": "GA4, pixels, UTMs and dashboards that make performance visible."
+    },
+    {
+      "slug": "personal-branding",
+      "name": "Personal branding",
+      "summary": "Positioning and content for founders, consultants and creators."
+    }
+  ],
+  "order": 5
+}

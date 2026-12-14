@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "slug": "website-design", "label": "Website design" },
+    { "slug": "ecommerce", "label": "E-commerce" },
+    { "slug": "graphic-design", "label": "Graphic design" },
+    { "slug": "brand-identity", "label": "Brand identity" },
+    { "slug": "social-media", "label": "Social media marketing" },
+    { "slug": "ai-ugc", "label": "AI UGC" },
+    { "slug": "ai-video", "label": "AI video creation" },
+    { "slug": "youtube-automation", "label": "YouTube automation" },
+    { "slug": "ai-automation", "label": "AI automation" },
+    { "slug": "airbnb-travel", "label": "Airbnb & travel" },
+    { "slug": "book-publishing", "label": "Book publishing" },
+    { "slug": "writing-editing", "label": "Writing & editing" },
+    { "slug": "email-marketing", "label": "Email marketing" },
+    { "slug": "video-production", "label": "Video production" },
+    { "slug": "virtual-assistance", "label": "Virtual assistance" }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "deep-orbit-youtube-automation",
+  "title": "Deep Orbit",
+  "subtitle": "Faceless YouTube channel system demonstration",
+  "type": "demonstration",
+  "featured": true,
+  "order": 5,
+  "departments": [
+    "video-production",
+    "ai-automation"
+  ],
+  "services": [
+    "youtube-automation",
+    "faceless-youtube-videos",
+    "youtube-thumbnail-design",
+    "youtube-channel-setup"
+  ],
+  "categories": [
+    "youtube-automation",
+    "video-production"
+  ],
+  "summary": "A demonstration production system for a fictional space-science explainer channel: research, scripting, voice, edit, thumbnail and publishing pipeline.",
+  "objective": "Map a repeatable weekly pipeline and design the channel's visual identity so every upload feels part of one series.",
+  "decisions": [
+    "Thumbnail system: one bold object, a 3-word maximum, consistent edge colour for recognition.",
+    "Script template with a 15-second cold open, chapter markers and a single CTA.",
+    "A Notion board tracks each video from topic to published, with owners per stage.",
+    "Voiceover and visuals produced with AI tools, every script fact-checked by a person."
+  ],
+  "deliverables": [
+    "Channel branding",
+    "Thumbnail templates",
+    "Script framework",
+    "Production board",
+    "Upload checklist"
+  ],
+  "tools": [
+    "Notion",
+    "ElevenLabs",
+    "After Effects",
+    "Photoshop"
+  ],
+  "art": {
+    "kind": "channel",
+    "bg": "#07091A",
+    "fg": "#EEF0FF",
+    "accent": "#7CF2C4",
+    "muted": "#1A1F3D",
+    "headline": "Deep Orbit",
+    "sub": "Space science, explained slowly"
+  }
+}

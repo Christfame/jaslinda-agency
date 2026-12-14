@@ -1,0 +1,56 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "verdant-social-content-system",
+  "title": "Verdant Plant Co.",
+  "subtitle": "Social media content system concept",
+  "type": "concept",
+  "featured": false,
+  "order": 11,
+  "departments": [
+    "digital-marketing",
+    "creative-design-branding"
+  ],
+  "services": [
+    "social-media-strategy",
+    "social-media-templates",
+    "content-calendars",
+    "instagram-marketing"
+  ],
+  "categories": [
+    "social-media",
+    "graphic-design"
+  ],
+  "summary": "A content pillar strategy and template system for a fictional indoor plant shop's Instagram and TikTok.",
+  "objective": "Give a small team a system that produces consistent, recognisable content in under four hours a week.",
+  "decisions": [
+    "Four pillars: care tips, plant stories, behind the counter, customer spaces.",
+    "Templates colour-coded by pillar so the grid stays balanced.",
+    "Reels built from a repeatable 3-shot structure filmable on a phone.",
+    "Monthly calendar tied to seasonal care moments."
+  ],
+  "deliverables": [
+    "Social strategy",
+    "Content pillars",
+    "12 editable templates",
+    "Reels shot list",
+    "Monthly calendar"
+  ],
+  "tools": [
+    "Figma",
+    "Canva",
+    "CapCut",
+    "Later"
+  ],
+  "art": {
+    "kind": "social",
+    "bg": "#E5EADF",
+    "fg": "#18261B",
+    "accent": "#E23B6B",
+    "muted": "#C3D0B9",
+    "headline": "Water less. Notice more.",
+    "sub": "Care tip · Monstera"
+  }
+}

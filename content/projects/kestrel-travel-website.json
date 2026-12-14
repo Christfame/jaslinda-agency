@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "kestrel-travel-website",
+  "title": "Kestrel Travel Co.",
+  "subtitle": "Small-group journeys website",
+  "type": "concept",
+  "featured": true,
+  "order": 2,
+  "departments": [
+    "travel-hospitality",
+    "web-design-technology"
+  ],
+  "services": [
+    "travel-agency-website-development",
+    "tour-description-writing",
+    "travel-itinerary-design"
+  ],
+  "categories": [
+    "website-design",
+    "airbnb-travel"
+  ],
+  "summary": "An editorial travel agency website concept where every trip reads like a magazine feature — with honest logistics one tap away.",
+  "objective": "Balance inspiration and practicality: make trips feel irresistible while answering the questions that stop people enquiring — pace, group size, what's included.",
+  "decisions": [
+    "Topographic line art as a recurring motif ties the brand to landscape rather than stock photography clichés.",
+    "Each itinerary has a 'trip at a glance' strip: days, pace, group size, inclusions.",
+    "Enquiry forms are pre-filled with the trip and preferred dates to reduce friction.",
+    "Day-by-day itineraries designed to also export as a print PDF."
+  ],
+  "deliverables": [
+    "Website design system",
+    "Trip template and itinerary layout",
+    "Enquiry flow",
+    "Tour copywriting framework"
+  ],
+  "tools": [
+    "Next.js",
+    "Sanity",
+    "Figma"
+  ],
+  "art": {
+    "kind": "browser",
+    "bg": "#14302F",
+    "fg": "#F1EADB",
+    "accent": "#F4C06A",
+    "muted": "#2C4D4B",
+    "headline": "Go slower. See more.",
+    "sub": "Small-group journeys · 8–12 travellers"
+  }
+}

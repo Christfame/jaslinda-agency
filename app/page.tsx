@@ -1,0 +1,151 @@
+import Link from "next/link";
+import HeroFilm from "@/components/home/HeroFilm";
+import DepartmentIndex from "@/components/home/DepartmentIndex";
+import HorizontalWork from "@/components/home/HorizontalWork";
+import Approach from "@/components/home/Approach";
+import Motif from "@/components/art/Motif";
+import Orb from "@/components/ui/Orb";
+import FinalCTA from "@/components/ui/FinalCTA";
+import TeamGrid from "@/components/ui/TeamGrid";
+import Magnetic from "@/components/motion/Magnetic";
+import { getCategories, getDepartments, getProjects, getSite, getTeam, typeLabel } from "@/lib/content";
+
+export default function Home() {
+  const site = getSite();
+  const departments = getDepartments();
+  const categories = getCategories();
+  const featured = getProjects().filter((p) => p.featured || p.type === "client").slice(0, 7);
+  const team = getTeam();
+  const [d1, d2, d3] = [departments[1], departments[3], departments[7]];
+
+  const aiDemos = [
+    { k: "Chatbot", t: "An assistant that knows our services", href: "/ai-innovation#chat" },
+    { k: "Workflow", t: "Lead-to-booking automation, live", href: "/ai-innovation#workflow" },
+    { k: "AI UGC", t: "Script & storyboard generator", href: "/ai-innovation#ugc" },
+    { k: "Avatars & video", t: "AI presenters, voice and motion", href: "/services/ai-automation/ai-avatar-development" },
+    { k: "Product imagery", t: "AI product photography", href: "/services/ai-automation/ai-product-photography" },
+    { k: "Agents", t: "Task-focused agents with guardrails", href: "/services/ai-automation/ai-agent-development" },
+  ];
+
+  return (
+    <>
+      <HeroFilm eyebrow={site.hero.eyebrow} statement={site.hero.statement} video={site.hero.video} />
+
+      {/* 2 · Introduction */}
+      <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[16vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-14">
+          <p className="mono col-span-12 text-vermilion md:col-span-3">{site.intro.kicker}</p>
+          <h2 data-split className="serif col-span-12 text-[clamp(2rem,4.4vw,4.4rem)] leading-[1.02] md:col-span-9">{site.intro.statement}</h2>
+          <div className="relative col-span-12 h-[60vh] min-h-[420px] md:col-span-7">
+            {[d1, d2, d3].map((d, i) => (
+              <div
+                key={d.slug}
+                className="absolute overflow-hidden rounded-[20px] shadow-[0_40px_80px_-40px_rgba(0,0,0,.5)]"
+                style={{ background: d.theme.bg, color: d.theme.fg, width: ["58%", "46%", "40%"][i], aspectRatio: ["4/5", "1/1", "3/4"][i], left: ["0%", "48%", "22%"][i], top: ["0%", "14%", "46%"][i], zIndex: i === 2 ? 3 : i }}
+              >
+                <div data-parallax={[6, 14, 10][i]} className="absolute inset-0">
+                  <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="absolute inset-[12%]" />
+                </div>
+                <span className="mono absolute bottom-4 left-4" style={{ color: d.theme.accent }}>{d.number} · {d.shortName}</span>
+              </div>
+            ))}
+          </div>
+          <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4 md:col-start-9">
+            <p data-reveal="fade" className="lede">{site.intro.body}</p>
+            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/15 bg-ink/15 text-sm" data-stagger>
+              {[["10", "departments"], ["245", "individual services"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l]) => (
+                <li key={l} className="bg-paper p-4"><span className="display block text-4xl">{n}</span><span className="opacity-60">{l}</span></li>
+              ))}
+            </ul>
+            <Link href="/about" className="btn btn-ghost w-fit">About the agency <span className="arrow">→</span></Link>
+          </div>
+        </div>
+        <div aria-hidden className="mt-[12vh] overflow-hidden border-y border-ink/15 py-5">
+          <div className="marquee" style={{ ["--dur" as string]: "70s" }}>
+            {Array.from({ length: 2 }, (_, k) => (
+              <span key={k} className="flex shrink-0 items-center">
+                {categories.map((c) => <span key={c.slug + k} className="display-cond flex items-center pr-8 text-[clamp(2rem,4vw,3.6rem)]">{c.label}<span className="ml-8 text-vermilion">✺</span></span>)}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3 · What we do */}
+      <section className="env-ink py-[14vh]">
+        <div className="wrap">
+          <div className="mb-14 grid grid-cols-12 items-end gap-6">
+            <div className="col-span-12 md:col-span-8">
+              <p className="mono mb-6 text-vermilion">What we do</p>
+              <h2 data-split className="display fs-xl">Ten departments.<br /><span className="serif-i font-normal tracking-normal">One</span> studio.</h2>
+            </div>
+            <p data-reveal="fade" className="col-span-12 max-w-md text-paper/70 md:col-span-4">Each department is a specialist practice with its own team, tools and portfolio — and every one of them can draw on the others.</p>
+          </div>
+          <DepartmentIndex
+            departments={departments.map((d) => ({ slug: d.slug, number: d.number, name: d.name, shortName: d.shortName, tagline: d.tagline, theme: d.theme, motif: d.motif, count: d.services.length, top: d.services.slice(0, 4).map((s) => s.name) }))}
+          />
+        </div>
+      </section>
+
+      {/* 4 · Featured projects */}
+      <section className="env-ink border-t border-paper/10 py-[8vh] min-[900px]:py-0">
+        <HorizontalWork
+          projects={featured.map((p) => ({
+            slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, images: p.images,
+            typeLabel: typeLabel[p.type], category: categories.find((c) => c.slug === p.categories[0])?.label ?? "",
+          }))}
+        />
+      </section>
+
+      {/* 5 · AI & innovation */}
+      <section className="relative overflow-hidden py-[14vh]" style={{ background: "#0A0F1C", color: "#E7ECF5", ["--accent" as string]: "#7CF2C4", ["--fg" as string]: "#E7ECF5", ["--bg" as string]: "#0A0F1C" }}>
+        <div className="wrap grid grid-cols-12 items-center gap-y-10">
+          <div className="relative col-span-12 aspect-square md:col-span-6">
+            <Orb className="absolute inset-0" />
+            <span className="mono absolute bottom-4 left-0 text-[#7CF2C4]">Move your pointer — it listens.</span>
+          </div>
+          <div className="col-span-12 md:col-span-6 md:pl-8">
+            <p className="mono mb-6 text-[#7CF2C4]">AI & Innovation</p>
+            <h2 data-split className="display fs-xl">Intelligence,<br /><span className="serif-i font-normal tracking-normal">applied.</span></h2>
+            <p data-reveal="fade" className="lede mt-6 max-w-lg opacity-80">We build assistants, agents, automated workflows and generative media pipelines — and we show them working. Try the demos rather than reading about them.</p>
+            <ul className="mt-10 border-t border-white/15" data-stagger>
+              {aiDemos.map((d) => (
+                <li key={d.k} className="border-b border-white/15">
+                  <Link href={d.href} className="group flex items-center justify-between gap-4 py-4">
+                    <span className="flex items-baseline gap-4"><span className="mono w-28 shrink-0 text-[#7CF2C4]">{d.k}</span><span className="text-lg">{d.t}</span></span>
+                    <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Magnetic className="mt-10"><Link href="/ai-innovation" className="btn btn-solid">Enter the AI lab <span className="arrow">→</span></Link></Magnetic>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 · Approach */}
+      <section className="env-paper py-[14vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
+        <div className="wrap"><Approach steps={site.approach} /></div>
+      </section>
+
+      {/* 7 · Team */}
+      <section className="env-ink py-[14vh]">
+        <div className="wrap">
+          <div className="mb-14 grid grid-cols-12 items-end gap-6">
+            <div className="col-span-12 md:col-span-7">
+              <p className="mono mb-6 text-vermilion">The people</p>
+              <h2 data-split className="display fs-xl">Specialists who<br /><span className="serif-i font-normal tracking-normal">share a brief.</span></h2>
+            </div>
+            <div className="col-span-12 md:col-span-5">
+              <p data-reveal="fade" className="text-paper/70">Designers, developers, editors, writers, marketers, automation engineers, researchers and assistants — organised by department, collaborating on every project.</p>
+              <Link href="/team" className="btn btn-ghost mt-6">Meet the team <span className="arrow">→</span></Link>
+            </div>
+          </div>
+          <TeamGrid members={team} departments={departments} limit={team.length ? 8 : 10} />
+        </div>
+      </section>
+
+      <FinalCTA headline={site.cta.headline} button={site.cta.button} />
+    </>
+  );
+}

@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "northline-brand-identity",
+  "title": "Northline Studio",
+  "subtitle": "Brand identity concept for an architecture practice",
+  "type": "concept",
+  "featured": true,
+  "order": 9,
+  "departments": [
+    "creative-design-branding"
+  ],
+  "services": [
+    "brand-identity-development",
+    "logo-design",
+    "brand-guidelines",
+    "business-card-design"
+  ],
+  "categories": [
+    "brand-identity",
+    "graphic-design"
+  ],
+  "summary": "A restrained, structural identity concept for a fictional architecture studio — a logotype built from a single continuous line.",
+  "objective": "Create an identity that feels as considered as the buildings: precise, quiet and confident.",
+  "decisions": [
+    "The 'N' mark is drawn as a section line, echoing architectural drawings.",
+    "A palette of concrete, graphite and one survey-orange accent.",
+    "Typography pairs a geometric grotesk with a technical mono for annotations.",
+    "Stationery uses blueprint-style grids as a secondary graphic layer."
+  ],
+  "deliverables": [
+    "Logo suite",
+    "Colour and type system",
+    "Stationery",
+    "Guidelines PDF"
+  ],
+  "tools": [
+    "Illustrator",
+    "InDesign",
+    "Figma"
+  ],
+  "art": {
+    "kind": "brand",
+    "bg": "#D9D6CF",
+    "fg": "#1B1B1A",
+    "accent": "#E8542A",
+    "muted": "#B9B5AC",
+    "headline": "Northline",
+    "sub": "Architecture & spatial design"
+  }
+}

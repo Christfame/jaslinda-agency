@@ -1,0 +1,245 @@
+{
+  "slug": "ai-automation",
+  "number": "02",
+  "name": "AI, Automation & Innovation",
+  "shortName": "AI & Automation",
+  "tagline": "Intelligent systems that take work off your plate.",
+  "intro": "We design AI assistants, automated workflows and generative media pipelines that remove repetitive work, respond faster to customers and open up new creative formats — always with a human in the loop where it matters.",
+  "theme": {
+    "bg": "#0A0F1C",
+    "fg": "#E7ECF5",
+    "accent": "#7CF2C4"
+  },
+  "motif": "network",
+  "tools": [
+    "OpenAI",
+    "Anthropic Claude",
+    "Make.com",
+    "Zapier",
+    "n8n",
+    "HubSpot",
+    "Airtable",
+    "ElevenLabs",
+    "Runway",
+    "HeyGen",
+    "Midjourney"
+  ],
+  "problems": [
+    {
+      "title": "Hours lost to repetitive tasks",
+      "body": "Copying data between tools, answering the same questions, chasing follow-ups — work that a system can do reliably."
+    },
+    {
+      "title": "Slow response times",
+      "body": "Leads go cold when replies take hours. Automated first responses and routing keep conversations alive."
+    },
+    {
+      "title": "Content demand outpaces production",
+      "body": "Ads, videos and visuals are needed weekly. Generative pipelines make volume possible without losing direction."
+    }
+  ],
+  "deliverables": [
+    "Process mapping & automation blueprint",
+    "Configured workflows (Make, Zapier, n8n)",
+    "AI assistant or agent with knowledge base",
+    "Prompt library and guardrails",
+    "Testing log and failure handling",
+    "Team documentation and handover"
+  ],
+  "services": [
+    {
+      "slug": "ai-automation",
+      "name": "AI automation",
+      "summary": "Identifying repetitive work across your business and replacing it with reliable automated flows."
+    },
+    {
+      "slug": "ai-agent-development",
+      "name": "AI agent development",
+      "summary": "Task-focused AI agents that research, draft, classify or act across your tools with defined guardrails."
+    },
+    {
+      "slug": "ai-chatbot-development",
+      "name": "AI chatbot development",
+      "summary": "Website and messaging chatbots trained on your own content, with hand-off to humans.",
+      "featured": true,
+      "demo": "chat",
+      "whatItIs": "A conversational assistant that answers questions using your own approved content — services, pricing rules, policies, FAQs — and knows when to hand the conversation to a person.",
+      "problems": [
+        "The same questions arrive every day",
+        "Enquiries out of hours go unanswered",
+        "Visitors leave before finding the right page",
+        "Your team re-types answers from documents"
+      ],
+      "creates": [
+        "Knowledge base built from your content",
+        "Conversation design and tone of voice",
+        "Lead capture and human hand-off",
+        "Website, WhatsApp or Messenger deployment",
+        "Conversation analytics and review process"
+      ]
+    },
+    {
+      "slug": "ai-virtual-assistants",
+      "name": "AI virtual assistants",
+      "summary": "Assistants that manage inboxes, summarise meetings and prepare drafts for your review."
+    },
+    {
+      "slug": "custom-gpt-development",
+      "name": "Custom GPT development",
+      "summary": "Custom GPTs configured with instructions, knowledge files and actions for specific jobs."
+    },
+    {
+      "slug": "ai-customer-support-systems",
+      "name": "AI customer support systems",
+      "summary": "Triage, suggested replies and self-service answers that reduce support load."
+    },
+    {
+      "slug": "ai-lead-generation",
+      "name": "AI lead generation",
+      "summary": "AI-assisted prospect research, enrichment and personalised outreach drafts."
+    },
+    {
+      "slug": "ai-appointment-booking",
+      "name": "AI appointment booking",
+      "summary": "Conversational booking that checks availability and confirms appointments automatically."
+    },
+    {
+      "slug": "ai-workflow-automation",
+      "name": "AI workflow automation",
+      "summary": "Multi-step workflows where AI classifies, extracts or drafts inside an automated process.",
+      "featured": true,
+      "demo": "workflow",
+      "whatItIs": "Automated sequences that connect your tools and use AI at the steps that need judgement — reading an email, classifying a lead, extracting invoice data, drafting a reply — with logging and human approval where needed.",
+      "problems": [
+        "Data is re-typed between systems",
+        "Leads wait in an inbox until someone notices",
+        "Manual processes break when one person is away",
+        "Nobody can see where a request is stuck"
+      ],
+      "creates": [
+        "Process map and automation blueprint",
+        "Make.com, Zapier or n8n scenarios",
+        "AI classification and extraction steps",
+        "Error alerts and retry logic",
+        "A dashboard or log of every run"
+      ]
+    },
+    {
+      "slug": "business-process-automation",
+      "name": "Business process automation",
+      "summary": "Mapping and automating operational processes from intake to invoice."
+    },
+    {
+      "slug": "make-com-automation",
+      "name": "Make.com automation",
+      "summary": "Visual Make.com scenarios with routers, error handling and clean data mapping."
+    },
+    {
+      "slug": "zapier-automation",
+      "name": "Zapier automation",
+      "summary": "Zapier workflows connecting the apps your team already uses."
+    },
+    {
+      "slug": "n8n-automation",
+      "name": "n8n automation",
+      "summary": "Self-hostable n8n workflows for teams that want control over data and cost."
+    },
+    {
+      "slug": "crm-automation",
+      "name": "CRM automation",
+      "summary": "Automatic lead capture, deal stages, task creation and follow-ups inside your CRM."
+    },
+    {
+      "slug": "ai-powered-email-automation",
+      "name": "AI-powered email automation",
+      "summary": "Inbox classification, drafted replies and personalised sequences powered by AI."
+    },
+    {
+      "slug": "ai-powered-customer-interaction",
+      "name": "AI-powered customer interaction",
+      "summary": "Personalised, context-aware responses across chat, email and social messages."
+    },
+    {
+      "slug": "ai-voiceovers",
+      "name": "AI voiceovers",
+      "summary": "Natural-sounding voiceovers for videos, ads and training content."
+    },
+    {
+      "slug": "ai-voice-generation",
+      "name": "AI voice generation",
+      "summary": "Custom AI voices and voice agents, created with consent and clear usage rights."
+    },
+    {
+      "slug": "ai-image-generation",
+      "name": "AI image generation",
+      "summary": "Art-directed AI imagery for campaigns, concepts and social content."
+    },
+    {
+      "slug": "ai-product-photography",
+      "name": "AI product photography",
+      "summary": "Studio-quality product scenes generated from simple product shots."
+    },
+    {
+      "slug": "ai-influencer-creation",
+      "name": "AI influencer creation",
+      "summary": "Consistent fictional AI personas for brand content, clearly disclosed as AI."
+    },
+    {
+      "slug": "ai-avatar-development",
+      "name": "AI avatar development",
+      "summary": "Digital avatars for training, onboarding and explainer content."
+    },
+    {
+      "slug": "ai-spokesperson-creation",
+      "name": "AI spokesperson creation",
+      "summary": "AI presenter videos for announcements and product walkthroughs."
+    },
+    {
+      "slug": "ai-ugc-creation",
+      "name": "AI UGC creation",
+      "summary": "User-generated-style video ads produced with AI presenters, scripts and edits.",
+      "featured": true,
+      "demo": "ugc",
+      "whatItIs": "AI UGC is short-form video in the style of user-generated content — a person talking to camera about a product — produced with AI presenters, AI voices and AI-assisted editing instead of a physical shoot. It lets brands test many hooks, angles and formats quickly.",
+      "problems": [
+        "Creator content is slow and expensive to source",
+        "Ad fatigue sets in before new creatives arrive",
+        "You can't test enough hooks to learn what works",
+        "Shoots are hard to coordinate across markets and languages"
+      ],
+      "creates": [
+        "Hook-led scripts built from your product's real benefits",
+        "AI presenter selection and voice direction",
+        "Vertical edits with captions, B-roll and product shots",
+        "Variations for hooks, CTAs and aspect ratios",
+        "Platform-ready exports for TikTok, Reels and Shorts"
+      ]
+    },
+    {
+      "slug": "ai-video-generation",
+      "name": "AI video generation",
+      "summary": "Generated video sequences for ads, concepts, mood films and social content."
+    },
+    {
+      "slug": "ai-video-advertisements",
+      "name": "AI video advertisements",
+      "summary": "Performance video ads combining AI footage, motion design and tested scripts."
+    },
+    {
+      "slug": "ai-animation",
+      "name": "AI animation",
+      "summary": "Animated sequences created with AI tools and refined by motion designers."
+    },
+    {
+      "slug": "ai-powered-content-creation",
+      "name": "AI-powered content creation",
+      "summary": "Content systems that draft, adapt and schedule content in your brand voice."
+    },
+    {
+      "slug": "intelligent-business-workflows",
+      "name": "Intelligent business workflows",
+      "summary": "End-to-end operational systems where AI and automation work together."
+    }
+  ],
+  "order": 2
+}

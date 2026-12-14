@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import ProjectArt from "@/components/art/ProjectArt";
+import TypeBadge from "@/components/ui/TypeBadge";
+import FinalCTA from "@/components/ui/FinalCTA";
+import { getCategories, getDepartments, getProject, getProjects } from "@/lib/content";
+
+export function generateStaticParams() { return getProjects().map((p) => ({ slug: p.slug })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = getProject((await params).slug);
+  return p ? { title: `${p.title} — ${p.subtitle}`, description: p.summary } : {};
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const p = getProject((await params).slug);
+  if (!p) notFound();
+  const all = getProjects();
+  const next = all[(all.findIndex((x) => x.slug === p.slug) + 1) % all.length];
+  const depts = getDepartments();
+  const categories = getCategories();
+  const svc = p.services.map((slug) => {
+    for (const d of depts.filter((x) => p.departments.includes(x.slug))) { const s = d.services.find((x) => x.slug === slug); if (s) return { href: `/services/${d.slug}/${s.slug}`, name: s.name }; }
+    return null;
+  }).filter(Boolean) as { href: string; name: string }[];
+  const a = p.art;
+
+  return (
+    <article>
+      <header className="pb-[6vh] pt-[calc(var(--header-h)+10vh)]" style={{ background: a.bg, color: a.fg }}>
+        <div className="wrap">
+          <div className="mb-10 flex flex-wrap items-center gap-3">
+            <Link href="/work" className="mono ulink opacity-70">← All work</Link>
+            <TypeBadge type={p.type} />
+            {p.categories.map((c) => <span key={c} className="mono opacity-60">{categories.find((x) => x.slug === c)?.label}</span>)}
+          </div>
+          <h1 data-split="load" className="display fs-xxl">{p.title}</h1>
+          <p data-split="load" data-delay="0.3" className="serif-i fs-m mt-4 opacity-85">{p.subtitle}</p>
+        </div>
+      </header>
+
+      <div style={{ background: a.bg }}>
+        <div className="wrap pb-[6vh]">
+          <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[16/9]">
+            {p.images[0] ? <img src={p.images[0]} alt={`${p.title} — desktop view`} className="h-full w-full object-cover object-top" /> : <ProjectArt art={a} />}
+          </div>
+        </div>
+      </div>
+
+      <section className="env-paper py-[10vh]" style={{ ["--accent" as string]: a.accent }}>
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12">
+          <dl className="col-span-12 grid grid-cols-2 gap-6 text-sm md:col-span-4 md:grid-cols-1">
+            <div><dt className="mono mb-2 opacity-50">Type</dt><dd>{p.type === "client" ? "Client project" : p.type === "concept" ? "Concept project — not client work" : p.type === "demonstration" ? "Demonstration — not client work" : "Sample work — not client work"}</dd></div>
+            <div><dt className="mono mb-2 opacity-50">Departments</dt><dd className="flex flex-col">{p.departments.map((d) => { const x = depts.find((y) => y.slug === d); return x && <Link key={d} href={`/services/${d}`} className="ulink w-fit">{x.name}</Link>; })}</dd></div>
+            <div><dt className="mono mb-2 opacity-50">Services</dt><dd className="flex flex-col">{svc.map((s) => <Link key={s.href} href={s.href} className="ulink w-fit">{s.name}</Link>)}</dd></div>
+            <div><dt className="mono mb-2 opacity-50">Tools & platforms</dt><dd>{p.tools.join(", ")}</dd></div>
+            {p.url && <div><dt className="mono mb-2 opacity-50">Live site</dt><dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink">{p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a></dd></div>}
+          </dl>
+          <div className="col-span-12 md:col-span-8">
+            <p data-reveal="fade" className="serif text-[clamp(1.6rem,2.8vw,2.8rem)] leading-[1.12]">{p.summary}</p>
+            <h2 className="mono mt-14 mb-4" style={{ color: a.accent === "#C6F432" ? "#5d7a00" : a.accent }}>Objective</h2>
+            <p className="lede">{p.objective}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-[10vh]" style={{ background: a.bg, color: a.fg }}>
+        <div className="wrap">
+          <h2 data-split className="display fs-l mb-12">Creative decisions</h2>
+          <ol className="grid gap-px overflow-hidden rounded-[20px] md:grid-cols-2" style={{ background: `color-mix(in oklab, ${a.fg} 15%, transparent)` }} data-stagger>
+            {p.decisions.map((d, i) => (
+              <li key={d} className="p-8" style={{ background: a.bg }}>
+                <span className="display text-5xl" style={{ color: a.accent }}>0{i + 1}</span>
+                <p className="mt-5 text-lg">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {(p.images.length > 1 || p.video) && (
+        <section className="env-ink py-[10vh]">
+          <div className="wrap grid gap-6 md:grid-cols-12">
+            {p.video && <video className="rounded-2xl md:col-span-12" src={p.video} controls playsInline preload="metadata" />}
+            {p.images.slice(1).map((src, i) => (
+              <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
+                <img src={src} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="env-paper py-[10vh]">
+        <div className="wrap grid grid-cols-12 gap-6">
+          <div className="col-span-12 md:col-span-6">
+            <h2 className="display fs-l mb-8">Deliverables</h2>
+            <ul className="space-y-3" data-stagger>{p.deliverables.map((d) => <li key={d} className="flex gap-3 border-t border-ink/15 pt-3 text-lg"><span className="text-vermilion">✦</span>{d}</li>)}</ul>
+          </div>
+          <div className="col-span-12 md:col-span-5 md:col-start-8">
+            {p.type === "client" && p.results.length > 0 ? (
+              <>
+                <h2 className="display fs-l mb-8">Results</h2>
+                <ul className="space-y-3">{p.results.map((r) => <li key={r} className="border-t border-ink/15 pt-3 text-lg">{r}</li>)}</ul>
+              </>
+            ) : p.type !== "client" ? (
+              <div className="rounded-2xl border border-ink/20 p-8">
+                <p className="mono mb-3 text-vermilion">About this {p.type === "concept" ? "concept" : p.type === "demonstration" ? "demonstration" : "sample"}</p>
+                <p>This piece was created by Jaslinda Agency to show our approach and craft. The brand and scenario are fictional. It is not client work and implies no client relationship, testimonial or business result.</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      <Link href={`/work/${next.slug}`} className="group block overflow-hidden py-[12vh]" style={{ background: next.art.bg, color: next.art.fg }} data-cursor="Next">
+        <div className="wrap">
+          <p className="mono mb-4 opacity-70">Next project</p>
+          <p className="display fs-xxl transition-transform duration-700 group-hover:translate-x-4">{next.title} <span style={{ color: next.art.accent }}>→</span></p>
+        </div>
+      </Link>
+      <FinalCTA />
+    </article>
+  );
+}

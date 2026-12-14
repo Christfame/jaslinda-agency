@@ -1,0 +1,54 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "glow-serum-ai-ugc-ad",
+  "title": "Lumen Drop Serum",
+  "subtitle": "AI UGC product advertisement concept",
+  "type": "concept",
+  "featured": true,
+  "order": 4,
+  "departments": [
+    "ai-automation",
+    "video-production"
+  ],
+  "services": [
+    "ai-ugc-creation",
+    "ai-ugc-advertisements",
+    "ai-video-generation"
+  ],
+  "categories": [
+    "ai-ugc",
+    "ai-video"
+  ],
+  "summary": "A set of vertical AI UGC ad concepts for a fictional serum, testing three hooks across the same product story.",
+  "objective": "Demonstrate how one product brief becomes multiple testable ad variations — different hooks, presenters and calls to action — without a physical shoot.",
+  "decisions": [
+    "Three hook angles: problem-first ('my skin looked tired by 3pm'), curiosity ('the one step I stopped skipping'), and demo-first.",
+    "Presenters disclosed as AI in the caption, in line with platform guidance.",
+    "Burned-in captions sized for silent autoplay.",
+    "Product B-roll generated from packshots, cut between talking-head beats."
+  ],
+  "deliverables": [
+    "3 scripts with hook variations",
+    "Storyboards",
+    "9:16 edits with captions",
+    "1:1 and 4:5 cut-downs"
+  ],
+  "tools": [
+    "HeyGen",
+    "ElevenLabs",
+    "Runway",
+    "Premiere Pro"
+  ],
+  "art": {
+    "kind": "phone",
+    "bg": "#2A1A16",
+    "fg": "#FFF4EC",
+    "accent": "#FF8A3D",
+    "muted": "#5A3A30",
+    "headline": "I stopped skipping this one step",
+    "sub": "AI presenter · 9:16 · 0:22"
+  }
+}

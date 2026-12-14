@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "ops-desk-virtual-assistance",
+  "title": "Ops Desk",
+  "subtitle": "Virtual assistance operating system demonstration",
+  "type": "demonstration",
+  "featured": false,
+  "order": 12,
+  "departments": [
+    "virtual-assistance"
+  ],
+  "services": [
+    "general-virtual-assistance",
+    "sop-documentation",
+    "crm-management",
+    "calendar-management"
+  ],
+  "categories": [
+    "virtual-assistance"
+  ],
+  "summary": "A demonstration of how a virtual assistant engagement is organised: task intake, SOP library, weekly reporting and CRM hygiene.",
+  "objective": "Show what a well-run VA engagement looks like from the client's side — visible, documented and accountable.",
+  "decisions": [
+    "One intake form for all requests, triaged daily by priority.",
+    "Each recurring task gets an SOP with screenshots before it is delegated.",
+    "Friday summary: completed, in progress, blocked, next week.",
+    "Access managed through a password manager — never shared in chat."
+  ],
+  "deliverables": [
+    "Task intake board",
+    "SOP template and library",
+    "Weekly report template",
+    "Access protocol"
+  ],
+  "tools": [
+    "Notion",
+    "ClickUp",
+    "Google Workspace",
+    "1Password"
+  ],
+  "art": {
+    "kind": "board",
+    "bg": "#E6E8EC",
+    "fg": "#121417",
+    "accent": "#2F6FED",
+    "muted": "#CBD0D8",
+    "headline": "This week",
+    "sub": "14 done · 3 in progress · 1 blocked"
+  }
+}

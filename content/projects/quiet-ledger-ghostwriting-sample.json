@@ -1,0 +1,52 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "quiet-ledger-ghostwriting-sample",
+  "title": "The Quiet Ledger",
+  "subtitle": "Thought-leadership writing & editing sample",
+  "type": "sample",
+  "featured": false,
+  "order": 14,
+  "departments": [
+    "publishing-writing"
+  ],
+  "services": [
+    "ghostwriting",
+    "manuscript-editing",
+    "copy-editing",
+    "blog-writing"
+  ],
+  "categories": [
+    "writing-editing",
+    "book-publishing"
+  ],
+  "summary": "An original essay sample with a before-and-after editing pass, showing developmental notes, line edits and the final piece.",
+  "objective": "Make the editing process visible: what changes between a first draft and a publishable piece, and why.",
+  "decisions": [
+    "Developmental note: move the argument's strongest example to the opening.",
+    "Line edits cut 22% of words without losing meaning.",
+    "Headings rewritten as claims rather than topics.",
+    "A consistent style sheet for numbers, capitalisation and terms."
+  ],
+  "deliverables": [
+    "Edited manuscript with tracked changes",
+    "Editorial letter",
+    "Style sheet",
+    "Final copy"
+  ],
+  "tools": [
+    "Google Docs",
+    "Microsoft Word"
+  ],
+  "art": {
+    "kind": "manuscript",
+    "bg": "#F3ECDD",
+    "fg": "#1C1410",
+    "accent": "#9C2B1E",
+    "muted": "#E0D4BC",
+    "headline": "The Quiet Ledger",
+    "sub": "On keeping small promises"
+  }
+}

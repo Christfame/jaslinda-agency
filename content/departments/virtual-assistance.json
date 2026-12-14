@@ -1,0 +1,165 @@
+{
+  "slug": "virtual-assistance",
+  "number": "09",
+  "name": "Virtual Assistance & Business Support",
+  "shortName": "Virtual Assistance",
+  "tagline": "Reliable hands for the work behind the work.",
+  "intro": "Skilled remote support for admin, research, customer service and operations — organised, documented and accountable.",
+  "theme": {
+    "bg": "#E6E8EC",
+    "fg": "#121417",
+    "accent": "#2F6FED"
+  },
+  "motif": "calendar",
+  "tools": [
+    "Google Workspace",
+    "Microsoft 365",
+    "Notion",
+    "ClickUp",
+    "Asana",
+    "HubSpot",
+    "Calendly",
+    "Slack",
+    "Airtable"
+  ],
+  "problems": [
+    {
+      "title": "Founders doing admin",
+      "body": "Every hour on inbox and scheduling is an hour not spent on growth."
+    },
+    {
+      "title": "Processes in people's heads",
+      "body": "Without documentation, work can't be delegated or scaled."
+    },
+    {
+      "title": "Messy data and files",
+      "body": "Disorganised spreadsheets and folders slow every decision."
+    }
+  ],
+  "deliverables": [
+    "Onboarding and access setup",
+    "Task and priority system",
+    "Documented SOPs",
+    "Weekly progress reports",
+    "Organised files and data",
+    "Clear communication cadence"
+  ],
+  "services": [
+    {
+      "slug": "general-virtual-assistance",
+      "name": "General virtual assistance",
+      "summary": "Flexible remote support across admin, research, inbox and coordination.",
+      "featured": true,
+      "whatItIs": "A dedicated remote assistant who handles the recurring tasks that keep a business running — inbox, calendar, research, data, documents and coordination — working inside your tools with clear reporting.",
+      "problems": [
+        "Your inbox runs your day",
+        "Small tasks pile up and block bigger work",
+        "You've tried delegating but nothing is documented",
+        "Scheduling takes too many messages"
+      ],
+      "creates": [
+        "Task intake and prioritisation system",
+        "Inbox and calendar management",
+        "Research and data tasks",
+        "SOPs for recurring work",
+        "Weekly summary reports"
+      ]
+    },
+    {
+      "slug": "administrative-assistance",
+      "name": "Administrative assistance",
+      "summary": "Day-to-day admin handled accurately and on time."
+    },
+    {
+      "slug": "data-entry",
+      "name": "Data entry",
+      "summary": "Accurate data entry and clean-up across spreadsheets and systems."
+    },
+    {
+      "slug": "internet-research",
+      "name": "Internet research",
+      "summary": "Structured research with sources and summaries."
+    },
+    {
+      "slug": "lead-generation",
+      "name": "Lead generation",
+      "summary": "Prospect lists researched and verified to your criteria."
+    },
+    {
+      "slug": "crm-management",
+      "name": "CRM management",
+      "summary": "Keeping contacts, deals and notes up to date in your CRM."
+    },
+    {
+      "slug": "appointment-scheduling",
+      "name": "Appointment scheduling",
+      "summary": "Booking and confirming meetings across time zones."
+    },
+    {
+      "slug": "email-management",
+      "name": "Email management",
+      "summary": "Inbox triage, filing, drafts and follow-ups."
+    },
+    {
+      "slug": "calendar-management",
+      "name": "Calendar management",
+      "summary": "Protecting your time and keeping your schedule clean."
+    },
+    {
+      "slug": "customer-support",
+      "name": "Customer support",
+      "summary": "Responding to customer emails, chats and tickets."
+    },
+    {
+      "slug": "project-coordination",
+      "name": "Project coordination",
+      "summary": "Tracking tasks, deadlines and stakeholders across projects."
+    },
+    {
+      "slug": "spreadsheet-management",
+      "name": "Spreadsheet management",
+      "summary": "Building and maintaining clean, formula-driven spreadsheets."
+    },
+    {
+      "slug": "document-preparation",
+      "name": "Document preparation",
+      "summary": "Formatting and preparing documents, reports and forms."
+    },
+    {
+      "slug": "business-correspondence",
+      "name": "Business correspondence",
+      "summary": "Professional letters and emails drafted on your behalf."
+    },
+    {
+      "slug": "sop-documentation",
+      "name": "SOP documentation",
+      "summary": "Writing standard operating procedures from walkthroughs."
+    },
+    {
+      "slug": "recruitment-assistance",
+      "name": "Recruitment assistance",
+      "summary": "Job posts, screening, scheduling interviews and candidate tracking."
+    },
+    {
+      "slug": "business-process-organization",
+      "name": "Business process organization",
+      "summary": "Mapping and organising recurring business processes."
+    },
+    {
+      "slug": "online-research",
+      "name": "Online research",
+      "summary": "Market, competitor, supplier and product research."
+    },
+    {
+      "slug": "presentation-preparation",
+      "name": "Presentation preparation",
+      "summary": "Building and formatting slide decks from your notes."
+    },
+    {
+      "slug": "digital-file-organization",
+      "name": "Digital file organization",
+      "summary": "Structured folders, naming conventions and archives."
+    }
+  ],
+  "order": 9
+}

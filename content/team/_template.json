@@ -1,0 +1,15 @@
+{
+  "_note": "Files starting with an underscore are ignored by the site. Copy this file (or use the CMS at /admin) to add a real team member. Set published to true when the profile is ready.",
+  "slug": "first-last",
+  "name": "First Last",
+  "role": "Role title",
+  "department": "web-design-technology",
+  "photo": "/uploads/team/first-last.jpg",
+  "bio": "Two or three sentences about this person.",
+  "specializations": ["Specialisation"],
+  "skills": ["Skill"],
+  "highlights": ["mare-skin-shopify-storefront"],
+  "links": [{ "label": "LinkedIn", "url": "" }],
+  "order": 1,
+  "published": false
+}

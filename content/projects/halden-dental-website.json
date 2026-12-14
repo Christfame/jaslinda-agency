@@ -1,0 +1,53 @@
+{
+  "url": "",
+  "images": [],
+  "video": "",
+  "results": [],
+  "slug": "halden-dental-website",
+  "title": "Halden Dental",
+  "subtitle": "Clinic website with AI booking assistant concept",
+  "type": "concept",
+  "featured": false,
+  "order": 10,
+  "departments": [
+    "web-design-technology",
+    "ai-automation"
+  ],
+  "services": [
+    "business-website-development",
+    "booking-websites",
+    "ai-chatbot-development"
+  ],
+  "categories": [
+    "website-design",
+    "ai-automation"
+  ],
+  "summary": "A reassuring clinic website concept with transparent treatment pages and an assistant that answers FAQs and starts bookings.",
+  "objective": "Reduce anxiety and phone calls: answer common questions clearly and make booking possible at any hour.",
+  "decisions": [
+    "Soft, warm palette and photography direction away from clinical whites.",
+    "Treatment pages structured as: what it is, what to expect, aftercare, cost guidance.",
+    "Assistant answers only from approved clinic content and hands medical questions to staff.",
+    "Accessible contrast and large tap targets for all ages."
+  ],
+  "deliverables": [
+    "Website design",
+    "Treatment page template",
+    "Assistant knowledge base and flows",
+    "Booking integration plan"
+  ],
+  "tools": [
+    "Webflow",
+    "Voiceflow",
+    "Calendly"
+  ],
+  "art": {
+    "kind": "browser",
+    "bg": "#F4EFE8",
+    "fg": "#1E2A2A",
+    "accent": "#2E7D6B",
+    "muted": "#DCE6E1",
+    "headline": "Calm, careful dentistry.",
+    "sub": "Book online · open late Thursdays"
+  }
+}
