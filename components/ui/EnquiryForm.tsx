@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { BASE_PATH, IS_STATIC } from "@/lib/base";
 
 type Dept = { slug: string; number: string; shortName: string; accent: string; services: string[] };
 type Errors = Partial<Record<"name" | "email" | "services" | "description" | "file", string>>;
 
-export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string }) {
+export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, endpoint = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; endpoint?: string }) {
   const params = useSearchParams();
   const [selected, setSelected] = useState<string[]>([]);
   const [q, setQ] = useState("");
@@ -17,6 +18,7 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [viaMail, setViaMail] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -53,9 +55,18 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
     fd.delete("services"); selected.forEach((s) => fd.append("services", s));
     fd.set("budget", budget); fd.set("timeline", timeline); fd.set("source", window.location.href);
     if (file) fd.set("file", file); else fd.delete("file");
+    if (fd.get("website")) { setState("sent"); return; } // honeypot
+    // Static hosting with no form service configured: hand over to the visitor's email app.
+    if (!endpoint && IS_STATIC) {
+      if (!fallbackEmail) { setState("error"); setMessage("Online enquiries aren't connected yet. Please use WhatsApp or our social channels for now."); return; }
+      const body = ["Name: " + fd.get("name"), "Email: " + fd.get("email"), "Company: " + (fd.get("company") || "—"), "Services: " + selected.join(", "), "Budget: " + (budget || "—"), "Timeline: " + (timeline || "—"), "", String(fd.get("description") ?? ""), file ? "\n(I have a file to share — I'll attach it to this email.)" : ""].join("\n");
+      window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent("Project enquiry — " + fd.get("name"))}&body=${encodeURIComponent(body)}`;
+      setViaMail(true); setState("sent"); return;
+    }
+    if (endpoint) { fd.set("_subject", `Project enquiry — ${fd.get("name")}`); fd.set("_replyto", String(fd.get("email") ?? "")); fd.set("services", selected.join(", ")); }
     setState("sending"); setMessage("");
     try {
-      const res = await fetch("/api/enquiry", { method: "POST", body: fd });
+      const res = await fetch(endpoint || `${BASE_PATH}/api/enquiry`, { method: "POST", body: fd, headers: { Accept: "application/json" } });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) { setErrors(json.errors ?? {}); throw new Error(json.error || "Something went wrong. Please try again."); }
       setState("sent");
@@ -67,10 +78,12 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
   if (state === "sent") {
     return (
       <div className="rounded-[24px] bg-vermilion p-10 text-ink md:p-14" role="status">
-        <p className="mono">Enquiry received</p>
-        <p className="display fs-l mt-6">Thank you. We&apos;ll be in touch.</p>
-        <p className="mt-6 max-w-lg text-lg">A member of the team will read your brief personally and reply by email. If it&apos;s urgent, mention that in a follow-up and we&apos;ll prioritise it.</p>
-        <button onClick={() => { setState("idle"); form.current?.reset(); setSelected([]); setFile(null); }} className="mono mt-10 underline">Send another enquiry</button>
+        <p className="mono">{viaMail ? "Almost done" : "Enquiry received"}</p>
+        <p className="display fs-l mt-6">{viaMail ? "Your email is ready to send." : <>Thank you. We&apos;ll be in touch.</>}</p>
+        <p className="mt-6 max-w-lg text-lg">{viaMail
+          ? <>We&apos;ve opened your email app with your brief filled in. Press send there to reach us{file ? ", and attach your file" : ""}. If nothing opened, write to <a className="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</>
+          : <>A member of the team will read your brief personally and reply by email. If it&apos;s urgent, mention that in a follow-up and we&apos;ll prioritise it.</>}</p>
+        <button onClick={() => { setViaMail(false); setState("idle"); form.current?.reset(); setSelected([]); setFile(null); }} className="mono mt-10 underline">Send another enquiry</button>
       </div>
     );
   }

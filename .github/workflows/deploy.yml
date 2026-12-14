@@ -1,0 +1,56 @@
+# Publishes the website to GitHub Pages every time main changes
+# (including every save made in the /admin content editor).
+# One-time setup: repository Settings → Pages → Source: "GitHub Actions".
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build static site
+        run: npm run build:static
+        env:
+          # A custom domain sets base_path to "" automatically.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PLAUSIBLE_DOMAIN }}
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
+      - name: Point the content editor at this repository
+        run: |
+          sed -i "s#YOUR-GITHUB-USER/jaslinda-agency#${GITHUB_REPOSITORY}#" out/admin/config.yml
+          sed -i "s#^site_url: .*#site_url: ${{ steps.pages.outputs.base_url }}#" out/admin/config.yml
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

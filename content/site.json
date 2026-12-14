@@ -21,12 +21,30 @@
     "body": "Most businesses juggle a web developer, a designer, a social media freelancer and someone who 'does the automations'. Nobody sees the whole picture. We built Jaslinda Agency to be that whole picture: specialists who share one brief, one design language and one standard of execution."
   },
   "approach": [
-    { "title": "Discover", "body": "We listen first: your goals, audience, constraints and what success looks like. We review what exists before proposing anything new." },
-    { "title": "Strategize", "body": "We turn findings into a plan — scope, priorities, the right platforms and the disciplines involved — and agree it with you in writing." },
-    { "title": "Create", "body": "Designers, writers and producers develop the creative direction, then the assets themselves, with review points you can respond to." },
-    { "title": "Develop", "body": "Developers and automation specialists build, integrate and connect — on staging environments you can click through." },
-    { "title": "Refine", "body": "We test on real devices, check accessibility and performance, proofread everything and act on your feedback." },
-    { "title": "Deliver", "body": "Launch, handover, documentation and training — plus an optional plan for ongoing support and growth." }
+    {
+      "title": "Discover",
+      "body": "We listen first: your goals, audience, constraints and what success looks like. We review what exists before proposing anything new."
+    },
+    {
+      "title": "Strategize",
+      "body": "We turn findings into a plan — scope, priorities, the right platforms and the disciplines involved — and agree it with you in writing."
+    },
+    {
+      "title": "Create",
+      "body": "Designers, writers and producers develop the creative direction, then the assets themselves, with review points you can respond to."
+    },
+    {
+      "title": "Develop",
+      "body": "Developers and automation specialists build, integrate and connect — on staging environments you can click through."
+    },
+    {
+      "title": "Refine",
+      "body": "We test on real devices, check accessibility and performance, proofread everything and act on your feedback."
+    },
+    {
+      "title": "Deliver",
+      "body": "Launch, handover, documentation and training — plus an optional plan for ongoing support and growth."
+    }
   ],
   "cta": {
     "headline": "Have an idea? Let's make something remarkable.",
@@ -42,12 +60,45 @@
     "responseNote": "We reply to every enquiry personally."
   },
   "socials": [
-    { "label": "Instagram", "url": "" },
-    { "label": "LinkedIn", "url": "" },
-    { "label": "TikTok", "url": "" },
-    { "label": "YouTube", "url": "" },
-    { "label": "Behance", "url": "" }
+    {
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "label": "TikTok",
+      "url": ""
+    },
+    {
+      "label": "YouTube",
+      "url": ""
+    },
+    {
+      "label": "Behance",
+      "url": ""
+    }
   ],
-  "budgets": ["Under $500", "$500 – $1,500", "$1,500 – $5,000", "$5,000 – $15,000", "$15,000+", "Not sure yet"],
-  "timelines": ["As soon as possible", "Within 1 month", "1 – 3 months", "3+ months", "Flexible"]
+  "budgets": [
+    "Under $500",
+    "$500 – $1,500",
+    "$1,500 – $5,000",
+    "$5,000 – $15,000",
+    "$15,000+",
+    "Not sure yet"
+  ],
+  "timelines": [
+    "As soon as possible",
+    "Within 1 month",
+    "1 – 3 months",
+    "3+ months",
+    "Flexible"
+  ],
+  "forms": {
+    "enquiryEndpoint": "",
+    "newsletterEndpoint": "",
+    "note": "Only needed on static hosting (GitHub Pages). Paste the form URL from a form service such as Formspree (https://formspree.io/f/xxxx). Leave empty on Vercel/Netlify and use the server settings in .env instead."
+  }
 }

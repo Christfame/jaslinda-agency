@@ -62,7 +62,7 @@ Built to the brief's authenticity rules — nothing invented is presented as fac
 3. **Team profiles**: name, role, department, photo, bio, specialisations, skills.
 4. **Contact details & socials**: email, phone, WhatsApp number (enables the floating WhatsApp button), location, social URLs.
 5. **An enquiry destination**: a Resend API key + inbox address, and/or a webhook URL.
-6. **A GitHub repository + hosting** (Vercel or Netlify recommended) — needed for the CMS to save edits.
+6. **A GitHub repository + hosting.** GitHub Pages is free and already set up (see [Deploying](#deploying)); Vercel or Netlify is also supported. The repository is also what the CMS saves edits to.
 7. *(Optional)* Analytics ID, Mailchimp audience, an LLM API key if you want the chatbot to use a real model.
 
 ---
@@ -153,11 +153,33 @@ If neither is set the API returns 503 and the form tells the visitor online enqu
 
 ## Deploying
 
-**Vercel (recommended):** import the GitHub repo → framework is detected → add the environment variables from `.env.example` → deploy. Add your domain under *Settings → Domains* and set `NEXT_PUBLIC_SITE_URL`.
+There are two ways to publish. Both give you a real public website.
 
-**Netlify:** works the same with the Next.js runtime; switch the CMS backend to `git-gateway` for the simplest editor login.
+### Option A: GitHub Pages (free; only a GitHub account needed)
 
-The site is statically generated (≈ 294 pages) with two server routes (`/api/enquiry`, `/api/newsletter`). `sitemap.xml` and `robots.txt` are generated automatically.
+The repository includes `.github/workflows/deploy.yml`, which builds and publishes the site every time `main` changes. That includes every save made in the `/admin` editor.
+
+1. Put this project in a GitHub repository (e.g. `jaslinda-agency`).
+2. In the repository, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open the **Actions** tab and run **Publish website**, or push any change. After 2–4 minutes the site is live at `https://<your-user>.github.io/jaslinda-agency/`.
+4. **Your own domain** (e.g. `jaslinda.agency`): add it under **Settings → Pages → Custom domain**, then create the DNS records GitHub shows you at your domain registrar. The site automatically moves from `/jaslinda-agency/` to the root of your domain.
+
+GitHub Pages only serves files, so it can't run the `/api` routes. On this option:
+
+- **Enquiry form:** create a form at a form service, for example [Formspree](https://formspree.io), Getform or Basin. Paste its form URL into `content/site.json → forms.enquiryEndpoint`, or set it in `/admin → Site settings`. The form sends every field plus the attachment; whether attachments are kept depends on that service's plan. Until you set it, the form opens the visitor's email app with their brief filled in, addressed to `contact.email`. If no email is set either, it tells visitors enquiries aren't connected yet.
+- **Newsletter:** paste a form-service or Mailchimp-compatible URL into `forms.newsletterEndpoint`. The sign-up box stays hidden until one is set.
+- **Content editor (`/admin`):** the workflow points the editor at your repository automatically. Logging in with GitHub, however, needs a small OAuth helper (see "Content management"). Without the helper you can still edit everything in GitHub's web editor: open a file in `content/`, click the pencil, then commit. The site republishes itself.
+- **Analytics:** add repository variables `PLAUSIBLE_DOMAIN` or `GA_ID` under **Settings → Secrets and variables → Actions → Variables**.
+
+To build the static version yourself, run `npm run build:static`. The `out/` folder then works on any web host, including cPanel and shared hosting, if you upload it to the root of the domain.
+
+### Option B: Vercel or Netlify (server features built in)
+
+**Vercel:** import the GitHub repo. The framework is detected automatically. Add the environment variables from `.env.example`, then deploy. Add your domain under *Settings → Domains* and set `NEXT_PUBLIC_SITE_URL`. The `/api` routes deliver enquiries through Resend or your webhook, and no form service is needed. Leave `forms.*` in `site.json` empty.
+
+**Netlify:** works the same way with the Next.js runtime. Switch the CMS backend to `git-gateway` for the simplest editor login.
+
+The site is statically generated (≈ 290 pages). Server hosting adds two routes, `/api/enquiry` and `/api/newsletter`. `sitemap.xml` and `robots.txt` are generated automatically. Fonts are bundled in `app/fonts`, so builds never need to download anything.
 
 ---
 

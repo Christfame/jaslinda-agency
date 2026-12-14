@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Department, TeamMember } from "@/lib/types";
 import Motif from "@/components/art/Motif";
+import { asset } from "@/lib/base";
 
 /**
  * Shows real, published team members. Until profiles are added, it presents the
@@ -17,7 +18,7 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
             <li key={m.slug}>
               <Link href={`/team/${m.slug}`} className="group block" data-cursor="Profile">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-ink-2">
-                  {m.photo && <img src={m.photo} alt={`Portrait of ${m.name}`} loading="lazy" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0" />}
+                  {m.photo && <img src={asset(m.photo)} alt={`Portrait of ${m.name}`} loading="lazy" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0" />}
                   <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100" style={{ background: d?.theme.accent ?? "var(--color-vermilion)" }} />
                 </div>
                 <p className="mt-4 text-lg font-semibold">{m.name}</p>

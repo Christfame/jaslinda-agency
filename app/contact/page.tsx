@@ -32,6 +32,7 @@ export default function ContactPage() {
           <Suspense fallback={<div className="h-96" />}>
             <EnquiryForm
               departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: d.theme.accent, services: d.services.map((s) => s.name) }))}
+              endpoint={site.forms?.enquiryEndpoint ?? ""}
               budgets={site.budgets}
               timelines={site.timelines}
               fallbackEmail={contact.email}

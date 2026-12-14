@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import MotionProvider from "@/components/motion/MotionProvider";
 import Cursor from "@/components/motion/Cursor";
@@ -9,10 +9,14 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsApp from "@/components/layout/WhatsApp";
 import { getDepartments, getSite } from "@/lib/content";
+import { asset } from "@/lib/base";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
+// Fonts are bundled in app/fonts (Archivo, Instrument Serif, JetBrains Mono — all SIL Open Font
+// License) so builds never depend on downloading them.
+const archivo = localFont({ src: "./fonts/archivo.woff2", weight: "100 900", variable: "--font-archivo", display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }] });
+const instrument = localFont({ src: [{ path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" }, { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }], variable: "--font-instrument", display: "swap" });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap" });
 
 const site = getSite();
 
@@ -23,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: asset("/favicon.svg") },
 };
 
 export const viewport: Viewport = { themeColor: "#0d0c0a", width: "device-width", initialScale: 1 };

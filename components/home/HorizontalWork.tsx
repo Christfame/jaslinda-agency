@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import type { Project } from "@/lib/types";
 import ProjectArt from "@/components/art/ProjectArt";
 import { registerGsap, prefersReducedMotion } from "@/lib/motion";
+import { asset } from "@/lib/base";
 
 type P = Pick<Project, "slug" | "title" | "subtitle" | "summary" | "art" | "type" | "images"> & { typeLabel: string; category: string };
 
@@ -54,7 +55,7 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
           >
             <div className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
               <div data-art className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
-                {p.images[0] ? <img src={p.images[0]} alt="" className="h-full w-full object-cover" loading="lazy" /> : <ProjectArt art={p.art} />}
+                {p.images[0] ? <img src={asset(p.images[0])} alt="" className="h-full w-full object-cover" loading="lazy" /> : <ProjectArt art={p.art} />}
               </div>
               <span className="mono absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1.5 text-[0.62rem] text-paper backdrop-blur">{p.typeLabel}</span>
             </div>

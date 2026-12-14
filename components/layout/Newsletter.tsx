@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import { BASE_PATH } from "@/lib/base";
 
-export default function Newsletter() {
+export default function Newsletter({ endpoint = "" }: { endpoint?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [msg, setMsg] = useState("");
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -9,7 +10,10 @@ export default function Newsletter() {
     const data = new FormData(e.currentTarget);
     setState("sending");
     try {
-      const res = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.get("email"), company: data.get("company") }) });
+      if (data.get("company")) { setState("ok"); setMsg("You're on the list. Thank you."); return; }
+      const res = endpoint
+        ? await fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body: (() => { const f = new FormData(); f.set("email", String(data.get("email") ?? "")); f.set("_subject", "Newsletter sign-up"); return f; })() })
+        : await fetch(`${BASE_PATH}/api/newsletter`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: data.get("email"), company: data.get("company") }) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Something went wrong.");
       setState("ok"); setMsg("You're on the list. Thank you.");

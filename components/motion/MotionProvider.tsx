@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE_PATH } from "@/lib/base";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Lenis from "lenis";
@@ -45,8 +46,8 @@ export default function MotionProvider({ children }: { children: React.ReactNode
     if (transitioning.current) return;
     const { gsap } = registerGsap();
     const el = curtain.current;
-    const url = new URL(href, window.location.href);
-    if (url.pathname === window.location.pathname && url.search === window.location.search) {
+    const url = new URL(BASE_PATH + href, window.location.href);
+    if (url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "") && url.search === window.location.search) {
       if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: "smooth" });
       return;
     }
@@ -72,9 +73,11 @@ export default function MotionProvider({ children }: { children: React.ReactNode
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
       const url = new URL(href, window.location.href);
-      if (url.origin !== window.location.origin || url.pathname.startsWith("/admin") || url.pathname.startsWith("/api")) return;
+      let path = url.pathname;
+      if (BASE_PATH && (path === BASE_PATH || path.startsWith(BASE_PATH + "/"))) path = path.slice(BASE_PATH.length) || "/";
+      if (url.origin !== window.location.origin || path.startsWith("/admin") || path.startsWith("/api") || /\.[a-z0-9]{2,5}$/i.test(path)) return;
       e.preventDefault();
-      navigate(url.pathname + url.search + url.hash);
+      navigate(path + url.search + url.hash);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

@@ -5,6 +5,7 @@ import ProjectCard from "@/components/ui/ProjectCard";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartment, getProject, getTeam } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
+import { asset } from "@/lib/base";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,7 +31,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
       <section className="pb-[10vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-5">
-            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-black/20">{m.photo && <img src={m.photo} alt={`Portrait of ${m.name}`} className="h-full w-full object-cover" />}</div>
+            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-black/20">{m.photo && <img src={asset(m.photo)} alt={`Portrait of ${m.name}`} className="h-full w-full object-cover" />}</div>
           </div>
           <div className="col-span-12 flex flex-col justify-end md:col-span-7 md:pl-8">
             <Link href="/team" className="mono ulink mb-8 w-fit opacity-70">← Team</Link>

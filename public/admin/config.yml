@@ -64,6 +64,15 @@ collections:
             label: Final call to action
             widget: object
             fields: [{ name: headline, label: Headline, widget: string }, { name: button, label: Button label, widget: string }]
+          - name: forms
+            label: Form delivery (GitHub Pages only)
+            widget: object
+            collapsed: true
+            hint: "Only needed when the site is hosted on GitHub Pages. Paste the form URL from a form service such as Formspree. Leave empty on Vercel or Netlify."
+            fields:
+              - { name: enquiryEndpoint, label: Enquiry form URL, widget: string, required: false }
+              - { name: newsletterEndpoint, label: Newsletter sign-up URL, widget: string, required: false }
+              - { name: note, label: Note, widget: hidden, required: false }
           - name: contact
             label: Contact details
             widget: object

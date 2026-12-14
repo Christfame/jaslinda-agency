@@ -110,6 +110,7 @@ export type SiteSettings = {
   intro: { kicker: string; statement: string; body: string };
   approach: { title: string; body: string }[];
   cta: { headline: string; button: string };
+  forms?: { enquiryEndpoint: string; newsletterEndpoint: string; note?: string };
   contact: {
     email: string; phone: string; whatsapp: string; whatsappMessage: string;
     location: string; hours: string; responseNote: string;

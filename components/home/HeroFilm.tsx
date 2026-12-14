@@ -6,6 +6,7 @@ import { SCENES, SCENE_DURATION } from "./filmScenes";
 import Magnetic from "@/components/motion/Magnetic";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { registerGsap, prefersReducedMotion } from "@/lib/motion";
+import { asset } from "@/lib/base";
 
 type VideoCfg = { src: string; srcMobile: string; poster: string; hasAudio: boolean };
 
@@ -29,7 +30,7 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
   useEffect(() => {
     if (!hasVideo) return;
     const mobile = window.matchMedia("(max-width: 767px)").matches;
-    setVideoSrc(mobile && video.srcMobile ? video.srcMobile : video.src);
+    setVideoSrc(asset(mobile && video.srcMobile ? video.srcMobile : video.src));
   }, [hasVideo, video.src, video.srcMobile]);
 
   useEffect(() => { if (prefersReducedMotion()) setPlaying(false); }, []);
@@ -137,7 +138,7 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
               ref={videoEl}
               className="absolute inset-0 h-full w-full object-cover"
               src={videoSrc}
-              poster={video.poster || undefined}
+              poster={asset(video.poster) || undefined}
               autoPlay muted playsInline loop preload="metadata"
               onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
               aria-label="Jaslinda Agency welcome film"

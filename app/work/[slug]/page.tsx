@@ -5,6 +5,7 @@ import ProjectArt from "@/components/art/ProjectArt";
 import TypeBadge from "@/components/ui/TypeBadge";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getCategories, getDepartments, getProject, getProjects } from "@/lib/content";
+import { asset } from "@/lib/base";
 
 export function generateStaticParams() { return getProjects().map((p) => ({ slug: p.slug })); }
 
@@ -43,7 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div style={{ background: a.bg }}>
         <div className="wrap pb-[6vh]">
           <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[16/9]">
-            {p.images[0] ? <img src={p.images[0]} alt={`${p.title} — desktop view`} className="h-full w-full object-cover object-top" /> : <ProjectArt art={a} />}
+            {p.images[0] ? <img src={asset(p.images[0])} alt={`${p.title} — desktop view`} className="h-full w-full object-cover object-top" /> : <ProjectArt art={a} />}
           </div>
         </div>
       </div>
@@ -82,10 +83,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {(p.images.length > 1 || p.video) && (
         <section className="env-ink py-[10vh]">
           <div className="wrap grid gap-6 md:grid-cols-12">
-            {p.video && <video className="rounded-2xl md:col-span-12" src={p.video} controls playsInline preload="metadata" />}
+            {p.video && <video className="rounded-2xl md:col-span-12" src={asset(p.video)} controls playsInline preload="metadata" />}
             {p.images.slice(1).map((src, i) => (
               <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
-                <img src={src} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
+                <img src={asset(src)} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
               </figure>
             ))}
           </div>

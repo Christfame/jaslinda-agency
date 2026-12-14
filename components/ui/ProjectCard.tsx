@@ -2,13 +2,14 @@ import Link from "next/link";
 import type { Project } from "@/lib/types";
 import ProjectArt from "@/components/art/ProjectArt";
 import TypeBadge from "./TypeBadge";
+import { asset } from "@/lib/base";
 
 export default function ProjectCard({ project: p, categoryLabel, size = "md" }: { project: Project; categoryLabel?: string; size?: "md" | "lg" }) {
   return (
     <Link href={`/work/${p.slug}`} className="group block" data-cursor="View">
       <div className={`relative overflow-hidden rounded-[18px] ${size === "lg" ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
         <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
-          {p.images[0] ? <img src={p.images[0]} alt={`${p.title} preview`} loading="lazy" className="h-full w-full object-cover object-top" /> : <ProjectArt art={p.art} />}
+          {p.images[0] ? <img src={asset(p.images[0])} alt={`${p.title} preview`} loading="lazy" className="h-full w-full object-cover object-top" /> : <ProjectArt art={p.art} />}
         </div>
         <TypeBadge type={p.type} className="absolute left-3 top-3 bg-ink/60 text-paper backdrop-blur" />
       </div>

@@ -1,6 +1,7 @@
-node_modules
-.next
-.env*.local
 .env
-out
+.env*.local
+.next
 jaslinda-agency-source.zip
+node_modules
+out
+out/

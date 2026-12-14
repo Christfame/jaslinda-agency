@@ -2,6 +2,7 @@ import Link from "next/link";
 import { NAV } from "@/lib/nav";
 import type { Department, SiteSettings } from "@/lib/types";
 import Newsletter from "./Newsletter";
+import { IS_STATIC } from "@/lib/base";
 
 export default function Footer({ site, departments }: { site: SiteSettings; departments: Department[] }) {
   const { contact } = site;
@@ -11,7 +12,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
       <div className="wrap grid grid-cols-12 gap-y-14 gap-x-6">
         <div className="col-span-12 lg:col-span-5">
           <p className="serif-i fs-l leading-[1.02]">Creative thinking.<br />Digital execution.<br /><span className="text-vermilion">Endless possibilities.</span></p>
-          <div className="mt-10 max-w-md"><Newsletter /></div>
+          {(!IS_STATIC || site.forms?.newsletterEndpoint) && <div className="mt-10 max-w-md"><Newsletter endpoint={site.forms?.newsletterEndpoint ?? ""} /></div>}
         </div>
         <nav className="col-span-6 md:col-span-4 lg:col-span-2" aria-label="Footer">
           <p className="mono mb-5 text-paper/40">Navigate</p>
