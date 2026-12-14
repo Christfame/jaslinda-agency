@@ -94,7 +94,7 @@ public/uploads/          images, videos and files uploaded through the CMS
 2. In `public/admin/config.yml` set `backend.repo` to `your-user/your-repo`.
 3. Choose an authentication route:
    - **Netlify hosting (simplest):** change the backend to `name: git-gateway`, enable *Identity* and *Git Gateway* in Netlify, and invite editors by email.
-   - **Vercel or elsewhere:** create a GitHub OAuth App and deploy a small OAuth proxy (e.g. [decap-proxy](https://github.com/sterlingwes/decap-proxy) on Cloudflare Workers, free), then set `backend.base_url` to it. Editors sign in with their GitHub accounts (they need write access to the repo).
+   - **Vercel or elsewhere:** create a GitHub OAuth App and deploy a small Decap-compatible OAuth provider (several open-source ones run free on Cloudflare Workers or Vercel — see the Decap docs on *External OAuth clients*), then set `backend.base_url` to it. Editors sign in with their GitHub accounts (they need write access to the repo).
 4. **Local editing without login:** run `npx decap-server` in one terminal and `npm run dev` in another, then open `http://localhost:3000/admin`.
 
 ---

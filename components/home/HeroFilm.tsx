@@ -73,9 +73,11 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
       const fade = Math.min(1, p / 0.08, (1 - p) / 0.08);
       ctx.save();
       ctx.globalAlpha = fade;
-      if (w < h) { ctx.translate(-0.12 * w, -0.14 * h); }
+      if (w < h) { ctx.translate(-0.12 * w, -0.2 * h); }
       sc.draw(ctx, w, h, p, now / 1000, sc.accent);
       ctx.restore();
+      // Portrait screens: recede the scene so the headline stays legible.
+      if (w < h) { ctx.fillStyle = "rgba(13,12,10,0.62)"; ctx.fillRect(0, 0, w, h); }
       // Wipe between scenes
       if (p > 0.94) { ctx.fillStyle = sc.accent; ctx.fillRect(0, 0, w * ((p - 0.94) / 0.06), h); }
       if (p < 0.06) { ctx.fillStyle = SCENES[(idx + SCENES.length - 1) % SCENES.length].accent; ctx.fillRect(w * (p / 0.06), 0, w, h); }
