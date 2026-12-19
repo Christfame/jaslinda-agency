@@ -1,8 +1,8 @@
 import { PAL } from "./palettes";
 import type { SampleSpec } from "./types";
 
-const flow = (o: Partial<SampleSpec> & { brand: string; caption: string; title: string; tool: string; steps: string[][] }): SampleSpec => ({ kind: "flow", label: "Automation workflow", p: PAL.mint, ...o }) as SampleSpec;
-const chat = (o: Partial<SampleSpec> & { brand: string; caption: string; bot: string; messages: string[][]; side: string[][] }): SampleSpec => ({ kind: "chat", label: "AI assistant", p: PAL.sky, ...o }) as SampleSpec;
+const flow = (o: Partial<SampleSpec> & { brand: string; caption: string; title: string; tool: string; steps: string[][] }): SampleSpec => ({ kind: "flow", label: "Interactive automation demo", p: PAL.mint, ...o }) as SampleSpec;
+const chat = (o: Partial<SampleSpec> & { brand: string; caption: string; bot: string; messages: string[][]; side: string[][] }): SampleSpec => ({ kind: "chat", label: "Interactive AI assistant demo", p: PAL.sky, ...o }) as SampleSpec;
 const img = (o: Partial<SampleSpec> & { brand: string; caption: string; prompt: string; tiles: string[] }): SampleSpec => ({ kind: "images", label: "Generated visuals", p: PAL.plum, ...o }) as SampleSpec;
 const vid = (o: Partial<SampleSpec> & { brand: string; caption: string; scenes: string[] }): SampleSpec => ({ kind: "video", label: "Video edit", p: PAL.coral, ...o }) as SampleSpec;
 

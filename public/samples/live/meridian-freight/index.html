@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meridian Freight — sample website by Jaslinda Agency</title>
+<style>@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100;
+  src: url(../fonts/sora-latin-100-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200;
+  src: url(../fonts/sora-latin-200-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(../fonts/sora-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/sora-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../fonts/sora-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../fonts/sora-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../fonts/sora-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(../fonts/sora-latin-800-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.6);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}.modal.open{display:flex}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.smp{position:fixed;left:14px;bottom:14px;z-index:60;background:rgba(17,17,17,.9);color:#fff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.06em;padding:9px 12px;border-radius:999px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}.smp i{width:7px;height:7px;border-radius:50%;background:#ff5a1f}
+[hidden]{display:none!important}@media(max-width:600px){.smp{font-size:9px;padding:7px 10px;left:8px;bottom:8px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}html,body{overflow-x:clip}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}img,svg{display:block}a{color:inherit;text-decoration:none}
+body{font-family:Sora;background:#06141f;color:#e7f1f3}
+.wrap{max-width:1260px;margin:0 auto;padding:0 40px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:90px}.logo{font-weight:700;font-size:22px;letter-spacing:.08em}.logo i{color:#3ad6c4;font-style:normal}
+.links{display:flex;gap:32px;font-size:14px;color:#a7bdc4}
+.btn{display:inline-flex;gap:8px;align-items:center;background:#3ad6c4;color:#06141f;border-radius:6px;padding:15px 24px;font-weight:600;font-size:15px}.btn.o{background:transparent;color:#e7f1f3;border:1px solid #2a4452}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding-top:30px;padding-bottom:80px}
+.k{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#3ad6c4}
+h1{font-size:76px;line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:22px 0}
+.hero p{font-size:19px;color:#a7bdc4;line-height:1.6;max-width:540px}
+.row{display:flex;gap:12px;margin-top:34px}
+.bar{border-top:1px solid #16303e;border-bottom:1px solid #16303e}.bar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}.bar div{padding:34px 0;border-right:1px solid #16303e;padding-left:28px}.bar div:first-child{padding-left:0}.bar b{font-size:22px;display:block}.bar small{color:#7f98a1}
+section{padding:110px 0}
+h2{font-size:54px;letter-spacing:-.04em;line-height:1.05;font-weight:600;max-width:760px;margin-top:14px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#16303e;margin-top:56px;border:1px solid #16303e}.s{background:#06141f;padding:36px}.s i{font-style:normal;color:#3ad6c4;font-size:14px}.s h3{font-size:24px;margin:50px 0 10px;letter-spacing:-.02em}.s p{color:#90a8b0;line-height:1.6}
+.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}.in{border:1px solid #16303e;border-radius:12px;padding:26px;height:200px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#0b2130,#06141f)}.in b{font-size:20px}.in span{color:#3ad6c4}
+.track{background:#0b2130;border-radius:20px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tr{background:#06141f;border:1px solid #16303e;border-radius:14px;padding:24px}.tr input{all:unset}.tf{border:1px solid #2a4452;border-radius:8px;padding:14px;color:#7f98a1;margin-bottom:16px}
+.tl{display:grid;gap:14px}.tl div{display:grid;grid-template-columns:16px 1fr auto;gap:14px;align-items:center;font-size:15px}.tl i{width:12px;height:12px;border-radius:50%;background:#3ad6c4}.tl .p i{background:#2a4452}.tl span{color:#7f98a1;font-size:13px}
+footer{padding:50px 0;border-top:1px solid #16303e;color:#7f98a1;font-size:14px}footer .wrap{display:flex;justify-content:space-between}
+@media(max-width:700px){.wrap{padding:0 20px}.links,nav .btn{display:none}.hero .wrap{grid-template-columns:1fr}h1{font-size:44px}.bar .wrap,.svc,.ind,.track{grid-template-columns:1fr 1fr}.svc,.track{grid-template-columns:1fr}h2{font-size:36px}.track{padding:24px}section{padding:70px 0}footer .wrap{flex-direction:column;gap:8px}}
+</style></head><body>
+<nav><div class="wrap"><div class="logo">MERIDIAN<i>/</i>FREIGHT</div><div class="links"><a>Services</a><a>Industries</a><a>Network</a><a>Insights</a><a>Careers</a></div><div style="display:flex;gap:10px"><a class="btn o">Track shipment</a><a class="btn">Get a quote</a></div></div></nav>
+<header class="hero"><div class="wrap"><div><div class="k">Global logistics</div><h1>Freight that moves at the speed of your business.</h1><p>Ocean, air and road freight with one team, one platform and full visibility from factory floor to final mile.</p><div class="row"><a class="btn">Request a quote →</a><a class="btn o">Explore services</a></div></div><div><svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%" ><defs><radialGradient id="gl" cx=".35" cy=".35"><stop offset="0" stop-color="#1f5c74"/><stop offset="1" stop-color="#071a2a"/></radialGradient></defs>
+<circle cx="400" cy="400" r="320" fill="url(#gl)"/><ellipse cx="400" cy="400" rx="320" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="300.7016386514907" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="245.13422179807296" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="160.00000000000003" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="55.56741685341773" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="55.5674168534177" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="159.99999999999994" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="245.13422179807293" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="300.70163865149067" ry="320" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/>
+<ellipse cx="400" cy="130" rx="171.75564037317667" ry="24.045789652244736" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="220" rx="264.5751311064591" ry="37.04051835490427" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="310" rx="307.08305065568175" ry="42.99162709179545" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="400" rx="320" ry="44.800000000000004" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="490" rx="307.08305065568175" ry="42.99162709179545" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="580" rx="264.5751311064591" ry="37.04051835490427" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/><ellipse cx="400" cy="670" rx="171.75564037317667" ry="24.045789652244736" fill="none" stroke="#3ad6c4" stroke-opacity=".18"/>
+<path d="M230 300 Q 395 110 560 250" stroke="#3ad6c4" stroke-width="2.5" fill="none"/><circle cx="230" cy="300" r="7" fill="#3ad6c4"/><circle cx="560" cy="250" r="7" fill="#fff"/><path d="M260 460 Q 430 280 600 420" stroke="#3ad6c4" stroke-width="2.5" fill="none"/><circle cx="260" cy="460" r="7" fill="#3ad6c4"/><circle cx="600" cy="420" r="7" fill="#fff"/><path d="M330 560 Q 425 190 520 330" stroke="#3ad6c4" stroke-width="2.5" fill="none"/><circle cx="330" cy="560" r="7" fill="#3ad6c4"/><circle cx="520" cy="330" r="7" fill="#fff"/><path d="M480 200 Q 545 60 610 520" stroke="#3ad6c4" stroke-width="2.5" fill="none"/><circle cx="480" cy="200" r="7" fill="#3ad6c4"/><circle cx="610" cy="520" r="7" fill="#fff"/></svg></div></div></header>
+<div class="bar"><div class="wrap"><div><b>Ocean</b><small>FCL & LCL</small></div><div><b>Air</b><small>Express & charter</small></div><div><b>Road</b><small>FTL & LTL</small></div><div><b>Warehousing</b><small>Pick, pack, store</small></div></div></div>
+<section><div class="wrap"><div class="k">Services</div><h2>End-to-end supply chain, managed for you.</h2><div class="svc">
+<div class="s"><i>01</i><h3>Freight forwarding</h3><p>Door-to-door shipping across sea, air and land with a single point of contact.</p></div><div class="s"><i>02</i><h3>Customs brokerage</h3><p>Documentation and clearance handled before your goods arrive.</p></div><div class="s"><i>03</i><h3>Contract logistics</h3><p>Warehousing and fulfilment that scales with your peaks.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="k">Industries</div><h2>Specialists in the goods that matter.</h2><div class="ind"><div class="in"><span>→</span><b>Retail & e-commerce</b></div><div class="in"><span>→</span><b>Automotive</b></div><div class="in"><span>→</span><b>Healthcare</b></div><div class="in"><span>→</span><b>Food & beverage</b></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="track"><div><div class="k">Visibility</div><h2>Know where every shipment is.</h2><p style="color:#a7bdc4;font-size:18px;line-height:1.6;margin-top:16px">Live milestones, documents and alerts in one customer portal.</p></div>
+<div class="tr"><div class="tf">Tracking number: MRD-000000</div><div class="tl"><div><i></i>Picked up · Origin warehouse<span>Done</span></div><div><i></i>Departed port<span>Done</span></div><div><i></i>In transit · At sea<span>Now</span></div><div class="p"><i></i>Customs clearance<span>Next</span></div><div class="p"><i></i>Delivered<span>—</span></div></div></div></div></div></section>
+<footer><div class="wrap"><span class="logo" style="font-size:16px">MERIDIAN<i>/</i>FREIGHT</span><span>A fictional company — corporate website design sample.</span></div></footer><div class="smp"><i></i>SAMPLE SITE · FICTIONAL BRAND · BY JASLINDA AGENCY</div><script>
+// Shared sample-site behaviour: menus, tabs, accordions, modals and demo forms.
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-open]"); if (t) { e.preventDefault(); document.getElementById(t.dataset.open)?.classList.add("open"); document.body.style.overflow = "hidden"; }
+  const c = e.target.closest("[data-close]") || (e.target.classList?.contains("modal") ? e.target : null); if (c) { e.preventDefault(); c.closest(".modal")?.classList.remove("open"); document.body.style.overflow = ""; }
+  const tab = e.target.closest("[data-tab]"); if (tab) { const g = tab.dataset.group; document.querySelectorAll('[data-group="'+g+'"]').forEach((x) => x.classList.toggle("on", x === tab)); document.querySelectorAll('[data-pane="'+g+'"]').forEach((p) => p.hidden = p.dataset.key !== tab.dataset.tab); }
+  const acc = e.target.closest("[data-acc]"); if (acc) acc.parentElement.classList.toggle("open");
+  const mm = e.target.closest("[data-menu]"); if (mm) document.body.classList.toggle("menu-open");
+  const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href").length > 1) { const el = document.querySelector(a.getAttribute("href")); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth" }); document.body.classList.remove("menu-open"); } }
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-demo]"); if (!f) return; e.preventDefault();
+  const ok = f.querySelector(".ok") || document.getElementById(f.dataset.demo); if (ok) { ok.hidden = false; ok.classList.add("show"); }
+  const ref = "SMP-" + Math.random().toString(36).slice(2, 7).toUpperCase(); f.querySelectorAll("[data-ref]").forEach((x) => x.textContent = ref);
+  f.querySelectorAll("[data-hide-on-ok]").forEach((x) => x.hidden = true);
+});
+const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && x.target.classList.add("in")), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((x) => io.observe(x));
+</script></body></html>

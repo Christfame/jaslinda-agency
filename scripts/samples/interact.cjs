@@ -1,0 +1,23 @@
+const { chromium } = require("playwright");
+const http = require("http"), fs = require("fs"), path = require("path");
+const ROOT = require("path").join(__dirname, "../../public/samples/live");
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; const f = path.join(ROOT, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200); fs.createReadStream(f).pipe(r); }).listen(3402);
+const S = "tmp/shots/";
+(async () => {
+  const b = await chromium.launch(); const errs = [];
+  const go = async (id, w = 1440) => { const p = await b.newPage({ viewport: { width: w, height: 900 } }); p.on("pageerror", (e) => errs.push(id + ": " + e.message)); await p.goto(`http://localhost:3402/${id}/`); await p.waitForTimeout(400); return p; };
+  let p = await go("harbor-estates");
+  await p.click('#chips [data-c="rent"]'); console.log("harbor rent visible", await p.$$eval(".card", (c) => c.filter((x) => x.style.display !== "none").length));
+  await p.click('#chips [data-c="all"]'); await p.click(".card >> nth=1"); await p.click("#m2 [data-thumb] >> nth=2");
+  await p.selectOption("#m2 select", { index: 1 }); await p.fill("#m2 input >> nth=0", "Test"); await p.fill("#m2 input[type=email]", "a@b.co"); await p.click("#m2 .btn");
+  console.log("harbor modal ok", await p.isVisible("#m2 .ok")); await p.screenshot({ path: S + "i-harbor.jpg", quality: 60 });
+  await p.click("#m2 [data-close]"); await p.fill("#price", "1000000"); console.log("harbor pay", await p.textContent("#pay")); await p.close();
+  p = await go("casa-lumen"); await p.selectOption("#gu", "4"); console.log("casa off", await p.$$eval(".room.off", (x) => x.length)); await p.click('[data-pick="family"]'); console.log("casa total", await p.textContent("#lines .t")); await p.screenshot({ path: S + "i-casa.jpg", quality: 60 }); await p.close();
+  p = await go("ember-oak"); await p.click('[data-tab="mains"]'); console.log("ember mains visible", await p.isVisible('[data-key="mains"]')); await p.click("#slots button:not([disabled]) >> nth=2"); console.log("ember btn", await p.textContent("#go")); await p.close();
+  p = await go("tidewater-kayak"); await p.click('[data-c="a"][data-d="1"]'); await p.click('[data-c="c"][data-d="1"]'); console.log("tide total", await p.textContent("#tot")); await p.close();
+  p = await go("halden-dental"); await p.click("#svc button >> nth=0"); await p.click("#next"); await p.click("#days button:not([disabled]) >> nth=0"); await p.click("#times button >> nth=1"); await p.click("#next"); console.log("halden pick", await p.textContent("#pick")); await p.screenshot({ path: S + "i-halden.jpg", quality: 60 }); await p.close();
+  p = await go("mare-skin"); await p.click('[data-add="serum"]'); await p.click('#closeCart'); await p.click('[data-add="oil"]'); console.log("mare sub", await p.textContent("#sub")); await p.click("#closeCart");
+  await p.click("[data-qa] >> nth=0"); await p.click("[data-qa] >> nth=0"); await p.click("[data-qa] >> nth=1"); await p.click("#addAll"); await p.waitForTimeout(500); console.log("mare count", await p.textContent("#count")); await p.screenshot({ path: S + "i-mare.jpg", quality: 60 }); await p.close();
+  p = await go("harbor-estates", 390); await p.click("[data-menu]"); console.log("menu open", await p.isVisible(".mnav")); await p.close();
+  console.log("errors", errs); await b.close(); srv.close();
+})();

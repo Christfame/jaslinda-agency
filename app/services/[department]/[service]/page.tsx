@@ -90,7 +90,13 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
                 <p className="mono mb-3" style={{ color: d.theme.accent }}>What you get</p>
                 <h2 data-split className="display fs-l">A sample of {s.name.toLowerCase()}.</h2>
               </div>
-              <p className="max-w-sm text-sm opacity-65">An illustrative mock-up of the kind of deliverable this service produces. The brand is invented and any figures are sample data.</p>
+              <p className="max-w-sm text-sm opacity-65">{({
+                website: "A finished, working sample website you can use right here. The brand is invented, and nothing you enter is sent.",
+                flow: "A working demo: press Run and watch each step execute. The brand is invented and the run is simulated in your browser.",
+                chat: "A working demo conversation you can step through. The brand is invented and the replies are scripted.",
+                film: "A finished sample film made by our team. The brand is invented.",
+                covers: "Finished sample cover designs. The titles and authors are invented.",
+              } as Record<string, string>)[sample.kind] ?? "An illustrative mock-up of the kind of deliverable this service produces. The brand is invented and any figures are sample data."}</p>
             </div>
             <Sample spec={sample} accent={d.theme.accent} onAccent={d.theme.bg} />
           </div>

@@ -1,28 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import { asset } from "@/lib/base";
 import { COVERS } from "@/lib/samples/real";
+import { LiveSite } from "./LiveSite";
 
-/** A full concept website: scrollable desktop page in a browser window, plus the phone view. */
+/** A full concept website, now a live clickable page. */
 export function WebsiteSample({ id, url, brand }: { id: string; url: string; brand: string }) {
-  return (
-    <div className="grid items-start gap-6 md:grid-cols-[1fr_220px]">
-      <div className="overflow-hidden rounded-xl border border-black/10 bg-white text-black shadow-2xl">
-        <div className="flex items-center gap-2 border-b border-black/10 bg-[#ece7df] px-4 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="mono ml-3 flex-1 truncate rounded-md bg-white px-3 py-1 text-[0.7rem] text-black/60">{url}</span>
-        </div>
-        <div className="max-h-[70vh] overflow-y-auto" data-lenis-prevent>
-          <img src={asset(`/samples/sites/${id}-full.jpg`)} alt={`${brand} website design, full page`} loading="lazy" className="block h-auto w-full" />
-        </div>
-      </div>
-      <div className="mx-auto w-[200px] rounded-[34px] bg-[#111] p-2 shadow-2xl md:mx-0 md:w-full">
-        <div className="overflow-hidden rounded-[27px] bg-white">
-          <img src={asset(`/samples/sites/${id}-mobile.jpg`)} alt={`${brand} website on a phone`} loading="lazy" className="block h-auto w-full" />
-        </div>
-        
-      </div>
-    </div>
-  );
+  return <LiveSite id={id} url={url} brand={brand} />;
 }
 
 /** A rendered sample film, played muted on loop with controls. */

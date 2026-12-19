@@ -8,11 +8,11 @@
     "headline": "Welcome to Jaslinda Agency.",
     "statement": "Where creativity, technology and intelligent digital solutions come together to shape what comes next.",
     "video": {
-      "src": "/uploads/video/showreel.mp4",
-      "srcMobile": "/uploads/video/showreel-mobile.mp4",
-      "poster": "/uploads/video/showreel.jpg",
-      "hasAudio": false,
-      "note": "Showreel of live client websites (silent). Replace with your own film here (MP4/WebM)."
+      "src": "/uploads/video/welcome.mp4",
+      "srcMobile": "/uploads/video/welcome-mobile.mp4",
+      "poster": "/uploads/video/welcome.jpg",
+      "hasAudio": true,
+      "note": "Welcome film: Mixkit stock footage and music (free licence), real client and sample-site screens, kinetic titles. The older client-site showreel is still at /uploads/video/showreel.mp4."
     }
   },
   "intro": {

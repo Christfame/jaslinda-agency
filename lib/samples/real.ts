@@ -49,7 +49,7 @@ export const COVERS: { id: string; title: string; author: string; genre: string 
 /** A full concept website: desktop page you can scroll, plus the mobile view. */
 export const site = (id: keyof typeof SITES & string, label: string, caption?: string): SampleSpec => {
   const s = SITES[id];
-  return { kind: "website", id, label, brand: s.brand, url: s.url, p: PAL.clay, caption: caption ?? `A complete website design for ${s.about}. Scroll inside the window to see the whole page.` } as SampleSpec;
+  return { kind: "website", id, label, brand: s.brand, url: s.url, p: PAL.clay, caption: caption ?? `A finished, working sample website for ${s.about}. Click around: it scrolls, plays video and the forms respond.` } as SampleSpec;
 };
 
 /** A rendered sample film. */

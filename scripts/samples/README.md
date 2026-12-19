@@ -14,3 +14,21 @@ FILMS_MODULE=showreel.mjs OUT=../../public/uploads/video node render-films.mjs  
 ```
 
 The scripts default to absolute output paths. Set `OUT` and `COVERS` to point them somewhere else.
+
+## Live sample websites (`live/`)
+
+Clickable sample sites published at `public/samples/live/<id>/` and embedded on the service pages.
+
+- `node live/harbor.mjs` (and `casa`, `ember`, `tide`, `halden`, `mare`) write the six flagship sites with `livekit.mjs`.
+- `node live/port.mjs` publishes the other concept sites from `sites/*.mjs` as live pages.
+- Photos and video loops live in `public/samples/live/media/`. They are frames and clips from Mixkit stock videos (free licence, commercial use, no attribution required).
+- `node shot-live.cjs <ids…>` screenshots desktop and mobile; `node interact.cjs` clicks through the forms, filters, cart and booking flows.
+
+## Welcome film (`intro.mjs`)
+
+The homepage hero film. To rebuild:
+
+1. Download the Mixkit clips listed in `intro.mjs` and cut all-intra clips into `tmp/intro/` (`ffmpeg -ss <start> -t 5 -i raw.mp4 -vf scale=1600:-2,fps=25 -c:v libx264 -g 1 -crf 20 -an tmp/intro/c<id>.mp4`).
+2. Screenshot `harbor-estates` and `mare-skin` full pages into `tmp/intro/` (`OUTDIR=tmp/intro Q=88 node shot-live.cjs …`).
+3. `OUT=tmp/out FPS=25 FILMS_MODULE=intro.mjs node render-films.mjs welcome welcome-mobile`.
+4. Add the music: Mixkit "Motivating Mornings" by Ahjay Stelino (Mixkit Stock Music Free License), cut to the film length with a fade-out.
