@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/samples/films/lumen-drop-ugc.jpg"
+  ],
+  "video": "/samples/films/lumen-drop-ugc.mp4",
   "results": [],
   "slug": "glow-serum-ai-ugc-ad",
   "title": "Lumen Drop Serum",
@@ -22,7 +24,7 @@
     "ai-ugc",
     "ai-video"
   ],
-  "summary": "A set of vertical AI UGC ad concepts for a fictional serum, testing three hooks across the same product story.",
+  "summary": "A set of vertical AI UGC ad concepts for a fictional serum, testing three hooks across the same product story. The sample film shown is cut from licensed stock footage (Mixkit) with an AI voice-over (Kokoro); it is not AI-generated footage, and the brand is fictional.",
   "objective": "Demonstrate how one product brief becomes multiple testable ad variations — different hooks, presenters and calls to action — without a physical shoot.",
   "decisions": [
     "Three hook angles: problem-first ('my skin looked tired by 3pm'), curiosity ('the one step I stopped skipping'), and demo-first.",
@@ -50,5 +52,6 @@
     "muted": "#5A3A30",
     "headline": "I stopped skipping this one step",
     "sub": "AI presenter · 9:16 · 0:22"
-  }
+  },
+  "videoVertical": true
 }

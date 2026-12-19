@@ -1,6 +1,8 @@
 {
   "url": "",
-  "images": [],
+  "images": [
+    "/uploads/work/concept/halden-dental-website.jpg"
+  ],
   "video": "",
   "results": [],
   "slug": "halden-dental-website",
@@ -22,7 +24,7 @@
     "website-design",
     "ai-automation"
   ],
-  "summary": "A reassuring clinic website concept with transparent treatment pages and an assistant that answers FAQs and starts bookings.",
+  "summary": "A reassuring clinic website concept with transparent treatment pages and an assistant that answers FAQs and starts bookings. Screens shown are our working sample site, placed on a stock-footage laptop.",
   "objective": "Reduce anxiety and phone calls: answer common questions clearly and make booking possible at any hour.",
   "decisions": [
     "Soft, warm palette and photography direction away from clinical whites.",

@@ -1,6 +1,8 @@
 {
   "url": "",
-  "images": [],
+  "images": [
+    "/samples/covers/the-quiet-ledger.jpg"
+  ],
   "video": "",
   "results": [],
   "slug": "quiet-ledger-ghostwriting-sample",

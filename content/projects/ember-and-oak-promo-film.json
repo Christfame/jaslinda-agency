@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/samples/films/ember-oak-promo.jpg"
+  ],
+  "video": "/samples/films/ember-oak-promo.mp4",
   "results": [],
   "slug": "ember-and-oak-promo-film",
   "title": "Ember & Oak",
@@ -21,7 +23,7 @@
     "video-production",
     "ai-video"
   ],
-  "summary": "An edit plan and storyboard for a 45-second promotional film for a fictional wood-fire restaurant, with vertical cut-downs.",
+  "summary": "An edit plan and storyboard for a 45-second promotional film for a fictional wood-fire restaurant, with vertical cut-downs. The sample cut shown is edited from licensed stock footage (Mixkit) with licensed music.",
   "objective": "Capture warmth and craft in under a minute, then repurpose the same shoot into a month of Reels.",
   "decisions": [
     "Sound-led edit: the crackle of the fire as the opening beat.",

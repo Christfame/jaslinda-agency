@@ -65,6 +65,8 @@ export type Project = {
   url: string;
   images: string[];
   video: string;
+  /** True when the video is portrait (9:16): shown contained over a blurred backdrop. */
+  videoVertical?: boolean;
   art: ProjectArt;
 };
 

@@ -1,6 +1,8 @@
 {
   "url": "",
-  "images": [],
+  "images": [
+    "/uploads/work/concept/atlas-pitch-deck.jpg"
+  ],
   "video": "",
   "results": [],
   "slug": "atlas-pitch-deck",
@@ -21,7 +23,7 @@
   "categories": [
     "graphic-design"
   ],
-  "summary": "A 14-slide investor deck concept for a fictional energy-storage start-up, with research-backed market slides and clear data visualisation.",
+  "summary": "A 14-slide investor deck concept for a fictional energy-storage start-up, with research-backed market slides and clear data visualisation. Slide shown is a sample from the concept deck, placed on a stock-footage laptop.",
   "objective": "Tell a fundable story in 14 slides: problem, insight, product, market, model, team, ask.",
   "decisions": [
     "One idea per slide, headline written as a full sentence.",

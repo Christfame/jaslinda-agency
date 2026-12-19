@@ -151,6 +151,22 @@ If neither is set the API returns 503 and the form tells the visitor online enqu
 
 ---
 
+## AI voice guide (Jas)
+
+A guide called **Jas** (`components/guide/VoiceGuide.tsx`) pops up once per visit: on the home page when the welcome film finishes (or when the visitor scrolls past it), elsewhere after about 15 seconds. It greets the visitor out loud, offers quick choices (website, store, video, AI, branding, marketing, SEO, book, travel, virtual assistant, see work, start a project), understands short typed or spoken requests and takes the visitor to the right page. A launcher ("Ask Jas") stays at the bottom left.
+
+- **How it works:** it is scripted. It matches keywords to services; it does not generate free-form answers.
+- **Voice:** the lines are pre-recorded with Kokoro, the same AI voice as the welcome film, and stored in `public/media/guide/`. To change a line, edit the text in `VoiceGuide.tsx` and regenerate the matching mp3.
+- **Spoken requests:** these use the browser's built-in speech recognition (Chrome, Edge, Safari). Some browsers send that audio to their maker's servers. The site itself stores nothing.
+- **Making it a real conversational agent:** this needs a server endpoint (for example a Vercel/Netlify function) that calls an LLM API with your API key. Text-to-speech can run in the browser or through a TTS API. A static GitHub Pages site cannot hold an API key securely, so this is not switched on.
+
+## Media sources
+
+- Department loops (`public/media/dept/`), intro images (`public/media/intro/`) and the sample films use **licensed Mixkit stock footage** (free licence, commercial use).
+- The laptop and phone screens in those clips are green-screen shots. They show your real client sites or the agency's own working sample sites.
+- Sample-film brands (Lumen Drop, Maré, Casa Lumen, Ember & Oak, Fieldnote, Tidewater, Harbor Estates) are fictional. Their voice-overs are AI (Kokoro). They are *not* AI-generated footage.
+- The generator scripts are in `scripts/samples/`.
+
 ## Deploying
 
 There are two ways to publish. Both give you a real public website.

@@ -5,7 +5,7 @@ import ChatDemo from "@/components/demos/ChatDemo";
 import WorkflowDemo from "@/components/demos/WorkflowDemo";
 import UGCDemo from "@/components/demos/UGCDemo";
 import ChannelDemo from "@/components/demos/ChannelDemo";
-import ProjectArt from "@/components/art/ProjectArt";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { serviceKB } from "@/components/demos/Demo";
 import { getDepartment, getProject } from "@/lib/content";
@@ -109,8 +109,8 @@ export default function AIPage() {
         <div className="wrap grid gap-6 md:grid-cols-2">
           {ugc && (
             <Link href={`/work/${ugc.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[22px]" data-cursor="View">
-              <ProjectArt art={ugc.art} />
-              <span className="mono absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1.5 text-[0.6rem]">Concept · AI avatar presentation</span>
+              <ProjectMedia p={ugc} alt={ugc.title} />
+              <span className="mono absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1.5 text-[0.6rem]">Concept · UGC-style ad · stock footage + AI voice</span>
             </Link>
           )}
           <div className="relative overflow-hidden rounded-[22px] border border-white/10 p-7">

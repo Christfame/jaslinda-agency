@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/samples/films/fieldnote-coffee-reel.jpg"
+  ],
+  "video": "/samples/films/fieldnote-coffee-reel.mp4",
   "results": [],
   "slug": "fieldnote-coffee-email-campaign",
   "title": "Fieldnote Coffee",
@@ -22,7 +24,7 @@
   "categories": [
     "email-marketing"
   ],
-  "summary": "A welcome series, subscription flow and seasonal campaign concept for a fictional specialty coffee roaster.",
+  "summary": "A welcome series, subscription flow and seasonal campaign concept for a fictional specialty coffee roaster. Shown with a sample vertical reel cut from licensed stock footage (Mixkit).",
   "objective": "Design an email programme that teaches before it sells — turning first-time buyers into subscribers through brewing guidance and origin stories.",
   "decisions": [
     "A modular template system: header, story block, product block, brew-tip block — reusable across every send.",
@@ -50,5 +52,6 @@
     "muted": "#D9C6A8",
     "headline": "Your first bag, brewed right",
     "sub": "A 4-minute guide to the pour-over"
-  }
+  },
+  "videoVertical": true
 }

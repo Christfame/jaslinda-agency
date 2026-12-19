@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import ServiceSearch from "@/components/ui/ServiceSearch";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartments } from "@/lib/content";
@@ -26,7 +26,8 @@ export default function ServicesPage() {
           {departments.map((d, i) => (
             <li key={d.slug} className={i % 5 === 0 ? "md:col-span-2" : ""}>
               <Link href={`/services/${d.slug}`} className="group relative flex min-h-[340px] overflow-hidden rounded-[22px] p-6 md:p-10" style={themeVars(d.theme)} data-cursor="Enter">
-                <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className={`absolute -bottom-10 -right-10 opacity-90 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-x-6 group-hover:-translate-y-6 group-hover:rotate-3 ${i % 5 === 0 ? "h-[130%] w-auto" : "h-[90%] w-auto"}`} />
+                <DeptMedia slug={d.slug} className={`absolute inset-y-0 right-0 h-full transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105 ${i % 5 === 0 ? "w-[55%]" : "w-[50%]"}`} />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(to right, ${d.theme.bg} 50%, ${d.theme.bg}e6 60%, transparent 92%)` }} />
                 <div className="relative z-10 flex max-w-xl flex-col">
                   <span className="mono" style={{ color: d.theme.accent }}>{d.number} — {d.services.length} services</span>
                   <h2 className={`display mt-4 ${i % 5 === 0 ? "fs-xl" : "fs-l"}`}>{d.name}</h2>

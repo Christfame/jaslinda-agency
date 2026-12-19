@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Department } from "@/lib/types";
-import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import { registerGsap } from "@/lib/motion";
 
 type D = Pick<Department, "slug" | "number" | "name" | "shortName" | "tagline" | "theme" | "motif"> & { count: number; top: string[] };
@@ -59,7 +59,7 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
               <div className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.16,1,.3,1)] md:hidden ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                 <div className="overflow-hidden">
                   <div className="mb-6 flex gap-4 rounded-2xl p-4" style={{ background: dep.theme.bg, color: dep.theme.fg }}>
-                    <Motif motif={dep.motif} accent={dep.theme.accent} fg={dep.theme.fg} className="h-24 w-24 shrink-0" />
+                    <DeptMedia slug={dep.slug} still={!open} className="h-24 w-24 shrink-0 rounded-xl" />
                     <div>
                       <p className="serif-i text-lg leading-tight">{dep.tagline}</p>
                       <p className="mt-2 text-sm opacity-70">{dep.top.join(" · ")}</p>
@@ -79,10 +79,13 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
         style={{ background: d?.theme.bg, color: d?.theme.fg, clipPath: d ? "inset(0 0 0 0 round 16px)" : "inset(40% 40% 40% 40% round 16px)" }}
       >
         {d && (
-          <div className="flex h-full flex-col p-5">
-            <span className="mono" style={{ color: d.theme.accent }}>{d.number} — {d.count} services</span>
-            <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="mx-auto my-2 h-44 w-44" />
-            <p className="mt-auto text-sm opacity-80">{d.top.join(" · ")}</p>
+          <div className="relative h-full">
+            <DeptMedia key={d.slug} slug={d.slug} className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${d.theme.bg} 10%, transparent 55%)` }} />
+            <div className="absolute inset-x-5 bottom-5">
+              <span className="mono" style={{ color: d.theme.accent }}>{d.number} — {d.count} services</span>
+              <p className="mt-2 text-sm opacity-90">{d.top.join(" · ")}</p>
+            </div>
           </div>
         )}
       </div>

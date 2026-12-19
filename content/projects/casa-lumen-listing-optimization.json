@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/uploads/work/concept/casa-lumen-listing-optimization.jpg"
+  ],
+  "video": "/samples/films/casa-lumen-travel-promo.mp4",
   "results": [],
   "slug": "casa-lumen-listing-optimization",
   "title": "Casa Lumen",
@@ -21,7 +23,7 @@
     "airbnb-travel",
     "writing-editing"
   ],
-  "summary": "A before-and-after demonstration of how a fictional city apartment listing can be restructured: title, photo sequence, description and guest messaging.",
+  "summary": "A before-and-after demonstration of how a fictional city apartment listing can be restructured: title, photo sequence, description and guest messaging. Shown with a sample travel promo cut from licensed stock footage (Mixkit).",
   "objective": "Show, step by step, what a listing optimisation changes — and why — using an invented property so nothing is overstated.",
   "decisions": [
     "Title rewritten to lead with the most distinctive feature rather than generic adjectives.",

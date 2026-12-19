@@ -8,6 +8,7 @@ import Loader from "@/components/motion/Loader";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsApp from "@/components/layout/WhatsApp";
+import VoiceGuide from "@/components/guide/VoiceGuide";
 import { getDepartments, getSite } from "@/lib/content";
 import { asset } from "@/lib/base";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
           <main id="main">{children}</main>
           <Footer site={site} departments={departments} />
+          <VoiceGuide />
           <WhatsApp number={site.contact.whatsapp} message={site.contact.whatsappMessage} />
           <Cursor />
         </MotionProvider>

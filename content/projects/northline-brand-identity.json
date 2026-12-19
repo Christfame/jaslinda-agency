@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/samples/films/northline-logo-animation.jpg"
+  ],
+  "video": "/samples/films/northline-logo-animation.mp4",
   "results": [],
   "slug": "northline-brand-identity",
   "title": "Northline Studio",

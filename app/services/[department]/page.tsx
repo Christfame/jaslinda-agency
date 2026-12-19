@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import ProjectCard from "@/components/ui/ProjectCard";
 import FinalCTA from "@/components/ui/FinalCTA";
 import Magnetic from "@/components/motion/Magnetic";
@@ -40,7 +40,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
             <p data-split="load" data-delay="0.45" className="serif-i fs-m mt-6 max-w-2xl opacity-85">{d.tagline}</p>
           </div>
           <div className="relative col-span-12 aspect-square lg:col-span-4">
-            <div data-parallax="10" className="absolute inset-0"><Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="h-full w-full" /></div>
+            <div data-parallax="10" className="absolute inset-0 overflow-hidden rounded-[24px]"><DeptMedia slug={d.slug} className="h-full w-full" /></div>
           </div>
         </div>
         <div className="wrap mt-[8vh] grid grid-cols-12 gap-6 border-t border-current/15 pt-8">
@@ -157,7 +157,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
             <p className="mono mb-4" style={{ color: next.theme.accent }}>Next department — {next.number}</p>
             <p className="display fs-xl transition-transform duration-700 group-hover:translate-x-4">{next.name}</p>
           </div>
-          <Motif motif={next.motif} accent={next.theme.accent} fg={next.theme.fg} className="hidden h-40 w-40 shrink-0 md:block" />
+          <DeptMedia slug={next.slug} still className="hidden h-40 w-40 shrink-0 rounded-2xl md:block" />
         </div>
       </Link>
       <FinalCTA />

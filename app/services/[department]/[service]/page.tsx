@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import ProjectCard from "@/components/ui/ProjectCard";
 import FinalCTA from "@/components/ui/FinalCTA";
 import Magnetic from "@/components/motion/Magnetic";
@@ -55,7 +56,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           {variant === 0 && (
             <div className="grid grid-cols-12 items-end gap-6">
               <div className="col-span-12 lg:col-span-9">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-3xl opacity-85">{s.summary}</p></div>
-              <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="col-span-6 col-start-7 h-auto w-full lg:col-span-3" />
+              <DeptMedia slug={d.slug} className="col-span-6 col-start-7 aspect-square w-full rounded-[22px] lg:col-span-3" />
             </div>
           )}
           {variant === 1 && (
@@ -67,7 +68,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           {variant === 2 && (
             <div className="grid grid-cols-12 gap-6">
               <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-[22px] md:col-span-5" style={{ background: d.theme.accent }}>
-                <Motif motif={d.motif} accent={d.theme.bg} fg={d.theme.bg} className="absolute inset-[10%]" />
+                <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full" />
               </div>
               <div className="col-span-12 flex flex-col justify-end md:col-span-7">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-2xl opacity-85">{s.summary}</p></div>
             </div>

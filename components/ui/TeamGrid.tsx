@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Department, TeamMember } from "@/lib/types";
-import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import { asset } from "@/lib/base";
 
 /**
@@ -37,7 +37,8 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
         {seats.map((d) => (
           <li key={d.slug}>
             <Link href={`/services/${d.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl p-4" style={{ background: d.theme.bg, color: d.theme.fg }} data-cursor={d.shortName}>
-              <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="absolute inset-x-0 top-6 mx-auto h-1/2 w-3/4 opacity-80 transition-transform duration-700 group-hover:scale-110" />
+              <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${d.theme.bg} 8%, ${d.theme.bg}cc 30%, transparent 62%)` }} />
               <div className="absolute inset-x-4 bottom-4">
                 <p className="mono" style={{ color: d.theme.accent }}>{d.number}</p>
                 <p className="mt-1 text-lg font-semibold leading-tight">{d.shortName} specialists</p>

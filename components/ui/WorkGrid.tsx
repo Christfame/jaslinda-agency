@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import type { Project } from "@/lib/types";
-import ProjectArt from "@/components/art/ProjectArt";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 import Link from "next/link";
 import { typeLabelMap } from "@/lib/labels";
 import { asset } from "@/lib/base";
@@ -41,7 +41,7 @@ export default function WorkGrid({ projects, categories }: { projects: Project[]
               <Link href={`/work/${p.slug}`} className="group block" data-cursor="View">
                 <div className={`relative overflow-hidden rounded-[20px] ${big ? "aspect-[16/10]" : "aspect-[5/4]"}`}>
                   <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
-                    {p.images[0] ? <img src={asset(p.images[0])} alt={`${p.title} preview`} loading="lazy" className="h-full w-full object-cover object-top" /> : <ProjectArt art={p.art} />}
+                    <ProjectMedia p={p} alt={`${p.title} preview`} top />
                   </div>
                   <span className={`mono absolute left-3 top-3 rounded-full px-3 py-1.5 text-[0.6rem] backdrop-blur ${p.type === "client" ? "bg-vermilion text-ink" : "bg-ink/60 text-paper"}`}>{typeLabelMap[p.type]}</span>
                 </div>

@@ -1,6 +1,8 @@
 {
   "url": "",
-  "images": [],
+  "images": [
+    "/uploads/work/concept/mare-skin-shopify-storefront.jpg"
+  ],
   "video": "",
   "results": [],
   "slug": "mare-skin-shopify-storefront",
@@ -22,7 +24,7 @@
     "ecommerce",
     "website-design"
   ],
-  "summary": "A calm, tactile Shopify storefront concept for a fictional mineral skincare brand, built around ingredient transparency and ritual.",
+  "summary": "A calm, tactile Shopify storefront concept for a fictional mineral skincare brand, built around ingredient transparency and ritual. Screens shown are our working sample store, placed on a stock-footage phone.",
   "objective": "Design a storefront where a first-time visitor understands each product's purpose within ten seconds, and the routine-builder replaces the need for a skin quiz.",
   "decisions": [
     "A sea-glass palette and generous whitespace signal clinical calm rather than glossy beauty.",

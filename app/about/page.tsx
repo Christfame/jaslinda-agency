@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Motif from "@/components/art/Motif";
+import DeptMedia from "@/components/ui/DeptMedia";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartments, getSite } from "@/lib/content";
 
@@ -28,7 +29,7 @@ export default function AboutPage() {
         <div aria-hidden className="mt-[10vh] flex gap-3 overflow-hidden px-[var(--gutter)]">
           {departments.map((d, i) => (
             <div key={d.slug} className="relative aspect-[3/4] w-[22vw] min-w-[160px] shrink-0 overflow-hidden rounded-2xl" style={{ background: d.theme.bg, transform: `translateY(${(i % 3) * 18}px)` }}>
-              <div data-parallax={6 + (i % 4) * 3} className="absolute inset-0"><Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="absolute inset-[14%]" /></div>
+              <div data-parallax={6 + (i % 4) * 3} className="absolute inset-0"><DeptMedia slug={d.slug} still className="absolute inset-0 h-full w-full" /></div>
             </div>
           ))}
         </div>

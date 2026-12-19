@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectArt from "@/components/art/ProjectArt";
+import ProjectMedia from "@/components/ui/ProjectMedia";
 import TypeBadge from "@/components/ui/TypeBadge";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getCategories, getDepartments, getProject, getProjects } from "@/lib/content";
@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div style={{ background: a.bg }}>
         <div className="wrap pb-[6vh]">
           <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[16/9]">
-            {p.images[0] ? <img src={asset(p.images[0])} alt={`${p.title} — desktop view`} className="h-full w-full object-cover object-top" /> : <ProjectArt art={a} />}
+            <ProjectMedia p={p} alt={p.title} top />
           </div>
         </div>
       </div>

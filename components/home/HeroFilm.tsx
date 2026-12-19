@@ -19,6 +19,7 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
   const videoEl = useRef<HTMLVideoElement>(null);
   const clock = useRef(0);
   const [playing, setPlaying] = useState(true);
+  const filmDone = useRef(false);
   const [muted, setMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [scene, setScene] = useState(0);
@@ -140,7 +141,11 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
               src={videoSrc}
               poster={asset(video.poster) || undefined}
               autoPlay muted playsInline loop preload="metadata"
-              onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
+              onTimeUpdate={(e) => {
+                const v = e.currentTarget; setProgress(v.currentTime / (v.duration || 1));
+                // Tell the AI guide the film has played through once.
+                if (v.duration && v.currentTime > v.duration - 0.6 && !filmDone.current) { filmDone.current = true; window.dispatchEvent(new Event("jaslinda:film-done")); }
+              }}
               aria-label="Welcome to Jaslinda Agency: a short film introducing our services"
             />
           )

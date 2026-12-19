@@ -1,6 +1,8 @@
 {
   "url": "",
-  "images": [],
+  "images": [
+    "/samples/covers/the-salt-road.jpg"
+  ],
   "video": "",
   "results": [],
   "slug": "the-salt-road-book-formatting",

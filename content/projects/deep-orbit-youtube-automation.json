@@ -1,7 +1,9 @@
 {
   "url": "",
-  "images": [],
-  "video": "",
+  "images": [
+    "/samples/films/deep-orbit-youtube.jpg"
+  ],
+  "video": "/samples/films/deep-orbit-youtube.mp4",
   "results": [],
   "slug": "deep-orbit-youtube-automation",
   "title": "Deep Orbit",

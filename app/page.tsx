@@ -3,7 +3,7 @@ import HeroFilm from "@/components/home/HeroFilm";
 import DepartmentIndex from "@/components/home/DepartmentIndex";
 import HorizontalWork from "@/components/home/HorizontalWork";
 import Approach from "@/components/home/Approach";
-import Motif from "@/components/art/Motif";
+import { asset } from "@/lib/base";
 import Orb from "@/components/ui/Orb";
 import FinalCTA from "@/components/ui/FinalCTA";
 import TeamGrid from "@/components/ui/TeamGrid";
@@ -17,7 +17,8 @@ export default function Home() {
   const all = getProjects();
   const featured = [...all.filter((p) => p.type === "client").slice(0, 6), ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
   const team = getTeam();
-  const [d1, d2, d3] = [departments[1], departments[3], departments[7]];
+  const bySlug = (s: string) => departments.find((d) => d.slug === s)!;
+  const [d1, d2, d3] = [bySlug("web-design-technology"), bySlug("creative-design-branding"), bySlug("publishing-writing")];
 
   const aiDemos = [
     { k: "Chatbot", t: "An assistant that knows our services", href: "/ai-innovation#chat" },
@@ -36,7 +37,7 @@ export default function Home() {
       <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[16vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-14">
           <p className="mono col-span-12 text-vermilion md:col-span-3">{site.intro.kicker}</p>
-          <h2 data-split className="serif col-span-12 text-[clamp(2rem,4.4vw,4.4rem)] leading-[1.02] md:col-span-9">{site.intro.statement}</h2>
+          <h2 data-split className="col-span-12 text-[clamp(1.9rem,3.8vw,3.9rem)] font-medium leading-[1.08] tracking-[-0.025em] md:col-span-9">{site.intro.statement}</h2>
           <div className="relative col-span-12 h-[60vh] min-h-[420px] md:col-span-7">
             {[d1, d2, d3].map((d, i) => (
               <div
@@ -44,10 +45,10 @@ export default function Home() {
                 className="absolute overflow-hidden rounded-[20px] shadow-[0_40px_80px_-40px_rgba(0,0,0,.5)]"
                 style={{ background: d.theme.bg, color: d.theme.fg, width: ["58%", "46%", "40%"][i], aspectRatio: ["4/5", "1/1", "3/4"][i], left: ["0%", "48%", "22%"][i], top: ["0%", "14%", "46%"][i], zIndex: i === 2 ? 3 : i }}
               >
-                <div data-parallax={[6, 14, 10][i]} className="absolute inset-0">
-                  <Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="absolute inset-[12%]" />
+                <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
+                  <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" className="h-full w-full object-cover" />
                 </div>
-                <span className="mono absolute bottom-4 left-4" style={{ color: d.theme.accent }}>{d.number} · {d.shortName}</span>
+                <span className={`mono absolute rounded-full bg-ink/70 px-3 py-1.5 text-paper backdrop-blur ${["left-3 top-3", "right-3 top-3", "bottom-3 left-3"][i]}`}>{["Developers", "Designers", "Writers"][i]} · {d.shortName}</span>
               </div>
             ))}
           </div>
@@ -92,7 +93,7 @@ export default function Home() {
       <section className="env-ink border-t border-paper/10 py-[8vh] min-[900px]:py-0">
         <HorizontalWork
           projects={featured.map((p) => ({
-            slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, images: p.images,
+            slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, images: p.images, video: p.video, videoVertical: p.videoVertical,
             typeLabel: typeLabel[p.type], category: categories.find((c) => c.slug === p.categories[0])?.label ?? "",
           }))}
         />

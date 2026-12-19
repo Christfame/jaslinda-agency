@@ -23,15 +23,17 @@ export const SITES: Record<string, { brand: string; url: string; about: string }
 };
 
 export const FILMS: Record<string, { brand: string; vertical?: boolean; about: string }> = {
-  "mare-glow-serum-ad": { brand: "Maré Skin", about: "a 12-second product ad for a serum launch" },
-  "casa-lumen-travel-promo": { brand: "Casa Lumen", about: "a 12-second cinematic travel promo with parallax camera movement" },
+  "mare-glow-serum-ad": { brand: "Maré Skin", about: "a 14-second product ad for a serum launch, cut from real footage with music" },
+  "lumen-drop-ugc": { brand: "Lumen Drop", vertical: true, about: "a 17-second UGC-style vertical ad: real creator-style footage, captions and a voice-over" },
+  "ember-oak-promo": { brand: "Ember & Oak", about: "a 16-second restaurant promo cut from real kitchen and dining footage" },
+  "casa-lumen-travel-promo": { brand: "Casa Lumen", about: "a 15-second cinematic travel promo cut from real footage with music" },
   "ledgerly-explainer": { brand: "Ledgerly", about: "a 14-second animated explainer with captions" },
-  "fieldnote-coffee-reel": { brand: "Fieldnote Coffee", vertical: true, about: "a 10-second vertical reel with kinetic captions" },
+  "fieldnote-coffee-reel": { brand: "Fieldnote Coffee", vertical: true, about: "a 12-second vertical café reel with captions, cut from real footage" },
   "northline-logo-animation": { brand: "Northline", about: "a 6-second logo animation" },
-  "harbor-estates-property-film": { brand: "Harbor Estates", about: "a 12-second property film with a day-to-dusk transition" },
+  "harbor-estates-property-film": { brand: "Harbor Estates", about: "a 15-second property film cut from real footage, ending on the listing card" },
   "deep-orbit-youtube": { brand: "Deep Orbit", about: "a 12-second excerpt of a faceless YouTube episode with chapter card and subtitles" },
   "cold-harbour-book-trailer": { brand: "Cold Harbour (novel)", about: "a 12-second book trailer ending on the cover" },
-  "tidewater-ugc-ad": { brand: "Tidewater Kayak", vertical: true, about: "a 10-second UGC-style vertical ad showing the booking flow" },
+  "tidewater-ugc-ad": { brand: "Tidewater Kayak", vertical: true, about: "a 13-second UGC-style vertical ad with captions and a voice-over" },
   "small-biz-hour-podcast-clip": { brand: "The Small Biz Hour", vertical: true, about: "a 10-second podcast clip with waveform and word-by-word captions" },
 };
 
@@ -64,5 +66,5 @@ export const covers = (featured: string, label: string, caption: string): Sample
   return { kind: "covers", featured: c.id, label, brand: `${c.title} by ${c.author}`, p: PAL.clay, caption } as SampleSpec;
 };
 
-/** Honest note for AI services whose sample is motion design rather than AI footage. */
-export const AI_NOTE = " This sample was made in-house with motion design as a stand-in; AI-generated footage for a real project needs a paid generation tool (such as Runway, Veo or Kling), set up per project.";
+/** Honest note for AI services whose sample is edited stock footage plus an AI voice, not AI-generated footage. */
+export const AI_NOTE = " The footage is licensed stock (Mixkit) and the voice is an AI voice (Kokoro). Brands shown are fictional. Fully AI-generated footage for a real project needs a paid generation tool (such as Runway, Veo or Kling), set up per project.";
