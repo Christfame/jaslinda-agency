@@ -1,0 +1,56 @@
+{
+  "slug": "nicelandscapes-ca",
+  "title": "Nice Landscapes",
+  "subtitle": "Landscaping website with store · Wix",
+  "type": "client",
+  "featured": true,
+  "order": 5,
+  "url": "https://www.nicelandscapes.ca",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "wix-development",
+    "business-website-development",
+    "e-commerce-website-development"
+  ],
+  "categories": [
+    "website-design",
+    "ecommerce"
+  ],
+  "summary": "A website for a landscaping company on Vancouver Island offering landscape design, lawn care and garden maintenance for homes and businesses. Beyond service pages, the site has an online store and gift cards, plus an enquiry form for free estimates.",
+  "objective": "Win local enquiries for design and maintenance work, and sell garden packages and gift cards online.",
+  "decisions": [
+    "Hero with two clear routes: 'Free estimates' and 'Garden packages'",
+    "Eco-conscious approach explained early ('Gardeners at heart')",
+    "Separate pages for design, lawn and garden services",
+    "Online store and gift cards built into the same site",
+    "Enquiry form with service choice and address for quick quoting"
+  ],
+  "deliverables": [
+    "Website design and build",
+    "Service pages",
+    "Online store and gift cards",
+    "Enquiry form"
+  ],
+  "tools": [
+    "Wix",
+    "Wix Stores"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/nicelandscapes-ca-desktop.jpg",
+    "/uploads/work/nicelandscapes-ca-mobile.jpg",
+    "/uploads/work/nicelandscapes-ca-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#1f4d3a",
+    "fg": "#ffffff",
+    "accent": "#7fb08a",
+    "muted": "#2c5e49",
+    "headline": "Your trusted landscaping professionals",
+    "sub": "nicelandscapes.ca"
+  }
+}

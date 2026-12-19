@@ -1,0 +1,54 @@
+{
+  "slug": "sarnova-website-fd5a90-webflow-io",
+  "title": "Sarnova Interior Design",
+  "subtitle": "Interior design studio website · Webflow",
+  "type": "client",
+  "featured": true,
+  "order": 4,
+  "url": "https://sarnova-website-fd5a90.webflow.io",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "webflow-development",
+    "portfolio-website-development",
+    "website-design-and-development"
+  ],
+  "categories": [
+    "website-design"
+  ],
+  "summary": "A website for a residential interior design studio in Hertfordshire. A portfolio of completed homes leads the page, followed by a services overview (full home design, interior architecture, bathroom and kitchen design), the studio's story and a newsletter sign-up. It's currently shown on its Webflow staging address.",
+  "objective": "Showcase the studio's interiors and guide visitors towards a free consultation.",
+  "decisions": [
+    "Portfolio-first homepage: five projects, each with a large photo and 'View project'",
+    "Services grouped into clear design packages",
+    "'Book free consultation' button in the hero and header",
+    "Soft, warm palette and serif type to match the studio's style",
+    "Detailed services menu: full home, single room, lighting, window treatment, virtual design"
+  ],
+  "deliverables": [
+    "Website design and build in Webflow",
+    "Portfolio pages",
+    "Services and packages pages",
+    "About and contact pages"
+  ],
+  "tools": [
+    "Webflow"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/sarnova-website-fd5a90-webflow-io-desktop.jpg",
+    "/uploads/work/sarnova-website-fd5a90-webflow-io-mobile.jpg",
+    "/uploads/work/sarnova-website-fd5a90-webflow-io-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#f3ede6",
+    "fg": "#5b4e44",
+    "accent": "#a08c7a",
+    "muted": "#e5dbd0",
+    "headline": "A contemporary take on English interiors",
+    "sub": "sarnova"
+  }
+}

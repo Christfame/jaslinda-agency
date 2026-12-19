@@ -38,6 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <h1 data-split="load" className="display fs-xxl">{p.title}</h1>
           <p data-split="load" data-delay="0.3" className="serif-i fs-m mt-4 opacity-85">{p.subtitle}</p>
+          {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid mt-8 inline-flex">Visit the live site <span className="arrow">↗</span></a>}
         </div>
       </header>
 
@@ -84,11 +85,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className="env-ink py-[10vh]">
           <div className="wrap grid gap-6 md:grid-cols-12">
             {p.video && <video className="rounded-2xl md:col-span-12" src={asset(p.video)} controls playsInline preload="metadata" />}
-            {p.images.slice(1).map((src, i) => (
-              <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
-                <img src={asset(src)} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
-              </figure>
-            ))}
+            {p.images.slice(1).map((src, i) => {
+              const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : p.title;
+              if (/-mobile\.(jpe?g|png|webp)$/.test(src)) return (
+                <figure key={src} className="flex flex-col items-center md:col-span-4">
+                  <div className="w-full max-w-[300px] rounded-[38px] bg-black p-[10px] shadow-2xl">
+                    <div className="overflow-hidden rounded-[30px] bg-white"><img src={asset(src)} alt={`${p.title} on a phone`} loading="lazy" className="block h-auto w-full" /></div>
+                  </div>
+                  <figcaption className="mono mt-4 text-xs opacity-60">Mobile view</figcaption>
+                </figure>
+              );
+              if (/-full\.(jpe?g|png|webp)$/.test(src)) return (
+                <figure key={src} className="md:col-span-8">
+                  <div className="overflow-hidden rounded-2xl bg-white shadow-2xl">
+                    <div className="flex items-center gap-3 bg-[#ECEAE6] px-4 py-2.5"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span><span className="mono flex-1 truncate rounded-md bg-white px-3 py-1 text-[11px] text-ink/60">{host}</span></div>
+                    <div className="max-h-[78vh] overflow-y-auto overscroll-contain" data-lenis-prevent tabIndex={0} aria-label="Full page screenshot, scrollable"><img src={asset(src)} alt={`${p.title} — full page`} loading="lazy" className="block w-full" /></div>
+                  </div>
+                  <figcaption className="mono mt-4 text-xs opacity-60">Full page — scroll inside the window</figcaption>
+                </figure>
+              );
+              return (
+                <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
+                  <img src={asset(src)} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
+                </figure>
+              );
+            })}
           </div>
         </section>
       )}

@@ -6,6 +6,8 @@ import ProjectCard from "@/components/ui/ProjectCard";
 import FinalCTA from "@/components/ui/FinalCTA";
 import Magnetic from "@/components/motion/Magnetic";
 import Demo from "@/components/demos/Demo";
+import Sample from "@/components/samples/Sample";
+import { getSample } from "@/lib/samples";
 import { getCategories, getDepartments, getService, getSite, projectsFor } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
 
@@ -37,6 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
   const problems = s.problems ?? d.problems.map((p) => `${p.title} — ${p.body}`);
   const creates = s.creates ?? d.deliverables;
   const enquire = `/contact?service=${encodeURIComponent(s.name)}`;
+  const sample = getSample(d.slug, s.slug);
 
   const Title = <h1 data-split="load" data-delay="0.15" className={`display ${s.name.length > 28 ? "fs-xl" : "fs-xxl"}`}>{s.name}</h1>;
 
@@ -71,11 +74,28 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           )}
           <div className={`mt-10 flex flex-wrap gap-3 ${variant === 1 ? "justify-center" : ""}`}>
             <Magnetic><Link href={enquire} className="btn btn-solid">Enquire about this service <span className="arrow">→</span></Link></Magnetic>
+            {sample && <Link href="#sample" className="btn btn-ghost">See a sample</Link>}
             {s.demo && <Link href="#demo" className="btn btn-ghost">Try the demo</Link>}
             <Link href={`/services/${d.slug}`} className="btn btn-ghost">More in {d.shortName}</Link>
           </div>
         </div>
       </section>
+
+      {/* Sample deliverable */}
+      {sample && (
+        <section id="sample" className="scroll-mt-20 border-t border-current/15 py-[9vh]">
+          <div className="wrap">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="mono mb-3" style={{ color: d.theme.accent }}>What you get</p>
+                <h2 data-split className="display fs-l">A sample of {s.name.toLowerCase()}.</h2>
+              </div>
+              <p className="max-w-sm text-sm opacity-65">An illustrative mock-up of the kind of deliverable this service produces. The brand is invented and any figures are sample data.</p>
+            </div>
+            <Sample spec={sample} accent={d.theme.accent} onAccent={d.theme.bg} />
+          </div>
+        </section>
+      )}
 
       {/* What it is */}
       <section className="border-t border-current/15 py-[10vh]">

@@ -43,7 +43,7 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
         <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center min-[900px]:w-[30vw]">
           <p className="mono mb-6 text-vermilion">Selected work</p>
           <h2 className="display fs-xl">Work that<br /><span className="serif-i font-normal tracking-normal">shows,</span> not tells.</h2>
-          <p className="mt-6 max-w-sm text-paper/70">A cross-section of projects, concepts and demonstrations across our departments. Every concept is labelled — real client work is added as it&apos;s approved for publication.</p>
+          <p className="mt-6 max-w-sm text-paper/70">Live websites we&apos;ve built for clients come first, followed by concept projects and demonstrations from our other departments — each one clearly labelled.</p>
           <Link href="/work" className="btn btn-ghost mt-8 w-fit">Full portfolio <span className="arrow">→</span></Link>
         </div>
         {projects.map((p, i) => (

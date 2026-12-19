@@ -14,7 +14,8 @@ export default function Home() {
   const site = getSite();
   const departments = getDepartments();
   const categories = getCategories();
-  const featured = getProjects().filter((p) => p.featured || p.type === "client").slice(0, 7);
+  const all = getProjects();
+  const featured = [...all.filter((p) => p.type === "client").slice(0, 6), ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
   const team = getTeam();
   const [d1, d2, d3] = [departments[1], departments[3], departments[7]];
 

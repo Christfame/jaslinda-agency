@@ -1,0 +1,55 @@
+{
+  "slug": "ridejubeez-com",
+  "title": "Jubeez Transportation",
+  "subtitle": "Transport service website with online booking · Wix",
+  "type": "client",
+  "featured": true,
+  "order": 6,
+  "url": "https://www.ridejubeez.com",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "wix-development",
+    "booking-websites",
+    "business-website-development"
+  ],
+  "categories": [
+    "website-design"
+  ],
+  "summary": "A website for a non-emergency medical transportation (NEMT) company serving Collin County, Texas. It explains the service for seniors, wheelchair and stretcher riders and everyday errands, and lets riders book a trip online or call.",
+  "objective": "Make it easy for riders and their families to understand the service and book a trip.",
+  "decisions": [
+    "Two clear actions in the hero: 'Book a trip' and 'Call us'",
+    "Online booking through 'Book online' in the main menu",
+    "Plain explanation of who the service is for",
+    "Mission and founder story to build trust",
+    "Simple navigation: Home, About, Services, Contact, Book online"
+  ],
+  "deliverables": [
+    "Website design and build",
+    "Online booking setup",
+    "Services and about pages",
+    "Contact page"
+  ],
+  "tools": [
+    "Wix",
+    "Wix Bookings"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/ridejubeez-com-desktop.jpg",
+    "/uploads/work/ridejubeez-com-mobile.jpg",
+    "/uploads/work/ridejubeez-com-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#1b2a6b",
+    "fg": "#ffffff",
+    "accent": "#2C3FCF",
+    "muted": "#24348a",
+    "headline": "Welcome to Jubeez Transportation",
+    "sub": "ridejubeez.com"
+  }
+}

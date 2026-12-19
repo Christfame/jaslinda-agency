@@ -1,0 +1,54 @@
+{
+  "slug": "biomafootwear-com",
+  "title": "Bioma Footwear Solutions",
+  "subtitle": "Business website · Squarespace",
+  "type": "client",
+  "featured": true,
+  "order": 3,
+  "url": "https://www.biomafootwear.com",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "squarespace-development",
+    "corporate-website-development",
+    "website-design-and-development"
+  ],
+  "categories": [
+    "website-design"
+  ],
+  "summary": "A website for a footwear development company that helps brands design, produce and launch shoes, from concept to distribution. The site presents its end-to-end service, its focus on ethical, sustainable production and its background in the footwear supply chain.",
+  "objective": "Position the company as an end-to-end partner for footwear brands that are ready to scale, and turn visits into project enquiries.",
+  "decisions": [
+    "Full-bleed hero photography with a direct offer: end-to-end footwear development",
+    "'Start your project' as the main call to action",
+    "Sections for purpose, background and services",
+    "Services explained in plain terms: product development, ethical production and more",
+    "Newsletter sign-up in the footer"
+  ],
+  "deliverables": [
+    "Website design and build",
+    "Services section",
+    "About, purpose and background sections",
+    "Contact"
+  ],
+  "tools": [
+    "Squarespace"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/biomafootwear-com-desktop.jpg",
+    "/uploads/work/biomafootwear-com-mobile.jpg",
+    "/uploads/work/biomafootwear-com-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#1f2d2a",
+    "fg": "#ffffff",
+    "accent": "#6FB28A",
+    "muted": "#2a3b37",
+    "headline": "End-to-end footwear development",
+    "sub": "biomafootwear.com"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "eurocycleadventures-com",
+  "title": "Euro Cycle Adventures",
+  "subtitle": "Tour operator website · Squarespace",
+  "type": "client",
+  "featured": true,
+  "order": 1,
+  "url": "https://www.eurocycleadventures.com",
+  "departments": [
+    "web-design-technology",
+    "travel-hospitality"
+  ],
+  "services": [
+    "squarespace-development",
+    "booking-websites",
+    "website-design-and-development",
+    "tour-operator-website-development"
+  ],
+  "categories": [
+    "website-design",
+    "airbnb-travel"
+  ],
+  "summary": "A website for a company running guided leisure cycling holidays in the UK and Europe. The homepage leads with the season's tours and a tour finder, then explains what makes the trips different: traffic-free routes, small guided groups and wellbeing built into each day.",
+  "objective": "Help leisure cyclists quickly find a tour that suits them and get in touch or book.",
+  "decisions": [
+    "Tour finder in the hero: filter by type of tour and month",
+    "Three clear promises under the hero: traffic-free routes, small groups, wellbeing",
+    "Sections for multi-day, UK and private group tours",
+    "Press feature (BBC Radio Kent interview) given its own section",
+    "Phone and email in a top bar for quick contact"
+  ],
+  "deliverables": [
+    "Website design and build",
+    "Tour finder",
+    "Tour pages",
+    "Blog",
+    "Contact and booking routes"
+  ],
+  "tools": [
+    "Squarespace"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/eurocycleadventures-com-desktop.jpg",
+    "/uploads/work/eurocycleadventures-com-mobile.jpg",
+    "/uploads/work/eurocycleadventures-com-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#0f2a4a",
+    "fg": "#ffffff",
+    "accent": "#7DC242",
+    "muted": "#1d3f66",
+    "headline": "European cycling holidays",
+    "sub": "eurocycleadventures.com"
+  }
+}

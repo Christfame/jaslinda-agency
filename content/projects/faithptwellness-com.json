@@ -1,0 +1,54 @@
+{
+  "slug": "faithptwellness-com",
+  "title": "Faith Physical Therapy & Wellness",
+  "subtitle": "Healthcare website · Squarespace",
+  "type": "client",
+  "featured": true,
+  "order": 2,
+  "url": "https://www.faithptwellness.com",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "squarespace-development",
+    "business-website-development",
+    "website-design-and-development"
+  ],
+  "categories": [
+    "website-design"
+  ],
+  "summary": "A website for a physical therapy practice offering one-on-one care for older adults, from injury and fall recovery to Parkinson's care and balance work. The design is calm and reassuring, with a single clear next step: request a discovery call.",
+  "objective": "Give older adults and their families a clear, trustworthy picture of the care on offer and an easy way to start a conversation.",
+  "decisions": [
+    "Hero speaks directly to the outcome: 'Move better. Feel stronger. Live more independently.'",
+    "Primary call to action is a low-pressure discovery call",
+    "Specialisms listed plainly: injury recovery, mobility, fall recovery, Parkinson's care, pain, balance",
+    "Readable type and generous spacing for an older audience",
+    "'Book now' button kept in the header on every page"
+  ],
+  "deliverables": [
+    "Website design and build",
+    "Service pages",
+    "Booking call to action",
+    "About page"
+  ],
+  "tools": [
+    "Squarespace"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/faithptwellness-com-desktop.jpg",
+    "/uploads/work/faithptwellness-com-mobile.jpg",
+    "/uploads/work/faithptwellness-com-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#0e5c6b",
+    "fg": "#ffffff",
+    "accent": "#19C2C9",
+    "muted": "#0b4552",
+    "headline": "Move better. Feel stronger.",
+    "sub": "faithptwellness.com"
+  }
+}

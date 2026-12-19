@@ -1,0 +1,52 @@
+{
+  "slug": "thewayweusedtomove-com",
+  "title": "The Way We Used To Move",
+  "subtitle": "Landing page",
+  "type": "client",
+  "featured": true,
+  "order": 7,
+  "url": "https://thewayweusedtomove.com",
+  "departments": [
+    "web-design-technology"
+  ],
+  "services": [
+    "landing-page-design",
+    "wordpress-development"
+  ],
+  "categories": [
+    "website-design"
+  ],
+  "summary": "A single-page landing page for a mobility and joint-comfort offer aimed at older adults. It follows a classic landing-page structure: an emotional opening question, the everyday problems the reader recognises, the benefits, and a call to action.",
+  "objective": "Speak to readers missing everyday activities because of stiffness, and move them towards finding out more.",
+  "decisions": [
+    "Opens with a question the reader recognises: 'Remember how easy movement used to feel?'",
+    "Problem section lists relatable moments (morning stiffness, skipped walks, poor sleep)",
+    "Benefits kept short and scannable",
+    "One call to action, repeated down the page",
+    "Warm family photography to match the audience"
+  ],
+  "deliverables": [
+    "Landing page design and build",
+    "Copy structure",
+    "Calls to action"
+  ],
+  "tools": [
+    "WordPress"
+  ],
+  "results": [],
+  "images": [
+    "/uploads/work/thewayweusedtomove-com-desktop.jpg",
+    "/uploads/work/thewayweusedtomove-com-mobile.jpg",
+    "/uploads/work/thewayweusedtomove-com-full.jpg"
+  ],
+  "video": "",
+  "art": {
+    "kind": "browser",
+    "bg": "#2a3a4a",
+    "fg": "#ffffff",
+    "accent": "#2b7bbf",
+    "muted": "#e8eef4",
+    "headline": "Remember how easy movement used to feel?",
+    "sub": "thewayweusedtomove.com"
+  }
+}
