@@ -141,7 +141,7 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
               poster={asset(video.poster) || undefined}
               autoPlay muted playsInline loop preload="metadata"
               onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
-              aria-label="Jaslinda Agency welcome film"
+              aria-label="Showreel of live client websites built by Jaslinda Agency"
             />
           )
         ) : (
@@ -163,7 +163,7 @@ export default function HeroFilm({ eyebrow, statement, video }: { eyebrow: strin
 
         <p className="mono mb-4 flex items-center gap-3 text-paper/80" aria-live="polite">
           <span className="inline-block h-2 w-2 rounded-full" style={{ background: SCENES[scene].accent }} />
-          {hasVideo ? "Welcome film" : `${String(scene + 1).padStart(2, "0")} / ${String(SCENES.length).padStart(2, "0")} — ${SCENES[scene].label}`}
+          {hasVideo ? "Showreel · live client websites" : `${String(scene + 1).padStart(2, "0")} / ${String(SCENES.length).padStart(2, "0")} — ${SCENES[scene].label}`}
         </p>
         <h1>
           <span data-split="load" data-delay="0.1" className="serif-i block whitespace-nowrap text-[clamp(2.2rem,5vw,4.6rem)] leading-[1] text-paper/90">Welcome to</span>

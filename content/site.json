@@ -8,11 +8,11 @@
     "headline": "Welcome to Jaslinda Agency.",
     "statement": "Where creativity, technology and intelligent digital solutions come together to shape what comes next.",
     "video": {
-      "src": "",
-      "srcMobile": "",
-      "poster": "",
-      "hasAudio": true,
-      "note": "Add the finished welcome film here (MP4/WebM). Until then, the homepage plays the interactive placeholder film."
+      "src": "/uploads/video/showreel.mp4",
+      "srcMobile": "/uploads/video/showreel-mobile.mp4",
+      "poster": "/uploads/video/showreel.jpg",
+      "hasAudio": false,
+      "note": "Showreel of live client websites (silent). Replace with your own film here (MP4/WebM)."
     }
   },
   "intro": {

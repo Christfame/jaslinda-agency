@@ -6,3 +6,5 @@ node_modules
 out
 out/
 jaslinda-agency-website-upload.zip
+scripts/samples/node_modules/
+scripts/samples/tmp/
