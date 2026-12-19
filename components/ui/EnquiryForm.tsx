@@ -22,11 +22,19 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const s = params.get("service");
+    const s = params.getAll("service");
     const d = departments.find((x) => x.slug === params.get("department"));
-    const init = [s, d ? `${d.shortName} (general)` : null].filter(Boolean) as string[];
+    const init = [...s, d ? `${d.shortName} (general)` : null].filter(Boolean) as string[];
     if (init.length) setSelected((cur) => Array.from(new Set([...cur, ...init])));
-  }, [params, departments]);
+    // Details handed over by Jas, the AI assistant (the visitor still reviews and sends).
+    const f = form.current;
+    for (const k of ["name", "email", "description"] as const) {
+      const v = params.get(k); const el = f?.elements.namedItem(k) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (v && el && !el.value) el.value = v;
+    }
+    const b = params.get("budget"); if (b && budgets.includes(b)) setBudget(b);
+    const t = params.get("timeline"); if (t && timelines.includes(t)) setTimeline(t);
+  }, [params, departments, budgets, timelines]);
 
   const all = useMemo(() => departments.flatMap((d) => d.services.map((s) => ({ s, d }))), [departments]);
   const matches = q.trim().length > 1 ? all.filter(({ s }) => s.toLowerCase().includes(q.toLowerCase())).slice(0, 10) : [];

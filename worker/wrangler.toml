@@ -1,0 +1,19 @@
+# Jas, the AI assistant for the Jaslinda Agency website.
+# Deploy:  npx wrangler login  →  npx wrangler secret put ANTHROPIC_API_KEY  →  npm run deploy
+name = "jaslinda-jas"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Only these sites may use the assistant (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://christfame.github.io,http://localhost:3000"
+
+# Per-visitor limit: 30 requests a minute.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60

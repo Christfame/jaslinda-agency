@@ -146,19 +146,48 @@ If neither is set the API returns 503 and the form tells the visitor online enqu
 | **WhatsApp** | Set `contact.whatsapp` in the CMS → floating button + contact-page link with a pre-filled message. |
 | **Newsletter** | `MAILCHIMP_API_KEY` + `MAILCHIMP_AUDIENCE_ID` (double opt-in), or `NEWSLETTER_WEBHOOK_URL` (e.g. Klaviyo via Zapier). |
 | **Analytics** | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` or `NEXT_PUBLIC_GA_ID`. Vercel Speed Insights can be enabled in the Vercel dashboard for performance monitoring. |
-| **Real AI chatbot** | The demo UI (`components/demos/ChatDemo.tsx`) is ready to call an API route. Add an LLM provider key and a `/api/chat` route that answers from the same service catalogue; keep the human hand-off. |
+| **AI assistant** | Jas: see "AI assistant (Jas)" below. |
 | **Rate limiting** | The built-in limiter is per server instance. For strict limits on serverless hosting, add Upstash Redis. |
 
 ---
 
-## AI voice guide (Jas)
+## AI assistant (Jas)
 
-A guide called **Jas** (`components/guide/VoiceGuide.tsx`) pops up once per visit: on the home page when the welcome film finishes (or when the visitor scrolls past it), elsewhere after about 15 seconds. It greets the visitor out loud, offers quick choices (website, store, video, AI, branding, marketing, SEO, book, travel, virtual assistant, see work, start a project), understands short typed or spoken requests and takes the visitor to the right page. A launcher ("Ask Jas") stays at the bottom left.
+**Jas** (`components/guide/VoiceGuide.tsx`) pops up once per visit: on the home page when the welcome film ends, elsewhere after about 15 seconds. The "Ask Jas" button stays at the bottom left. It works in two modes.
 
-- **How it works:** it is scripted. It matches keywords to services; it does not generate free-form answers.
-- **Voice:** the lines are pre-recorded with Kokoro, the same AI voice as the welcome film, and stored in `public/media/guide/`. To change a line, edit the text in `VoiceGuide.tsx` and regenerate the matching mp3.
-- **Spoken requests:** these use the browser's built-in speech recognition (Chrome, Edge, Safari). Some browsers send that audio to their maker's servers. The site itself stores nothing.
-- **Making it a real conversational agent:** this needs a server endpoint (for example a Vercel/Netlify function) that calls an LLM API with your API key. Text-to-speech can run in the browser or through a TTS API. A static GitHub Pages site cannot hold an API key securely, so this is not switched on.
+### 1. AI mode: real assistant (after the one-time setup below)
+- **Consultation:** Jas asks about the visitor's business and problem, one question at a time. It then recommends the right services and explains what they involve.
+- **Answers questions:** it uses the site's own content: 10 departments, 245 services, process and portfolio. The knowledge is rebuilt from `content/` on every deploy, so edits made in `/admin` reach Jas automatically.
+- **Never invents details:** it doesn't make up prices, guarantees, clients or contact details. When something isn't on the site, it says the team will confirm.
+- **Any language:** visitors can type or speak in any language (English with any accent, Yorùbá, Igbo, Hausa, Spanish, French, Arabic, Chinese…). Jas replies in that language.
+- **Translates the page:** the website is translated into the visitor's language automatically when their browser is set to another language, when they pick one in Jas's 🌐 menu, or when they start talking in one. A "Show English" pill switches it back. Translations are cached in the visitor's browser.
+- **Navigates:** it opens the right pages. When the visitor wants a quote, Jas collects their name, email and the need, then opens the project form already filled in. The visitor checks it and presses send.
+- **Voice:**
+  - The English greeting uses the same Kokoro voice as the welcome film. Live replies use the best voice installed on the visitor's device for that language.
+  - If a device has no voice for a language (common for Yorùbá), Jas says so and replies in text.
+  - *Hands-free conversation* (a checkbox) makes Jas listen again after each spoken reply.
+- **Listening:** this uses the browser's speech recognition (Chrome, Edge, Safari) in the language picked in 🌐; Jas switches automatically once it detects the language.
+  - Accents are handled by choosing the matching variant (UK, Nigeria, India, etc.).
+  - Some browsers can't listen in some languages (often Yorùbá, Igbo and Hausa). Jas then asks the visitor to type, and it understands typed text in any language.
+  - For guaranteed speech recognition in every language, a speech-to-text service can be added to the worker later; it needs its own API key.
+
+**How it's built:** `worker/` is a Cloudflare Worker that calls Anthropic's Claude API (model `claude-opus-5-5`). The API key stays secret on the server and is never in the website. Only the origins listed in `worker/wrangler.toml` (`ALLOWED_ORIGINS`) can use it, and each visitor is limited to 30 requests a minute. Every message costs a small amount of API usage. Set a monthly spend limit in the Anthropic Console.
+
+**One-time setup:**
+1. **Anthropic API key:** create one at console.anthropic.com → API keys, and set a spend limit.
+2. **Cloudflare (free plan is fine):**
+   - Create an account.
+   - Create an API token with the "Edit Cloudflare Workers" template.
+   - Copy your Account ID from the dashboard sidebar.
+3. **GitHub secrets:** in the repository, go to **Settings → Secrets and variables → Actions → Secrets** and add `ANTHROPIC_API_KEY`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. **Deploy Jas:** go to **Actions → Deploy AI assistant → Run workflow**. The log prints the worker URL, for example `https://jaslinda-jas.<your-subdomain>.workers.dev`.
+5. **Connect the website:** under **Variables**, add `JAS_ENDPOINT` = that URL. Then go to **Actions → Publish website → Run workflow**.
+6. **Custom domain:** if you add one, put it in `ALLOWED_ORIGINS` in `worker/wrangler.toml`.
+
+### 2. Scripted mode (until the setup is done)
+- Jas greets visitors, matches keywords to the right department and opens it.
+- It cannot hold a conversation.
+- Page translation only works where the browser has a built-in translator (recent Chrome); otherwise visitors can use their browser's own "Translate" option.
 
 ## Media sources
 

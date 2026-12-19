@@ -1,0 +1,17 @@
+{
+  "name": "jaslinda-jas-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "knowledge": "node build-knowledge.mjs",
+    "dev": "npm run knowledge && wrangler dev",
+    "deploy": "npm run knowledge && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

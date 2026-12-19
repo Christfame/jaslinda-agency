@@ -1,0 +1,43 @@
+# Deploys Jas, the AI assistant (worker/), to Cloudflare Workers.
+# Runs when the assistant or the site content changes, so Jas always knows the current services.
+# One-time setup (repository Settings → Secrets and variables → Actions):
+#   Secrets:   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ANTHROPIC_API_KEY
+#   Variable:  JAS_ENDPOINT = the worker URL printed by the first run (e.g. https://jaslinda-jas.<you>.workers.dev)
+name: Deploy AI assistant
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", "content/**", ".github/workflows/jas-agent.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - id: check
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AK: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$CF" ] && [ -n "$AK" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::AI assistant not deployed: add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and ANTHROPIC_API_KEY secrets (see README → AI assistant)."; fi
+      - if: steps.check.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.check.outputs.ok == 'true'
+        working-directory: worker
+        run: npm ci && npm run knowledge
+      - if: steps.check.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            ANTHROPIC_API_KEY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
