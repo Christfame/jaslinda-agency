@@ -12,7 +12,7 @@
       "srcMobile": "/uploads/video/welcome-mobile.mp4",
       "poster": "/uploads/video/welcome.jpg",
       "hasAudio": true,
-      "note": "Welcome film: Mixkit stock footage and music (free licence), real client and sample-site screens, kinetic titles. The older client-site showreel is still at /uploads/video/showreel.mp4."
+      "note": "Welcome film: Mixkit stock footage and music (free licence), real client and sample-site screens, kinetic titles, and an AI voice-over (Kokoro open-source text-to-speech, Apache-2.0)."
     }
   },
   "intro": {

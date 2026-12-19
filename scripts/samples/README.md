@@ -32,3 +32,7 @@ The homepage hero film. To rebuild:
 2. Screenshot `harbor-estates` and `mare-skin` full pages into `tmp/intro/` (`OUTDIR=tmp/intro Q=88 node shot-live.cjs …`).
 3. `OUT=tmp/out FPS=25 FILMS_MODULE=intro.mjs node render-films.mjs welcome welcome-mobile`.
 4. Add the music: Mixkit "Motivating Mornings" by Ahjay Stelino (Mixkit Stock Music Free License), cut to the film length with a fade-out.
+
+### Voice-over
+
+`voiceover.py` speaks the script with Kokoro, an open-source text-to-speech model under the Apache-2.0 licence (`pip install kokoro-onnx soundfile`; model files from the kokoro-onnx GitHub release `model-files-v1.0`). Voice `af_heart`. Run `python voiceover.py af_heart` to write one WAV per line plus `lines.json` (start time, file, length). Each line is placed at its start time with `adelay`, the music is ducked under the voice with `sidechaincompress`, and the mix is muxed onto the silent render.
