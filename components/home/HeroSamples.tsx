@@ -1,0 +1,322 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { asset } from "@/lib/base";
+
+export type HeroProject = {
+  slug: string;
+  title: string;
+  sector: string;
+  image: string;
+  mobileImage?: string;
+};
+
+export type HeroVideo = { src: string; srcMobile: string; poster: string; hasAudio: boolean };
+
+type SampleProps = { projects: HeroProject[]; video: HeroVideo };
+
+function SampleShell({
+  id,
+  letter,
+  name,
+  description,
+  dark = true,
+  children,
+}: {
+  id: string;
+  letter: string;
+  name: string;
+  description: string;
+  dark?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20">
+      <div className={`border-y ${dark ? "border-paper/15 bg-ink text-paper" : "border-ink/15 bg-paper text-ink"}`}>
+        <div className="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5">
+          <h2 id={`${id}-title`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="mono text-vermilion">Sample {letter}</span>
+            <span className="display text-2xl tracking-[-0.03em] md:text-3xl">{name}</span>
+          </h2>
+          <p className={`max-w-xl text-sm leading-relaxed ${dark ? "text-paper/70" : "text-ink/70"}`}>{description}</p>
+          <p className="mono w-full text-vermilion sm:w-auto">Choose this direction → tell Muse “{letter}”</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Ctas({ dark = true, secondary = "See real client work" }: { dark?: boolean; secondary?: string }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Link href="/contact" className="btn btn-solid">
+        Start a project <span className="arrow">→</span>
+      </Link>
+      <Link href="/work" className={`ulink py-3 font-semibold ${dark ? "text-paper" : "text-ink"}`}>
+        {secondary}
+      </Link>
+    </div>
+  );
+}
+
+function Eyebrow({ children, dark = true }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p className={`mono flex items-center gap-3 ${dark ? "text-paper/80" : "text-ink/70"}`}>
+      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-vermilion" />
+      {children}
+    </p>
+  );
+}
+
+function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption: string; tall?: boolean }) {
+  const videoEl = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [src, setSrc] = useState(video.src);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches && video.srcMobile) setSrc(video.srcMobile);
+  }, [video.srcMobile]);
+
+  const play = () => {
+    setPlaying(true);
+    requestAnimationFrame(() => void videoEl.current?.play().catch(() => setPlaying(false)));
+  };
+
+  return (
+    <figure className="overflow-hidden rounded-[20px] border border-paper/20 bg-ink-2 shadow-[0_50px_100px_-50px_rgba(0,0,0,.9)]">
+      <div className={`relative w-full ${tall ? "aspect-[16/10]" : "aspect-video"}`}>
+        <video
+          ref={videoEl}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={asset(src)}
+          poster={asset(video.poster) || undefined}
+          muted
+          playsInline
+          preload="none"
+          controls={playing}
+          onEnded={() => setPlaying(false)}
+          aria-label="Jaslinda Agency welcome film"
+        />
+        {!playing && (
+          <button
+            type="button"
+            onClick={play}
+            className="group absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/10 text-left text-paper"
+            aria-label="Play the Jaslinda Agency welcome film, sound off"
+          >
+            <span className="absolute bottom-5 left-5 flex items-center gap-4 md:bottom-7 md:left-7">
+              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-paper text-ink shadow-xl transition-transform duration-500 group-hover:scale-105">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
+              </span>
+              <span>
+                <span className="display block text-2xl tracking-[-0.03em]">Watch the film</span>
+                <span className="mono mt-1 block text-paper/75">Optional · sound off</span>
+              </span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-sm text-paper/70">
+        <span>{caption}</span>
+        <span className="mono text-paper/50">Jaslinda Agency</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ProjectCard({ project, className = "", eager = false, decorative = false }: { project: HeroProject; className?: string; eager?: boolean; decorative?: boolean }) {
+  const cardClass = `group block overflow-hidden rounded-[18px] border border-paper/15 bg-ink-2 text-paper shadow-[0_35px_70px_-35px_rgba(0,0,0,.85)] ${className}`;
+  const inner = (
+    <>
+      <span className="relative block aspect-[16/10] overflow-hidden">
+        <img
+          src={asset(project.image)}
+          alt={`${project.title} website`}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+        />
+        <span className="mono absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1.5 text-paper backdrop-blur">Client work</span>
+      </span>
+      <span className="flex items-baseline justify-between gap-4 px-4 py-3.5">
+        <span className="min-w-0">
+          <strong className="block truncate text-[0.95rem]">{project.title}</strong>
+          <span className="mt-0.5 block truncate text-sm text-paper/60">{project.sector}</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-vermilion transition-transform duration-500 group-hover:translate-x-1">→</span>
+      </span>
+    </>
+  );
+  return decorative ? (
+    <div className={cardClass} aria-hidden>{inner}</div>
+  ) : (
+    <Link href={`/work/${project.slug}`} className={cardClass} aria-label={`${project.title} — real client project case study`}>
+      {inner}
+    </Link>
+  );
+}
+
+/** Sample A — cinematic, portfolio-led. Ready to lift onto the homepage. */
+export function HeroSampleA({ projects, video }: SampleProps) {
+  const marquee = [...projects, ...projects];
+  return (
+    <SampleShell
+      id="sample-a"
+      letter="A"
+      name="Cinematic portfolio"
+      description="The showreel feeling, disciplined: refined type, the film as a framed object, and real client work moving beneath the offer."
+    >
+      <div className="env-ink grain relative overflow-hidden pb-28 pt-14 md:pb-32 md:pt-20">
+        <div aria-hidden className="pointer-events-none absolute -right-48 -top-56 h-[36rem] w-[36rem] rounded-full bg-vermilion/15 blur-3xl" />
+        <div className="wrap relative z-[3] grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Eyebrow>Websites + automation for service businesses</Eyebrow>
+            <h3 className="display mt-7 max-w-[11ch] text-[clamp(2.65rem,5.2vw,4.75rem)] leading-[0.98] tracking-[-0.04em]">
+              Websites with presence. <span className="serif-i font-normal tracking-[-0.02em]">Systems</span> that follow up.
+            </h3>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/75">
+              Jaslinda designs premium websites for service businesses, then connects the booking, enquiry and follow-up systems behind them — so interest becomes conversations.
+            </p>
+            <div className="mt-9"><Ctas /></div>
+            <p className="mono mt-9 text-paper/60">7 real client projects · samples labelled honestly</p>
+          </div>
+          <div className="lg:col-span-6 lg:pl-4">
+            <FilmFrame video={video} caption="Our welcome film — proof you can choose to watch." />
+          </div>
+        </div>
+
+        <div className="relative z-[3] mt-16 md:mt-20">
+          <div className="wrap mb-5 flex items-baseline justify-between gap-6">
+            <p className="mono text-paper/65">Selected real client work</p>
+            <Link href="/work" className="ulink mono text-paper">Full portfolio</Link>
+          </div>
+          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+            <div className="marquee gap-5 pr-5" style={{ ["--dur" as string]: "58s" }}>
+              {marquee.map((project, i) => (
+                <div key={`${project.slug}-${i}`} aria-hidden={i >= projects.length} className="w-[78vw] max-w-[340px] shrink-0 sm:w-[340px]">
+                  <ProjectCard project={project} eager={i === 0} decorative={i >= projects.length} />
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="wrap mono mt-7 leading-relaxed text-paper/55">
+            {projects.map((p) => p.title).join("  ·  ")}
+          </p>
+        </div>
+      </div>
+    </SampleShell>
+  );
+}
+
+/** Sample B — editorial split on paper. Ready to lift onto the homepage. */
+export function HeroSampleB({ projects }: SampleProps) {
+  const [lead, second, third] = [projects[5] ?? projects[0], projects[1] ?? projects[0], projects[2] ?? projects[0]];
+  return (
+    <SampleShell
+      id="sample-b"
+      letter="B"
+      name="Editorial split"
+      description="A magazine cover for the agency: calm cream space, serif-and-sans type, and real client websites stacked like printed plates."
+      dark={false}
+    >
+      <div className="env-paper grain relative overflow-hidden pb-28 pt-14 md:pb-32 md:pt-20">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-vermilion/10 blur-3xl" />
+        <div className="wrap relative z-[3] grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Eyebrow dark={false}>Jaslinda Agency · Creative technology studio</Eyebrow>
+            <h3 className="mt-8 max-w-[12ch] text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.04em]">
+              A beautiful website is only the <span className="serif-i font-normal">beginning.</span>
+            </h3>
+            <div aria-hidden className="mt-9 h-px w-24 bg-vermilion" />
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
+              We build websites and follow-up systems for service businesses: a clear offer, an easy enquiry path, and automation that replies while you work.
+            </p>
+            <div className="mt-9"><Ctas dark={false} /></div>
+            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-ink/15 pt-6">
+              {[["7", "real client projects"], ["15", "labelled samples"], ["1", "shared brief"]].map(([n, label]) => (
+                <div key={label}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="display text-4xl tracking-[-0.04em]">{n}</dd>
+                  <dd className="mt-1 text-sm leading-snug text-ink/60">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative lg:col-span-6 lg:min-h-[620px]" aria-label="Real client portfolio">
+            <div className="grid gap-5 sm:grid-cols-2 lg:block">
+              <ProjectCard project={lead} className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
+              <ProjectCard project={second} className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />
+              <ProjectCard project={third} className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />
+            </div>
+            <p className="mono mt-6 text-ink/55 lg:absolute lg:-bottom-10 lg:left-2 lg:mt-0">Real client websites · no invented results</p>
+          </div>
+        </div>
+      </div>
+    </SampleShell>
+  );
+}
+
+/** Sample C — dark luxury minimal. Ready to lift onto the homepage. */
+export function HeroSampleC({ projects, video }: SampleProps) {
+  return (
+    <SampleShell
+      id="sample-c"
+      letter="C"
+      name="Dark luxury minimal"
+      description="Quiet confidence: centred type, thin rules, the film framed like artwork, and a restrained strip of real portfolio thumbnails."
+    >
+      <div className="env-ink relative overflow-hidden pb-32 pt-16 md:pt-24">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[30rem] w-[54rem] -translate-x-1/2 rounded-full bg-vermilion/10 blur-3xl" />
+        <div className="wrap relative">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mono flex items-center justify-center gap-4 text-paper/70">
+              <span aria-hidden className="h-px w-10 bg-paper/30" />
+              Websites · Automation · Creative technology
+              <span aria-hidden className="h-px w-10 bg-paper/30" />
+            </p>
+            <h3 className="mt-8 text-[clamp(2.6rem,4.8vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.04em]">
+              Creative thinking.
+              <span className="serif-i block font-normal">Digital execution.</span>
+            </h3>
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-paper/72">
+              Premium websites and follow-up systems for service businesses — designed to be felt, found and used, then connected so enquiries do not go quiet.
+            </p>
+            <div className="mt-9 flex justify-center"><Ctas secondary="View the portfolio" /></div>
+          </div>
+
+          <div className="mx-auto mt-14 max-w-4xl md:mt-16">
+            <FilmFrame video={video} caption="Welcome film · optional, sound off until you choose it" tall />
+          </div>
+
+          <div className="mt-14 border-t border-paper/15 pt-7 md:mt-16">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <p className="mono text-paper/65">Real client portfolio</p>
+              <p className="mono text-paper/50">7 client projects · concepts labelled separately</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <Link href={`/work/${project.slug}`} className="group block" aria-label={`${project.title} — real client project`}>
+                    <span className="block aspect-[4/3] overflow-hidden rounded-xl border border-paper/15 bg-ink-2">
+                      <img
+                        src={asset(project.mobileImage || project.image)}
+                        alt={`${project.title} website`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                      />
+                    </span>
+                    <span className="mt-2.5 block truncate text-sm font-semibold text-paper/85">{project.title}</span>
+                    <span className="block truncate text-xs text-paper/55">{project.sector}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </SampleShell>
+  );
+}
