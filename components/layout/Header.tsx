@@ -62,8 +62,8 @@ export default function Header({ departments, socials, email }: { departments: D
       <header
         className={`fixed inset-x-0 top-0 z-[80] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between text-paper md:mix-blend-difference">
-          <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-full bg-ink/70 px-4 py-2 backdrop-blur-md md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none"><Logo /></Link>
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between text-paper">
+          <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-full border border-paper/15 bg-ink px-4 py-2.5 text-paper shadow-[0_12px_32px_-16px_rgba(13,12,10,.65)]"><Logo /></Link>
         </div>
         <div className="wrap pointer-events-none absolute inset-0 flex items-center justify-end gap-3">
           <Magnetic className="pointer-events-auto hidden md:inline-block">
