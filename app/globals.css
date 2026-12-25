@@ -384,6 +384,28 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
    the reduced-motion block below stills it entirely. */
 @keyframes hero-drift { from { transform: scale(1.04); } to { transform: scale(1.14); } }
 .hero-drift { animation: hero-drift 26s ease-in-out infinite alternate; will-change: transform; }
+/* Intro title screen ----------------------------------------------------- */
+/* Giant JASLINDA shows FIRST as its own black title screen, then slides
+   up to reveal the hero (the word is not part of the hero). Pure CSS
+   reveal + fail-safe exit: even with no JS the overlay animates away
+   and stops intercepting; JS adds skip + once-per-session. */
+.intro-overlay { animation: intro-failsafe 2.4s ease forwards; }
+@keyframes intro-failsafe {
+  0%, 86% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+.intro-word { animation: intro-rise 0.85s cubic-bezier(.16,1,.3,1) 0.08s both; }
+@keyframes intro-rise { from { transform: translateY(112%); } to { transform: translateY(0); } }
+.intro-rule { transform-origin: left; animation: intro-rule 0.8s cubic-bezier(.16,1,.3,1) 0.45s both; }
+@keyframes intro-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro-fade { animation: intro-fade 0.7s ease 0.25s both; }
+.intro-fade-late { animation: intro-fade 0.7s ease 0.75s both; }
+@keyframes intro-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* Once per session (head script) and reduced-motion: no intro at all. */
+html.intro-seen .intro-overlay { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay { display: none; }
+}
 
 /* Custom cursor --------------------------------------------------------- */
 /* Native cursor stays visible; only a small trailing label pill appears

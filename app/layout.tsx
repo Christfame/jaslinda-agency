@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('jaslinda-intro-seen')||location.hash)document.documentElement.classList.add('intro-seen')}catch(e){}" }} />
         <JsonLd data={[organizationSchema(site), websiteSchema(site.description)]} />
       </head>
       <body>

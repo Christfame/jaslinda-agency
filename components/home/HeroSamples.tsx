@@ -244,17 +244,104 @@ function EditorialCards({ projects, priority = false }: { projects: HeroProject[
 export type HeroServiceChip = { label: string; href: string };
 
 /**
- * Homepage opening — Jaslinda's own cinematic brand moment: a full-screen
- * black scene, the welcome film as a deferred, muted, black-and-white
- * background (poster first; the film itself only loads after idle, never
- * with sound, and never for reduced-motion / data-saver visitors), the
- * giant JASLINDA word in sharp white Archivo, and — in the same first
- * frame, never behind a gate — the short heading, the long description,
- * both CTAs, department chips and honest stats. The giant word is
- * decorative brand type (aria-hidden); the one h1 stays
- * "Built to be chosen." Real client cards and the opt-in full film
- * follow immediately below.
+ * Homepage opening sequence, in two acts (user correction, 2026-12-25):
+ * 1. IntroTitle — a brief full-screen black title screen: giant white
+ *    JASLINDA + spaced AGENCY, shown first, once per browser session,
+ *    then it slides up to reveal the hero. It is NOT part of the hero.
+ * 2. The hero itself — sharp black cinematic scene, welcome film as a
+ *    deferred, muted, black-and-white background (poster first; the film
+ *    only loads after idle, never with sound, never for reduced-motion /
+ *    data-saver visitors), short heading, long description, both CTAs,
+ *    department chips and honest stats. No giant word in the hero.
+ * The intro is decorative (aria-hidden), skippable by click/tap/key/
+ * scroll, absent for reduced-motion, and CSS-failsafe hidden even if
+ * JS never runs — the hero is fully in the DOM underneath for SEO.
+ * Real client cards and the opt-in full film follow below the hero.
  */
+function IntroTitle({ poster }: { poster: string }) {
+  const [gone, setGone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    // Once per session: the inline head script adds .intro-seen before
+    // first paint when sessionStorage says so (CSS hides the overlay);
+    // mirror that here so we never lock scroll or replay it.
+    let seen = document.documentElement.classList.contains("intro-seen");
+    try { seen = seen || !!sessionStorage.getItem("jaslinda-intro-seen"); } catch { /* ignore */ }
+    if (seen) { setGone(true); return; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setGone(true); return; }
+    try { sessionStorage.setItem("jaslinda-intro-seen", "1"); } catch { /* private mode: intro simply shows each load */ }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dismiss = () => {
+      setLeaving((was) => {
+        if (!was) timers.current.push(window.setTimeout(() => setGone(true), 500));
+        return true;
+      });
+    };
+    const onKey = () => dismiss();
+    const onWheel = () => dismiss();
+    const onTouch = () => dismiss();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    // Reveal ~0.9s, hold, slide up at 1.65s, gone by ~2.25s.
+    timers.current.push(window.setTimeout(dismiss, 1650));
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouch);
+      timers.current.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
+  // Restore scroll the moment the intro starts leaving, not after.
+  useEffect(() => {
+    if (!leaving) return;
+    document.body.style.overflow = "";
+    const t = window.setTimeout(() => setGone(true), 650);
+    return () => window.clearTimeout(t);
+  }, [leaving]);
+
+  if (gone) return null;
+  return (
+    <div
+      aria-hidden
+      onPointerDown={() => setLeaving(true)}
+      className={`intro-overlay fixed inset-0 z-[90] flex flex-col overflow-hidden bg-ink text-paper transition-transform duration-[600ms] ease-[cubic-bezier(.76,0,.24,1)] motion-reduce:transition-none ${leaving ? "-translate-y-full" : ""}`}
+    >
+      {/* Very dark B/W atmosphere only — the word is the picture. */}
+      <img src={asset(poster)} alt="" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async"
+        className="absolute inset-0 h-full w-full object-cover opacity-25 grayscale contrast-125 brightness-[0.6]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/70" />
+      <div className="wrap relative z-10 flex w-full flex-1 flex-col pb-8 pt-8 md:pb-10 md:pt-10">
+        <div className="intro-fade flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          <p className="mono text-paper/70">Creative technology studio</p>
+          <p className="mono hidden text-paper/50 sm:block">10 departments · One studio</p>
+        </div>
+        <div className="my-auto py-10">
+          <div className="overflow-hidden">
+            <p className="intro-word display select-none whitespace-nowrap text-[clamp(3.1rem,14.2vw,13rem)] leading-[0.85] tracking-[-0.045em] text-paper">
+              JASLINDA
+            </p>
+          </div>
+          <div className="mt-4 flex items-center gap-5 md:mt-5">
+            <span className="intro-rule h-[3px] min-w-0 flex-1 bg-paper" />
+            <span className="intro-fade-late mono text-[0.8rem] tracking-[0.55em] text-paper">Agency</span>
+            <span className="intro-rule h-[3px] w-10 shrink-0 bg-paper/40" />
+          </div>
+        </div>
+        <div className="intro-fade-late flex items-center justify-between gap-6">
+          <p className="mono text-paper/50">Built to be chosen.</p>
+          <p className="mono text-paper/40">Tap to skip</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function HeroBackdrop({ video }: { video: HeroVideo }) {
   const videoEl = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
@@ -359,6 +446,7 @@ export function HomepageHero({
 }) {
   return (
     <>
+      <IntroTitle poster={video.poster} />
       <section className="env-ink relative flex min-h-svh flex-col overflow-hidden" aria-label="Jaslinda Agency">
         <HeroBackdrop video={video} />
         <div className="wrap relative z-10 flex w-full flex-1 flex-col pb-8 pt-[calc(var(--header-h)+1.75rem)] md:pb-10">
@@ -368,29 +456,22 @@ export function HomepageHero({
             <p className="mono hidden text-paper/70 sm:block">10 departments · Real client work first</p>
           </div>
 
-          <div className="mt-auto pt-14 md:pt-20">
-            {/* The brand moment: giant, sharp, white. Decorative type —
-                the h1 below carries the meaning for search and readers. */}
-            <p aria-hidden className="display select-none whitespace-nowrap text-[clamp(3.1rem,14.2vw,13rem)] leading-[0.85] tracking-[-0.045em] text-paper">
-              JASLINDA
-            </p>
-            <div aria-hidden className="mt-4 flex items-center gap-5 md:mt-5">
-              <span className="h-[3px] min-w-0 flex-1 bg-paper" />
-              <span className="mono text-[0.8rem] tracking-[0.55em] text-paper">Agency</span>
-              <span className="h-[3px] w-10 shrink-0 bg-paper/40" />
+          <div className="mt-auto pt-16 md:pt-24">
+            <div aria-hidden className="flex items-center gap-5">
+              <span className="h-[3px] w-14 shrink-0 bg-paper" />
+              <span className="mono text-paper/70">Websites · AI · Video · Branding · Marketing · Publishing</span>
             </div>
-
-            <div className="mt-9 grid gap-x-10 gap-y-8 md:mt-11 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <h1 className="display max-w-[11ch] text-[clamp(2.6rem,4.6vw,4.25rem)] leading-[0.98]">
+            <div className="mt-8 grid gap-x-10 gap-y-9 md:mt-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <h1 className="display max-w-[10ch] text-[clamp(3.4rem,7.2vw,6.75rem)] leading-[0.95]">
                   Built to be <span className="accent-word">chosen.</span>
                 </h1>
-                <p className="mt-5 max-w-md border-l-[3px] border-paper pl-4 text-[15px] font-medium leading-relaxed text-paper/90">
+                <p className="mt-6 max-w-md border-l-[3px] border-paper pl-4 text-[15px] font-medium leading-relaxed text-paper/90">
                   For service businesses and growing brands that need more than one digital discipline done well.
                 </p>
-                <div className="mt-7"><Ctas dark /></div>
+                <div className="mt-8"><Ctas dark /></div>
               </div>
-              <div className="lg:col-span-7 lg:pl-4">
+              <div className="lg:col-span-6 lg:pl-6">
                 <p className="max-w-2xl text-[1.05rem] leading-relaxed text-paper/85 md:text-lg">{statement}</p>
                 <dl className="mt-7 grid max-w-2xl grid-cols-3 border-t border-paper/25">
                   {[
