@@ -11,9 +11,8 @@ import { registerGsap, prefersReducedMotion } from "@/lib/motion";
 
 type DeptLink = { slug: string; number: string; shortName: string; accent: string };
 
-/* Legacy department accents remapped onto the current palette. */
-const accentOf = (a: string) =>
-  a.toUpperCase() === "#F2471B" ? "#2451E6" : a.toUpperCase() === "#C6F432" ? "#C8E64A" : a;
+/* One spectrum square per main link, in department-spectrum order. */
+const NAV_SQUARES = ["#F2471B", "#FF8A3D", "#E9A93D", "#B7D92E", "#7CF2C4", "#2F6FED", "#E23B6B", "#9C2B1E"];
 
 export default function Header({ departments, socials, email }: { departments: DeptLink[]; socials: { label: string; url: string }[]; email: string }) {
   const [open, setOpen] = useState(false);
@@ -64,15 +63,15 @@ export default function Header({ departments, socials, email }: { departments: D
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[80] border-b border-navy/10 bg-mist/80 backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !open ? "-translate-y-full" : ""}`}
+        className={`fixed inset-x-0 top-0 z-[80] border-b border-ink/10 bg-paper/85 backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between text-navy">
-          <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-full py-2 pr-2"><Logo /></Link>
+        <div aria-hidden className="spectrum-bar absolute inset-x-0 top-0 h-[3px]" />
+        <div className="wrap flex h-[var(--header-h)] items-center justify-between text-ink">
+          <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-[10px] py-2 pr-2"><Logo /></Link>
           <div className="flex items-center gap-3">
             <Magnetic className="hidden md:inline-block">
               <Link href="/contact" className="btn btn-solid !py-3 text-[0.85rem]">
-                <span aria-hidden className="btn-dot" />
-                Let&rsquo;s talk
+                Start a project <span className="arrow" aria-hidden>→</span>
               </Link>
             </Magnetic>
             <Magnetic>
@@ -82,11 +81,11 @@ export default function Header({ departments, socials, email }: { departments: D
                 aria-expanded={open}
                 aria-controls="site-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="group grid h-12 w-12 place-items-center rounded-full border border-navy/25 bg-white/70 text-navy shadow-[0_10px_24px_-14px_rgba(10,28,56,.45)] backdrop-blur-md transition-colors duration-300 hover:border-navy hover:bg-navy hover:text-mist"
+                className="group grid h-12 w-12 place-items-center rounded-[10px] border border-ink/25 bg-paper-2/80 text-ink shadow-[0_10px_24px_-14px_rgba(23,18,14,.45)] backdrop-blur-md transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <span className="relative block h-3 w-5" aria-hidden>
-                  <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 rotate-45" : "top-0.5"}`} />
-                  <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 -rotate-45" : "bottom-0.5 w-3/5 group-hover:w-full"}`} />
+                  <span className={`absolute left-0 h-[2px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 rotate-45" : "top-0.5"}`} />
+                  <span className={`absolute left-0 h-[2px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 -rotate-45" : "bottom-0.5 w-3/5 group-hover:w-full"}`} />
                 </span>
               </button>
             </Magnetic>
@@ -100,34 +99,31 @@ export default function Header({ departments, socials, email }: { departments: D
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className="blueprint-light fixed inset-0 z-[75] hidden flex-col"
+        className="env-ink ruled fixed inset-0 z-[75] hidden flex-col"
         style={{ clipPath: "inset(0% 0% 100% 0%)" }}
         data-lenis-prevent
       >
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-16 h-80 w-80 rounded-full bg-blue/10 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 bottom-10 h-64 w-64 rounded-full bg-lime/25 blur-3xl" />
         <div className="wrap relative grid min-h-0 flex-1 content-start grid-cols-12 gap-x-6 gap-y-10 overflow-y-auto overscroll-contain pb-10 pt-[calc(var(--header-h)+1.5rem)]">
           <nav className="col-span-12 lg:col-span-7" aria-label="Main">
             <ol onMouseLeave={() => setHovered(null)}>
               {NAV.map((item, i) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
-                  <li key={item.href} className="overflow-hidden border-b border-navy/10">
+                  <li key={item.href} className="overflow-hidden border-b border-paper/10">
                     <div data-mi>
                       <Link
                         href={item.href}
                         onMouseEnter={() => setHovered(i)}
                         onFocus={() => setHovered(i)}
                         aria-current={active ? "page" : undefined}
-                        className={`group flex items-baseline gap-4 py-1 transition-[opacity,transform] duration-500 ${hovered !== null && hovered !== i ? "opacity-60" : ""}`}
+                        className={`group flex items-center gap-4 py-2 transition-opacity duration-500 ${hovered !== null && hovered !== i ? "opacity-55" : ""}`}
                       >
-                        <span className="mono w-8 shrink-0 text-blue">{String(i + 1).padStart(2, "0")}</span>
-                        <span className={`display-serif text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.08] transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-3 group-hover:text-blue group-focus-visible:text-blue ${active ? "text-blue italic" : "text-navy group-hover:italic"}`}>
+                        <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125" style={{ background: NAV_SQUARES[i % NAV_SQUARES.length] }} />
+                        <span className={`display text-[clamp(1.85rem,3.8vw,3rem)] leading-[1.02] transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-3 group-hover:text-gold group-focus-visible:text-gold ${active ? "text-gold" : "text-paper"}`}>
                           {item.label}
                         </span>
                         {active && (
-                          <span className="mono ml-auto flex shrink-0 items-center gap-2 self-center text-slate">
-                            <span aria-hidden className="h-2 w-2 rounded-full bg-lime ring-1 ring-navy/20" />
+                          <span className="mono ml-auto shrink-0 rounded-[6px] border border-gold/50 px-2 py-1 text-gold">
                             Current
                           </span>
                         )}
@@ -138,38 +134,34 @@ export default function Header({ departments, socials, email }: { departments: D
               })}
             </ol>
           </nav>
-          <aside className="col-span-12 flex flex-col gap-6 lg:col-span-5 lg:border-l lg:border-navy/10 lg:pl-10">
+          <aside className="col-span-12 flex flex-col gap-6 lg:col-span-5 lg:border-l lg:border-paper/10 lg:pl-10">
             <div data-mf className="hidden lg:block">
-              <p className="eyebrow mb-3"><span aria-hidden className="dot" />Menu</p>
-              <p className="serif-i min-h-[2.6em] text-3xl leading-tight text-navy/85">{hovered !== null ? NAV[hovered].note : "Where would you like to go?"}</p>
+              <p className="eyebrow mb-3">Menu</p>
+              <p className="display min-h-[2.2em] text-3xl leading-tight text-paper/85">{hovered !== null ? NAV[hovered].note : "Where would you like to go?"}</p>
             </div>
-            <div data-mf className="rounded-[24px] border border-navy/10 bg-white p-6 shadow-[0_24px_48px_-36px_rgba(10,28,56,.4)]">
-              <p className="eyebrow mb-4"><span aria-hidden className="dot" />Departments</p>
+            <div data-mf className="rounded-[14px] border border-paper/12 bg-ink-2 p-6">
+              <p className="eyebrow mb-4">Departments</p>
               <ul className="grid grid-cols-1 gap-x-4 gap-y-2.5 text-sm min-[420px]:grid-cols-2">
-                {departments.map((d) => {
-                  const accent = accentOf(d.accent);
-                  return (
-                    <li key={d.slug}>
-                      <Link href={`/services/${d.slug}`} className="group inline-flex items-center gap-2 text-navy">
-                        <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-150" style={{ background: accent, boxShadow: `0 0 0 3px ${accent}2e` }} />
-                        <span className="mono text-slate">{d.number}</span>
-                        <span className="ulink">{d.shortName}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {departments.map((d) => (
+                  <li key={d.slug}>
+                    <Link href={`/services/${d.slug}`} className="group inline-flex items-center gap-2 text-paper">
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125" style={{ background: d.accent }} />
+                      <span className="mono text-paper/45">{d.number}</span>
+                      <span className="ulink">{d.shortName}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div data-mf className="mt-auto flex flex-col gap-3 rounded-[24px] bg-navy p-6 text-sm text-mist">
-              <p className="eyebrow text-mist/75"><span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />Start a project</p>
-              <p className="serif-i text-2xl leading-tight">Tell us what you are building.</p>
-              {email && <a href={`mailto:${email}`} className="ulink w-fit break-all text-base text-mist">{email}</a>}
+            <div data-mf className="mt-auto flex flex-col gap-3 rounded-[14px] bg-paper p-6 text-sm text-ink">
+              <p className="eyebrow">Start a project</p>
+              <p className="display text-2xl leading-tight">Tell us what you are building.</p>
+              {email && <a href={`mailto:${email}`} className="ulink w-fit break-all text-base font-medium text-ink">{email}</a>}
               <div className="flex flex-wrap gap-x-5 gap-y-2">
-                {socials.filter((s) => s.url).map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink mono text-mist/70">{s.label}</a>)}
+                {socials.filter((s) => s.url).map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink mono text-stone">{s.label}</a>)}
               </div>
               <Link href="/contact" className="btn btn-solid mt-2 w-fit">
-                <span aria-hidden className="btn-dot" />
-                Start a project <span className="arrow">→</span>
+                Start a project <span className="arrow" aria-hidden>→</span>
               </Link>
             </div>
           </aside>

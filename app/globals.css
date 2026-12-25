@@ -1,38 +1,27 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   JASLINDA DESIGN SYSTEM
-   Mist + deep ink navy environments, electric blue as the primary
-   signal, acid lime used sparingly (dots, active states, "next"
-   cues — navy text on lime, never lime text on mist). White cards,
-   pill buttons, outlined micro-chips. Instrument Serif carries
-   display headlines only; Archivo carries body, UI, logo, buttons.
-   Department accents stay available for dots/chips/section identity
-   at tasteful strength, never as low-contrast body text.
-
-   Legacy token names are remapped onto this palette so inner pages
-   unify without a rewrite: ink→navy, paper→mist, vermilion/cobalt→
-   electric blue, stone→slate.
+   JASLINDA DESIGN SYSTEM — the studio's own identity.
+   Warm cream paper, warm near-black ink, vermilion as the primary
+   signal, and the ten department colours as a spectrum used for
+   rules, ticks and small squares. One typeface everywhere:
+   Archivo, from display headlines to micro-labels. Squared
+   geometry: rectangular buttons, squared chips and colour
+   squares, gently rounded cards. No second display face, no
+   pill signature, no numbered labels.
    ───────────────────────────────────────────────────────────── */
 
 @theme {
   /* Core palette */
-  --color-mist: #eef2f4;
-  --color-navy: #0a1c38;
-  --color-navy-2: #12294d;
-  --color-blue: #2451e6;
-  --color-blue-deep: #1b3fb8;
-  --color-lime: #c8e64a;
-  --color-slate: #4f6379; /* 5.5:1 on mist, 6.2:1 on white */
-
-  /* Remapped legacy tokens (inner pages unify automatically) */
-  --color-ink: #0a1c38;
-  --color-ink-2: #12294d;
-  --color-paper: #eef2f4;
-  --color-paper-2: #ffffff;
-  --color-vermilion: #2451e6;
-  --color-cobalt: #2451e6;
-  --color-stone: #4f6379;
+  --color-paper: #f4eee3; /* warm cream ground */
+  --color-paper-2: #fffcf6; /* warm white for cards */
+  --color-sand: #e9dfce; /* deeper cream for bands */
+  --color-ink: #17120e; /* warm near-black */
+  --color-ink-2: #2a2018; /* raised ink surface */
+  --color-vermilion: #f2471b; /* primary signal */
+  --color-vermilion-deep: #c2340f; /* text/button-safe vermilion on paper */
+  --color-vermilion-soft: #ff8a5c; /* vermilion legible on ink */
+  --color-stone: #67594b; /* muted warm grey-brown, ~5.9:1 on paper */
 
   /* Department accents (mirrors content/departments/*.json themes) */
   --color-mint: #7cf2c4;
@@ -40,44 +29,49 @@
   --color-pink: #e23b6b;
   --color-forest: #1f6b4a;
   --color-oxblood: #9c2b1e;
-  --color-gold: #f4c06a;
+  --color-gold: #e9a93d;
   --color-azure: #2f6fed;
-  /* --color-lime above doubles as the SEO department accent. */
-  /* Darker, text-safe variants for use on mist/white */
-  --color-vermilion-deep: #1b3fb8;
+  --color-chartreuse: #b7d92e; /* SEO department only */
+  /* Darker, text-safe variants for use on paper/paper-2 */
   --color-pink-deep: #b81f52;
-  --color-azure-deep: #2f4bd7;
+  --color-azure-deep: #2b52c9;
   --color-gold-deep: #8a5a00;
-  --color-lime-deep: #5c7300;
+  --color-chartreuse-deep: #5c7300;
+  --color-mint-deep: #14795a;
+  --color-tangerine-deep: #b84e0b;
 
-  /* Archivo for body/UI/logo/buttons; Instrument Serif for display
-     headlines only (see .display-serif / .serif / .serif-i). */
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Archivo carries everything: display, body, UI, logo, labels. */
+  --font-sans: var(--font-archivo), system-ui;
+  --font-mono: var(--font-archivo), system-ui;
 
-  --radius-card: 1.5rem;
-  --shadow-card: 0 1px 2px rgba(10, 28, 56, 0.05), 0 18px 40px -24px rgba(10, 28, 56, 0.22);
-  --shadow-lift: 0 2px 4px rgba(10, 28, 56, 0.06), 0 28px 56px -24px rgba(10, 28, 56, 0.32);
+  --radius-card: 0.875rem; /* 14px */
+  --shadow-card: 0 1px 2px rgba(23, 18, 14, 0.05), 0 18px 40px -24px rgba(23, 18, 14, 0.25);
+  --shadow-lift: 0 2px 4px rgba(23, 18, 14, 0.06), 0 28px 56px -24px rgba(23, 18, 14, 0.35);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 :root {
-  --bg: var(--color-mist);
-  --fg: var(--color-navy);
-  --accent: var(--color-blue);
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --accent: var(--color-vermilion-deep);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header-h: 4.5rem;
   /* Shared vertical rhythm: premium air without dead bands. Inner pages
      should use .section-pad / .section-pad-sm instead of ad-hoc vh padding. */
   --section-y: clamp(4rem, 8vw, 6.5rem);
   --section-y-sm: clamp(3rem, 6vw, 4.5rem);
+  /* The department spectrum: ten hard-stop segments, warm to cool and
+     back to deep vermilion. Used for rules, ticks and underlines. */
+  --spectrum: linear-gradient(90deg,
+    #f2471b 0 10%, #ff8a3d 10% 20%, #e9a93d 20% 30%, #b7d92e 30% 40%,
+    #7cf2c4 40% 50%, #1f6b4a 50% 60%, #2f6fed 60% 70%, #e23b6b 70% 80%,
+    #9c2b1e 80% 90%, #c2340f 90% 100%);
   color-scheme: light;
 }
 
-html { background: var(--color-mist); color: var(--color-navy); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -90,20 +84,20 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--color-lime); color: var(--color-navy); }
+::selection { background: var(--color-gold); color: var(--color-ink); }
 
 /* Design primitives live in the components layer so Tailwind utilities
    can still override them (padding, radius, colour…) when composing. */
 @layer components {
 
 /* Typography primitives ------------------------------------------------ */
-/* Archivo display — logo, numbers, UI-scale headings. */
+/* Archivo display — headlines, logo, numbers. Tight and heavy. */
 .display {
   font-family: var(--font-sans);
   font-weight: 800;
   font-variation-settings: "wdth" 112;
   letter-spacing: -0.045em;
-  line-height: 0.86;
+  line-height: 0.9;
 }
 .display-cond {
   font-family: var(--font-sans);
@@ -113,33 +107,30 @@ body {
   line-height: 0.88;
   text-transform: uppercase;
 }
-/* Instrument Serif display — headlines only, regular weight. */
-.display-serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 0.98;
+/* Accent word inside a headline: same Archivo, vermilion, with the
+   department spectrum as its underline. */
+.accent-word {
+  font-family: var(--font-sans);
+  font-weight: inherit;
+  color: var(--color-vermilion-deep);
+  background: var(--spectrum) 0 96% / 100% 0.07em no-repeat;
+  padding-bottom: 0.05em;
 }
-.serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; }
-.serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; padding-right: 0.06em; }
-/* Italic serif accent word inside a headline: blue on mist/white,
-   lime on navy (see .env-ink override below). */
-.accent-word { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--color-blue); }
 .mono { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
-/* Eyebrow: tiny uppercase label. The dot is NOT automatic (so a
-   hand-placed dot never doubles up) — include it explicitly:
-   <p class="eyebrow"><span class="dot"></span><span class="num">01</span> Services</p>
-   (.eyebrow-dot is an alias for the dot span.) */
+/* Eyebrow: tiny uppercase Archivo label led by a spectrum bar.
+   The bar is automatic — never add a number or dot span:
+   <p class="eyebrow">Services</p> */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  font-family: var(--font-sans); font-size: 0.72rem; font-weight: 650;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-slate);
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-stone);
 }
-.eyebrow .dot, .eyebrow-dot {
-  flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px;
-  background: var(--color-blue);
+.eyebrow::before {
+  content: ""; flex: none; width: 1.75rem; height: 3px; border-radius: 1px;
+  background: var(--spectrum);
 }
-.eyebrow .num { color: var(--color-blue); }
+/* Fail-safe: legacy number/dot spans inside eyebrows never render. */
+.eyebrow .num, .eyebrow .dot, .eyebrow-dot { display: none; }
 .bullet-diamond { display: inline-block; width: 0.42em; height: 0.42em; flex: none; transform: rotate(45deg); background: currentColor; margin-top: 0.48em; border-radius: 1px; }
 .lede { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.4; letter-spacing: -0.01em; }
 
@@ -158,138 +149,110 @@ body {
 .hairline { border-color: color-mix(in oklab, currentColor 16%, transparent); }
 
 /* Colour system ---------------------------------------------------------- */
-/* Gradient text, kept readable: -brand for mist/white, -light and
-   -warm for navy only (lime is never text on mist). */
+/* The department spectrum as a rule/bar, and its heading-rule alias. */
+.spectrum-bar { background: var(--spectrum); }
+.accent-rule { background: var(--spectrum); }
+/* Gradient text, kept readable: -brand for paper/paper-2, -light and
+   -warm for ink only. */
 .text-gradient-brand {
-  color: var(--color-blue);
-  background: linear-gradient(92deg, #2451e6 0%, #1b3fb8 55%, #0a1c38 115%);
+  color: var(--color-vermilion-deep);
+  background: linear-gradient(92deg, #c2340f 0%, #b81f52 55%, #9c2b1e 115%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .text-gradient-light {
-  color: var(--color-mist);
-  background: linear-gradient(92deg, #eef2f4 0%, #c8e64a 110%);
+  color: var(--color-paper);
+  background: linear-gradient(92deg, #f4eee3 0%, #e9a93d 110%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 .text-gradient-warm {
-  color: #8fb0ff;
-  background: linear-gradient(92deg, #8fb0ff 0%, #c8e64a 115%);
+  color: var(--color-tangerine);
+  background: linear-gradient(92deg, #ff8a3d 0%, #e9a93d 55%, #7cf2c4 120%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* Thin blue→lime rule used under headings / above the footer. */
-.accent-rule {
-  background: linear-gradient(90deg, #2451e6, #c8e64a);
-}
-/* Department service chips: white fill, hairline border, navy text,
-   department accent dot (--chip); border picks up the accent and
-   the chip lifts on hover/focus. Works on mist and navy alike. */
+/* Department service chips: warm-white fill, hairline border, ink text,
+   department accent square (--chip); border picks up the accent and
+   the chip lifts on hover/focus. Squared corners throughout. */
 .chip-accent {
-  background: #ffffff;
-  border: 1px solid color-mix(in oklab, var(--color-navy) 14%, transparent);
-  color: var(--color-navy);
+  background: var(--color-paper-2);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+  border-radius: 8px;
+  color: var(--color-ink);
   transition: border-color 0.35s, transform 0.35s var(--ease-out-expo), box-shadow 0.35s;
 }
 .chip-accent:hover, .chip-accent:focus-visible {
-  border-color: color-mix(in oklab, var(--chip) 80%, var(--color-navy) 10%);
+  border-color: color-mix(in oklab, var(--chip) 80%, var(--color-ink) 10%);
   transform: translateY(-1px);
   box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--chip) 65%, transparent);
 }
 .chip-accent .chip-dot { background: var(--chip); box-shadow: 0 0 0 3px color-mix(in oklab, var(--chip) 22%, transparent); }
 
-/* Generic outlined micro-chip; selected state is navy with a lime dot. */
+/* Generic outlined micro-chip; selected state is ink with a gold square. */
 .chip {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.55rem 1rem; border-radius: 999px;
+  padding: 0.55rem 1rem; border-radius: 8px;
   border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
   font-family: var(--font-sans); font-size: 0.72rem; font-weight: 650;
   letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
   transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s var(--ease-out-expo);
 }
-.chip:hover, .chip:focus-visible { border-color: var(--color-blue); transform: translateY(-1px); }
+.chip:hover, .chip:focus-visible { border-color: var(--color-vermilion-deep); transform: translateY(-1px); }
 .chip[aria-pressed="true"], .chip-selected {
-  background: var(--color-navy); color: var(--color-mist); border-color: var(--color-navy);
+  background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink);
 }
-.chip[aria-pressed="true"] .chip-dot, .chip-selected .chip-dot { background: var(--color-lime); }
-.chip .chip-dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--color-blue); }
+.chip[aria-pressed="true"] .chip-dot, .chip-selected .chip-dot { background: var(--color-gold); }
+.chip .chip-dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 1.5px; background: var(--color-vermilion); }
 
 /* Cards ------------------------------------------------------------------ */
 .card {
-  background: #ffffff; color: var(--color-navy);
-  border: 1px solid color-mix(in oklab, var(--color-navy) 10%, transparent);
+  background: var(--color-paper-2); color: var(--color-ink);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
-.card-navy {
-  background: var(--color-navy); color: var(--color-mist);
-  border: 1px solid color-mix(in oklab, var(--color-mist) 14%, transparent);
+.card-ink {
+  background: var(--color-ink); color: var(--color-paper);
+  border: 1px solid color-mix(in oklab, var(--color-paper) 14%, transparent);
   border-radius: var(--radius-card);
-  box-shadow: 0 24px 48px -28px rgba(10, 28, 56, 0.55);
+  box-shadow: 0 24px 48px -28px rgba(23, 18, 14, 0.55);
 }
-.card-navy .eyebrow { color: color-mix(in oklab, var(--color-mist) 72%, transparent); }
-.card-navy .eyebrow .num, .card-navy .accent-word { color: var(--color-lime); }
+.card-ink .eyebrow { color: color-mix(in oklab, var(--color-paper) 72%, transparent); }
+.card-ink .accent-word { color: var(--color-vermilion-soft); }
 
-/* Blueprint dotted grids --------------------------------------------------- */
-/* For navy sections (sets its own navy ground + mist text). */
-.blueprint {
-  background-color: var(--color-navy);
-  background-image: radial-gradient(rgba(238, 242, 244, 0.14) 1px, transparent 1px);
-  background-size: 26px 26px;
-  color: var(--color-mist);
-  --bg: var(--color-navy); --fg: var(--color-mist); --accent: var(--color-lime);
-  color-scheme: dark;
-}
-.blueprint .eyebrow { color: color-mix(in oklab, var(--color-mist) 72%, transparent); }
-.blueprint .eyebrow .num, .blueprint .accent-word { color: var(--color-lime); }
-.blueprint .eyebrow .dot, .blueprint .eyebrow-dot { background: var(--color-lime); }
-/* For mist sections. */
-.blueprint-light {
-  background-color: var(--color-mist);
-  background-image: radial-gradient(rgba(10, 28, 56, 0.12) 1px, transparent 1px);
-  background-size: 26px 26px;
-  color: var(--color-navy);
-  --bg: var(--color-mist); --fg: var(--color-navy); --accent: var(--color-blue);
-}
-/* Faint contour rings to layer over .blueprint in dark sections. */
-.contour {
-  background-image:
-    repeating-radial-gradient(circle at 85% 15%, rgba(238, 242, 244, 0.055) 0 1px, transparent 1px 72px),
-    radial-gradient(rgba(238, 242, 244, 0.14) 1px, transparent 1px);
-  background-size: auto, 26px 26px;
+/* Ruled texture ------------------------------------------------------------ */
+/* Faint horizontal rules, like a ledger page. Layers over either ground:
+   pair with .env-paper / .env-ink / .surface-* (background-image only,
+   so it never erases the environment colour). */
+.ruled {
+  background-image: repeating-linear-gradient(to bottom,
+    transparent 0, transparent 47px,
+    color-mix(in oklab, currentColor 7%, transparent) 47px,
+    color-mix(in oklab, currentColor 7%, transparent) 48px);
 }
 
 /* Environments ----------------------------------------------------------- */
 /* Each environment also scopes --bg/--fg/--accent so buttons, ghost
    hovers and focus rings stay legible on either ground. */
 .env-ink {
-  background: var(--color-navy); color: var(--color-mist);
-  --bg: var(--color-navy); --fg: var(--color-mist); --accent: var(--color-lime);
+  background: var(--color-ink); color: var(--color-paper);
+  --bg: var(--color-ink); --fg: var(--color-paper); --accent: var(--color-gold);
   color-scheme: dark;
 }
 .env-paper {
-  background: var(--color-mist); color: var(--color-navy);
-  --bg: var(--color-mist); --fg: var(--color-navy); --accent: var(--color-blue);
+  background: var(--color-paper); color: var(--color-ink);
+  --bg: var(--color-paper); --fg: var(--color-ink); --accent: var(--color-vermilion-deep);
   color-scheme: light;
 }
 .env-theme { background: var(--bg); color: var(--fg); }
-/* Safe combination: env shorthand must not erase the blueprint dots. */
-.env-ink.blueprint {
-  background-image: radial-gradient(rgba(238, 242, 244, 0.14) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-.env-paper.blueprint-light {
-  background-image: radial-gradient(rgba(10, 28, 56, 0.12) 1px, transparent 1px);
-  background-size: 26px 26px;
-}
-.env-ink .eyebrow { color: color-mix(in oklab, var(--color-mist) 72%, transparent); }
-.env-ink .eyebrow .num, .env-ink .accent-word { color: var(--color-lime); }
-.env-ink .eyebrow .dot, .env-ink .eyebrow-dot { background: var(--color-lime); }
+.env-ink .eyebrow { color: color-mix(in oklab, var(--color-paper) 72%, transparent); }
+.env-ink .accent-word { color: var(--color-vermilion-soft); }
 
 /* Split text reveal ----------------------------------------------------- */
 html.js [data-split]:not(.is-split) { visibility: hidden; animation: split-failsafe 0.01s linear 2.8s forwards; }
 @keyframes split-failsafe { to { visibility: visible; } }
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.1em 0; margin: 0 -0.1em -0.1em 0; } /* right/bottom room so italic serif trailing letters + descenders are never clipped by the split mask */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.1em 0; margin: 0 -0.1em -0.1em 0; } /* right/bottom room so trailing letters + descenders are never clipped by the split mask */
 .wi { display: inline-block; will-change: transform; }
 
 html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsafe 0.01s linear 3.2s forwards; }
@@ -297,18 +260,18 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
 
 /* Links ----------------------------------------------------------------- */
 .ulink {
-  background: linear-gradient(90deg, #2451e6, #c8e64a) 0 100% / 0% 2px no-repeat;
+  background: var(--spectrum) 0 100% / 0% 2px no-repeat;
   transition: background-size 0.6s var(--ease-out-expo);
 }
 .ulink:hover, .ulink:focus-visible { background-size: 100% 2px; }
 
 /* Buttons --------------------------------------------------------------- */
-/* Fully pill. Solid = navy with mist text (hairline border keeps it
-   defined on navy sections), lime fill + navy text on hover. Ghost =
-   outlined in currentColor, fills with the environment foreground. */
+/* Rectangular, 10px corners. Solid = deep vermilion with warm-white
+   text, ink fill rising on hover. Ghost = outlined in currentColor,
+   fills with the environment foreground. */
 .btn {
   position: relative; display: inline-flex; align-items: center; gap: 0.65rem;
-  padding: 0.95rem 1.6rem; border-radius: 999px;
+  padding: 0.95rem 1.6rem; border-radius: 10px;
   border: 1px solid transparent;
   font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem;
   isolation: isolate; overflow: hidden; white-space: nowrap;
@@ -316,32 +279,31 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
 }
 .btn::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--btn-fill, var(--color-lime)); transform: translateY(101%);
+  background: var(--btn-fill, var(--color-ink)); transform: translateY(101%);
   transition: transform 0.6s var(--ease-out-expo);
 }
 .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
 .btn-solid {
-  background: var(--color-navy); color: var(--color-mist);
-  border-color: color-mix(in oklab, currentColor 28%, transparent);
-  --btn-fill: var(--color-lime);
-  box-shadow: 0 16px 32px -18px rgba(10, 28, 56, 0.55);
+  background: var(--color-vermilion-deep); color: var(--color-paper-2);
+  border-color: var(--color-vermilion-deep);
+  --btn-fill: var(--color-ink);
+  box-shadow: 0 16px 32px -18px rgba(194, 52, 15, 0.55);
 }
-.btn-solid:hover, .btn-solid:focus-visible { color: var(--color-navy); border-color: var(--color-lime); }
+.btn-solid:hover, .btn-solid:focus-visible { color: var(--color-paper); border-color: var(--color-ink); }
 .btn-ghost {
   border-color: color-mix(in oklab, currentColor 32%, transparent);
   --btn-fill: var(--fg);
 }
 .btn-ghost:hover, .btn-ghost:focus-visible { color: var(--bg); border-color: var(--fg); }
 .btn .arrow { transition: transform 0.6s var(--ease-out-expo); }
-.btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(4px) rotate(-45deg); }
-/* Sparing lime dot inside a pill button; flips navy on the lime hover. */
-.btn .btn-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--color-lime); transition: background 0.4s; }
-.btn:hover .btn-dot, .btn:focus-visible .btn-dot { background: var(--color-navy); }
+.btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(4px); }
+/* Sparing gold square inside a button. */
+.btn .btn-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 1.5px; background: var(--color-gold); transition: background 0.4s; }
 
-/* Circular icon button (arrows, menu, next/prev). */
+/* Squared icon button (arrows, menu, next/prev). */
 .icon-btn {
   display: inline-grid; place-items: center; flex: none;
-  width: 3rem; height: 3rem; border-radius: 999px;
+  width: 3rem; height: 3rem; border-radius: 10px;
   border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
   background: transparent; color: inherit;
   transition: background 0.4s, color 0.4s, border-color 0.4s, transform 0.4s var(--ease-out-expo);
@@ -353,33 +315,28 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
 /* Shared section rhythm + surfaces (inner-page support) ----------------- */
 .section-pad { padding-block: var(--section-y); }
 .section-pad-sm { padding-block: var(--section-y-sm); }
-.surface-mist { background: var(--color-mist); color: var(--color-navy); --bg: var(--color-mist); --fg: var(--color-navy); --accent: var(--color-blue); }
-.surface-white { background: #ffffff; color: var(--color-navy); --bg: #ffffff; --fg: var(--color-navy); --accent: var(--color-blue); }
-.surface-navy { background: var(--color-navy); color: var(--color-mist); --bg: var(--color-navy); --fg: var(--color-mist); --accent: var(--color-lime); color-scheme: dark; }
-.surface-navy .eyebrow { color: color-mix(in oklab, var(--color-mist) 72%, transparent); }
-.surface-navy .eyebrow .num, .surface-navy .accent-word { color: var(--color-lime); }
-.surface-navy .eyebrow .dot, .surface-navy .eyebrow-dot { background: var(--color-lime); }
+.surface-paper { background: var(--color-paper); color: var(--color-ink); --bg: var(--color-paper); --fg: var(--color-ink); --accent: var(--color-vermilion-deep); }
+.surface-cream { background: var(--color-paper-2); color: var(--color-ink); --bg: var(--color-paper-2); --fg: var(--color-ink); --accent: var(--color-vermilion-deep); }
+.surface-white { background: var(--color-paper-2); color: var(--color-ink); --bg: var(--color-paper-2); --fg: var(--color-ink); --accent: var(--color-vermilion-deep); }
+.surface-ink { background: var(--color-ink); color: var(--color-paper); --bg: var(--color-ink); --fg: var(--color-paper); --accent: var(--color-gold); color-scheme: dark; }
+.surface-ink .eyebrow { color: color-mix(in oklab, var(--color-paper) 72%, transparent); }
+.surface-ink .accent-word { color: var(--color-vermilion-soft); }
 .card-pad { padding: clamp(1.5rem, 3vw, 2.5rem); }
 .btn-sm { padding: 0.65rem 1.15rem; font-size: 0.85rem; }
-.chip-dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--chip, var(--color-blue)); }
+.chip-dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 1.5px; background: var(--chip, var(--color-vermilion)); }
 
 /* Heading fail-safes: visible by default, balanced, never clipped by a
    fixed height. Pair with data-split only where the motion layer runs;
    the split/reveal animations above restore visibility if it never does. */
 .h-display, .h-section, .h-card { visibility: visible; opacity: 1; text-wrap: balance; overflow-wrap: break-word; }
-.h-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.0; font-size: clamp(2.75rem, 5.6vw, 5rem); }
-.h-section { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
-.h-card { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.h-display { font-family: var(--font-sans); font-weight: 800; font-variation-settings: "wdth" 112; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(2.75rem, 5.6vw, 5rem); }
+.h-section { font-family: var(--font-sans); font-weight: 800; font-variation-settings: "wdth" 112; letter-spacing: -0.035em; line-height: 0.98; font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+.h-card { font-family: var(--font-sans); font-weight: 750; letter-spacing: -0.025em; line-height: 1.05; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 :where(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; }
 
 } /* end @layer components */
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* Footer newsletter (Newsletter.tsx is outside this pass): its legacy
-   text-vermilion accents are blue-on-navy, so lift them to lime. */
-.footer-newsletter .text-vermilion { color: var(--color-lime); }
-.footer-newsletter .focus-within\:border-vermilion:focus-within { border-color: var(--color-lime); }
 
 /* Grain overlay --------------------------------------------------------- */
 .grain::after {
@@ -412,12 +369,12 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
 /* Native cursor stays visible; no expanding disc covers content. */
 
 /* Scrollbar ------------------------------------------------------------- */
-html { scrollbar-width: thin; scrollbar-color: var(--color-slate) transparent; }
+html { scrollbar-width: thin; scrollbar-color: var(--color-stone) transparent; }
 
 /* Prose (journal) ------------------------------------------------------- */
-.prose-j { font-size: 1.15rem; line-height: 1.7; }
+.prose-j { font-family: var(--font-sans); font-size: 1.15rem; line-height: 1.7; }
 .prose-j > * + * { margin-top: 1.25em; }
-.prose-j h2 { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; margin-top: 2em; letter-spacing: -0.01em; }
+.prose-j h2 { font-weight: 800; font-variation-settings: "wdth" 112; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.0; margin-top: 2em; letter-spacing: -0.035em; }
 .prose-j h3 { font-weight: 700; font-size: 1.25rem; margin-top: 1.6em; }
 .prose-j ul, .prose-j ol { padding-left: 1.3em; }
 .prose-j ul { list-style: square; } .prose-j ol { list-style: decimal; }
@@ -425,8 +382,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-slate) transparent; }
 .prose-j li::marker { color: var(--accent); }
 .prose-j a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .prose-j strong { font-weight: 700; }
-.prose-j em { font-family: var(--font-serif); font-style: italic; font-size: 1.08em; }
-.prose-j p:first-child::first-letter { font-family: var(--font-serif); float: left; font-size: 4.6em; line-height: 0.85; padding: 0.06em 0.12em 0 0; color: var(--color-blue); }
+.prose-j p:first-child::first-letter { font-weight: 800; font-variation-settings: "wdth" 112; float: left; font-size: 4.2em; line-height: 0.85; padding: 0.06em 0.12em 0 0; color: var(--color-vermilion-deep); }
 
 /* Reduced motion -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -436,7 +392,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--color-slate) transparent; }
 }
 
 /* Brand full-stop on the hero name, applied after word-splitting */
-.hero-name .w:last-child .wi::after, .hero-name:not(.is-split)::after { content: "."; color: var(--color-blue); }
-h1 .serif-i, h2 .serif-i, h1.serif-i, h2.serif-i, h1 .display, h2 .display { line-height: 1; }
+.hero-name .w:last-child .wi::after, .hero-name:not(.is-split)::after { content: "."; color: var(--color-vermilion); }
 h1 .display, h2 .display { line-height: 0.9; }
-h1 .display-serif, h2 .display-serif { line-height: 0.98; }
+
+/* Artwork/mock interiors only (not site chrome). */
+.art-italic { font-family: Georgia, "Times New Roman", serif; font-style: italic; }

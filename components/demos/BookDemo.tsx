@@ -3,13 +3,13 @@ import { useState } from "react";
 import DemoFrame from "./DemoFrame";
 
 const TRIMS = { "5 × 8 in": 5 / 8, "5.5 × 8.5 in": 5.5 / 8.5, "6 × 9 in": 6 / 9 } as const;
-const FONTS = { "Instrument Serif": "var(--font-instrument), Georgia, serif", Georgia: "Georgia, serif", "Book Antiqua": "'Book Antiqua', Palatino, serif" } as const;
+const FONTS = { "Editorial Serif": "Georgia, 'Times New Roman', serif", Georgia: "Georgia, serif", "Book Antiqua": "'Book Antiqua', Palatino, serif" } as const;
 const TEXT = "The road ran white between the pans, and the wind carried salt in it the way other winds carry rain. Mara had walked it every morning since she was nine, counting the posts, counting the gulls, counting nothing at all once the counting stopped being a game. That morning there were eleven gulls and one stranger, and the stranger was sitting on her post.";
 
 /** Live book interior: trim, typeface, size/leading and chapter-opening styles. */
 export default function BookDemo({ id }: { id?: string }) {
   const [trim, setTrim] = useState<keyof typeof TRIMS>("5.5 × 8.5 in");
-  const [font, setFont] = useState<keyof typeof FONTS>("Instrument Serif");
+  const [font, setFont] = useState<keyof typeof FONTS>("Editorial Serif");
   const [size, setSize] = useState(11.5);
   const [lead, setLead] = useState(1.32);
   const [dropCap, setDropCap] = useState(true);

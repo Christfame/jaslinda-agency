@@ -42,22 +42,21 @@ export default function ContactPage() {
       <div className="wrap grid grid-cols-12 gap-x-6 gap-y-14">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <Breadcrumbs crumbs={[{ name: "Contact", path: "/contact" }]} className="mb-8 text-navy/70" />
+            <Breadcrumbs crumbs={[{ name: "Contact", path: "/contact" }]} className="mb-8 text-ink/70" />
             <p className="eyebrow mb-6">
-              <span aria-hidden className="dot" />
-              <span><span className="num">Start</span> a project</span>
+              Start a project
             </p>
             {/* Plain authored heading: readable at first paint, no reveal
                 animation standing between the visitor and the offer. */}
-            <h1 className="display-serif text-[clamp(2.6rem,5.6vw,5.2rem)] leading-[1.0] text-navy">
+            <h1 className="display text-[clamp(2.4rem,4vw,4rem)] leading-[1.0] text-ink">
               Let&apos;s make <span className="accent-word">something remarkable.</span>
             </h1>
-            <p className="lede mt-7 text-navy/75">
+            <p className="lede mt-7 text-ink/75">
               Tell us what you&apos;re working on. One service or several departments — we&apos;ll assemble the right team. {contact.responseNote}
             </p>
 
             {!connected && (
-              <div className="mt-8 rounded-2xl border border-blue/30 bg-blue/5 p-5 text-sm leading-relaxed text-navy" role="note">
+              <div className="mt-8 border border-vermilion/30 bg-vermilion/5 p-5 text-sm leading-relaxed text-ink" role="note">
                 <strong className="font-semibold">Online sending is not connected yet.</strong>{" "}
                 This page cannot send or store your enquiry, so it prepares a summary for you to copy, download, or open in your email app instead. Three short steps, below.
               </div>
@@ -66,12 +65,12 @@ export default function ContactPage() {
             <ol className="mt-10 space-y-3" aria-label="How enquiring works">
               {steps.map(([n, title, body]) => (
                 <li key={n} className="card flex gap-4 p-5">
-                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy font-semibold text-mist">
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center bg-ink font-semibold text-paper">
                     {n}
                   </span>
                   <span>
-                    <strong className="block text-navy">{title}</strong>
-                    <span className="mt-1 block text-sm leading-relaxed text-navy/65">{body}</span>
+                    <strong className="block text-ink">{title}</strong>
+                    <span className="mt-1 block text-sm leading-relaxed text-ink/65">{body}</span>
                   </span>
                 </li>
               ))}
@@ -79,15 +78,15 @@ export default function ContactPage() {
 
             {hasDirectDetails ? (
               <dl className="mt-10 space-y-6 text-sm">
-                {contact.email && <div><dt className="mono mb-1 text-navy/50">Email</dt><dd><a href={`mailto:${contact.email}`} className="ulink text-xl text-navy">{contact.email}</a></dd></div>}
-                {contact.phone && <div><dt className="mono mb-1 text-navy/50">Phone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="ulink text-xl text-navy">{contact.phone}</a></dd></div>}
-                {contact.whatsapp && <div><dt className="mono mb-1 text-navy/50">WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(contact.whatsappMessage)}`} target="_blank" rel="noreferrer" className="ulink text-xl text-navy">Message us ↗</a></dd></div>}
-                {contact.location && <div><dt className="mono mb-1 text-navy/50">Location</dt><dd className="text-xl text-navy">{contact.location}</dd></div>}
-                {contact.hours && <div><dt className="mono mb-1 text-navy/50">Hours</dt><dd className="text-navy/75">{contact.hours}</dd></div>}
-                {socials.length > 0 && <div><dt className="mono mb-2 text-navy/50">Elsewhere</dt><dd className="flex flex-wrap gap-4">{socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink text-navy">{s.label}</a>)}</dd></div>}
+                {contact.email && <div><dt className="mono mb-1 text-ink/50">Email</dt><dd><a href={`mailto:${contact.email}`} className="ulink text-xl text-ink">{contact.email}</a></dd></div>}
+                {contact.phone && <div><dt className="mono mb-1 text-ink/50">Phone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="ulink text-xl text-ink">{contact.phone}</a></dd></div>}
+                {contact.whatsapp && <div><dt className="mono mb-1 text-ink/50">WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(contact.whatsappMessage)}`} target="_blank" rel="noreferrer" className="ulink text-xl text-ink">Message us ↗</a></dd></div>}
+                {contact.location && <div><dt className="mono mb-1 text-ink/50">Location</dt><dd className="text-xl text-ink">{contact.location}</dd></div>}
+                {contact.hours && <div><dt className="mono mb-1 text-ink/50">Hours</dt><dd className="text-ink/75">{contact.hours}</dd></div>}
+                {socials.length > 0 && <div><dt className="mono mb-2 text-ink/50">Elsewhere</dt><dd className="flex flex-wrap gap-4">{socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink text-ink">{s.label}</a>)}</dd></div>}
               </dl>
             ) : (
-              <p className="mt-10 text-sm leading-relaxed text-navy/60">
+              <p className="mt-10 text-sm leading-relaxed text-ink/60">
                 No direct email, phone or location is listed here yet — we would rather say that plainly than publish details that do not reach us. The enquiry summary is the way in for now.
               </p>
             )}

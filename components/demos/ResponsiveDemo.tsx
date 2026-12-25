@@ -20,7 +20,7 @@ export default function ResponsiveDemo({ id }: { id?: string }) {
           </div>
           <div className={`grid gap-5 px-5 py-6 ${mid ? "grid-cols-1" : "grid-cols-2"}`}>
             <div className="flex flex-col justify-center gap-3">
-              <h4 className={`serif leading-[0.95] ${narrow ? "text-4xl" : "text-5xl"}`}>Calm, careful dentistry.</h4>
+              <h4 className={`leading-[0.95] ${narrow ? "text-4xl" : "text-5xl"}`} style={{ fontFamily: "Georgia, serif" }}>Calm, careful dentistry.</h4>
               <p className="text-sm opacity-70">Clear treatment information, honest price guidance and online booking.</p>
               <span className="w-fit rounded-full bg-[#2E7D6B] px-5 py-2.5 text-sm font-semibold text-white">Book an appointment</span>
             </div>

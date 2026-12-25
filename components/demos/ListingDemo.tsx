@@ -16,8 +16,8 @@ export default function ListingDemo({ id }: { id?: string }) {
   const L = after ? AFTER : BEFORE;
   return (
     <DemoFrame id={id} title="Listing optimisation · before / after" note="Fictional property · no booking outcomes implied" dark={false}>
-      <div className="mb-5 inline-flex rounded-full border border-ink/15 p-1" role="tablist">
-        {["Before", "After"].map((l, i) => <button key={l} role="tab" aria-selected={after === !!i} onClick={() => setAfter(!!i)} className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${after === !!i ? "bg-ink text-paper" : ""}`}>{l}</button>)}
+      <div className="mb-5 inline-flex border border-ink/15 bg-paper p-1" role="tablist">
+        {["Before", "After"].map((l, i) => <button key={l} role="tab" aria-selected={after === !!i} onClick={() => setAfter(!!i)} className={`px-5 py-2 text-sm font-semibold transition-colors ${after === !!i ? "bg-ink text-paper" : "text-ink/70 hover:text-ink"}`}>{l}</button>)}
       </div>
       <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
         <div>

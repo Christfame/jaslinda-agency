@@ -58,17 +58,17 @@ export function FilmSample({ id, vertical, brand }: { id: string; vertical?: boo
   }, [near]);
 
   return (
-    <div className={`rounded-[20px] bg-navy p-2 shadow-[0_30px_60px_-36px_rgba(10,28,56,.6)] ${vertical ? "mx-auto max-w-[376px]" : ""}`}>
+    <div className={`bg-ink p-2 shadow-[0_30px_60px_-36px_rgba(23,18,14,.6)] ${vertical ? "mx-auto max-w-[376px]" : ""}`}>
       {failed ? (
         <figure className="m-0">
-          <img src={asset(`/samples/films/${id}.jpg`)} alt={`Still from the sample film for ${brand}`} width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} loading="lazy" decoding="async" className="block w-full rounded-[14px] object-cover" style={{ aspectRatio: vertical ? "9 / 16" : "16 / 9" }} />
-          <figcaption className="px-3 py-2 text-sm text-mist/80">Preview image · this browser can’t play the film.</figcaption>
+          <img src={asset(`/samples/films/${id}.jpg`)} alt={`Still from the sample film for ${brand}`} width={vertical ? 720 : 1280} height={vertical ? 1280 : 720} loading="lazy" decoding="async" className="block w-full object-cover" style={{ aspectRatio: vertical ? "9 / 16" : "16 / 9" }} />
+          <figcaption className="px-3 py-2 text-sm text-paper/80">Preview image · this browser can’t play the film.</figcaption>
         </figure>
       ) : (
       <video
         ref={videoEl}
         onError={() => setFailed(true)}
-        className="block w-full rounded-[14px] bg-navy"
+        className="block w-full bg-ink"
         style={{ aspectRatio: vertical ? "9 / 16" : "16 / 9" }}
         src={near ? asset(`/samples/films/${id}.mp4`) : undefined}
         poster={near ? asset(`/samples/films/${id}.jpg`) : undefined}
@@ -92,7 +92,7 @@ export function CoversSample({ featured }: { featured: string }) {
   const rest = COVERS.filter((c) => c.id !== main.id);
   return (
     <div className="grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-      <div className="flex justify-center rounded-[20px] bg-mist px-6 py-10 [perspective:1600px]">
+      <div className="flex justify-center bg-paper px-6 py-10 [perspective:1600px]">
         <img
           src={asset(`/samples/covers/${main.id}.jpg`)}
           alt={`Cover design: ${main.title} by ${main.author}`}
@@ -101,12 +101,12 @@ export function CoversSample({ featured }: { featured: string }) {
           loading="lazy"
           decoding="async"
           fetchPriority="low"
-          className="w-[70%] max-w-[340px] rounded-[2px_6px_6px_2px] shadow-[30px_40px_60px_-20px_rgba(10,28,56,.55)] [transform:rotateY(-14deg)] motion-reduce:[transform:none]"
+          className="w-[70%] max-w-[340px] rounded-[2px_6px_6px_2px] shadow-[30px_40px_60px_-20px_rgba(23,18,14,.55)] [transform:rotateY(-14deg)] motion-reduce:[transform:none]"
         />
       </div>
       <div>
-        <p className="mono mb-2 flex items-center gap-2 text-blue"><span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />{main.genre}</p>
-        <p className="display-serif text-[2rem] leading-[1.08] text-navy">{main.title} <span className="serif-i text-slate">— {main.author}</span></p>
+        <p className="mono mb-2 flex items-center gap-2 text-vermilion"><span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse ring-1 ring-ink/20" />{main.genre}</p>
+        <p className="display text-[2rem] leading-[1.08] text-ink">{main.title} <span className="text-stone">— {main.author}</span></p>
         <div className="mt-6 grid grid-cols-4 gap-3 sm:gap-4">
           {rest.map((c) => (
             <figure key={c.id} className="m-0">
@@ -118,9 +118,9 @@ export function CoversSample({ featured }: { featured: string }) {
                 loading="lazy"
                 decoding="async"
                 fetchPriority="low"
-                className="block w-full rounded-[3px] shadow-[0_16px_32px_-16px_rgba(10,28,56,.5)] ring-1 ring-navy/10"
+                className="block w-full rounded-[3px] shadow-[0_16px_32px_-16px_rgba(23,18,14,.5)] ring-1 ring-ink/10"
               />
-              <figcaption className="mono mt-2 text-[0.58rem] leading-tight text-slate">{c.genre}</figcaption>
+              <figcaption className="mono mt-2 text-[0.58rem] leading-tight text-stone">{c.genre}</figcaption>
             </figure>
           ))}
         </div>

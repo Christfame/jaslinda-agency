@@ -310,7 +310,7 @@ export default function ProjectArt({ art: a, className = "" }: { art: Art; class
                 {kind === 2 ? (
                   <svg viewBox="0 0 40 40" className="mx-auto w-[70%]" aria-hidden><path d="M20 38 L20 18" stroke={a.fg} strokeWidth={1} /><path d="M20 22 C 6 20 4 8 12 4 C 18 8 20 14 20 22 Z M20 18 C 30 18 36 8 30 2 C 24 6 20 10 20 18 Z" fill="#2f6b3c" /><rect x={13} y={30} width={14} height={9} fill={a.accent} /></svg>
                 ) : (
-                  <span className={kind === 3 ? "serif-i" : "display"} style={{ fontSize: cq(kind === 3 ? 2 : 1.7), lineHeight: 1 }}>{[a.headline, "Meet Ruth, 40 years old", "", "Monday light, Lisbon"][kind]}</span>
+                  <span className={kind === 3 ? "art-italic" : "display"} style={{ fontSize: cq(kind === 3 ? 2 : 1.7), lineHeight: 1 }}>{[a.headline, "Meet Ruth, 40 years old", "", "Monday light, Lisbon"][kind]}</span>
                 )}
                 <span className="mono" style={{ fontSize: cq(0.6), opacity: 0.6 }}>@verdant.co</span>
               </div>
@@ -352,7 +352,7 @@ export default function ProjectArt({ art: a, className = "" }: { art: Art; class
               <path d="M20 45 Q 25 25 30 32 Q 34 18 40 30 Q 44 22 48 45 Z" fill="#ffcf7a" opacity={0.5} />
               <ellipse cx={70} cy={40} rx={16} ry={4} fill="#000" opacity={0.4} /><path d="M58 38 Q 70 26 82 38 Z" fill="#c98b4c" opacity={0.85} />
             </svg>
-            <span className="serif-i absolute bottom-[16%] left-[5%]" style={{ fontSize: cq(4.2), lineHeight: 0.9 }}>{a.headline}</span>
+            <span className="art-italic absolute bottom-[16%] left-[5%]" style={{ fontSize: cq(4.2), lineHeight: 0.9 }}>{a.headline}</span>
             <span className="mono absolute right-[4%] top-[13%]" style={{ fontSize: cq(0.85), opacity: 0.8 }}>SC 04 · TK 2</span>
           </div>
           <div className="flex" style={{ gap: cq(0.6), height: "16%" }}>
@@ -367,7 +367,7 @@ export default function ProjectArt({ art: a, className = "" }: { art: Art; class
       inner = (
         <div className="absolute left-1/2 top-[7%] h-[100%] w-[54%] -translate-x-1/2 shadow-2xl" style={{ background: "#fffdf8", color: "#231a12", padding: "6% 8%" }}>
           <div className="serif" style={{ fontSize: cq(3), lineHeight: 1 }}>{a.headline}</div>
-          <div className="serif-i" style={{ fontSize: cq(1.4), opacity: 0.6, marginBottom: cq(2) }}>{a.sub}</div>
+          <div className="art-italic" style={{ fontSize: cq(1.4), opacity: 0.6, marginBottom: cq(2) }}>{a.sub}</div>
           <p style={{ fontSize: cq(1.15), lineHeight: 1.7 }}>
             Most promises fail <del style={{ color: a.accent }}>not because they were too big, but actually because in the end</del> <ins style={{ color: a.accent, textDecoration: "none", borderBottom: `1px solid ${a.accent}` }}>quietly,</ins> in the small hours between saying and doing. <del style={{ color: a.accent }}>It is important to note that</del> A ledger of small promises kept is how trust compounds.
           </p>

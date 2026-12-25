@@ -29,11 +29,11 @@ export default function HeroSamplesPage() {
         <div className="wrap grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="mono flex items-center gap-3 text-paper/75">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-vermilion" />
+              <span aria-hidden className="h-2 w-2 bg-vermilion" />
               Homepage hero · three directions
             </p>
             <h1 className="display mt-6 max-w-[12ch] text-[clamp(2.7rem,5.4vw,5rem)] leading-[0.98] tracking-[-0.04em]">
-              Smaller type. <span className="serif-i font-normal">More</span> premium.
+              Smaller type. <span className="accent-word font-normal">More</span> premium.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75">
               Each sample keeps the offer clear in seconds, brings real client portfolio work into the first screen, and leaves the current homepage untouched until you choose.
@@ -72,8 +72,8 @@ export default function HeroSamplesPage() {
         <div className="wrap grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="mono text-vermilion">Your choice</p>
-            <h2 id="choose-hero" className="mt-5 max-w-[14ch] text-[clamp(2.4rem,4.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-              Which one feels like <span className="serif-i font-normal">Jaslinda?</span>
+            <h2 id="choose-hero" className="display mt-5 max-w-[14ch] text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.02]">
+              Which one feels like <span className="accent-word font-normal">Jaslinda?</span>
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75">
               Tell Muse the letter in chat. The chosen sample becomes the homepage hero; the other two stay here for reference until you say to remove them.

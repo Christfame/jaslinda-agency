@@ -14,14 +14,10 @@ import { asset } from "@/lib/base";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, organizationSchema, websiteSchema } from "@/lib/seo";
 
-// Two site fonts (bundled, SIL Open Font License), both preloaded:
-// Archivo for body/UI/logo/buttons, Instrument Serif for display
-// headlines only. JetBrains Mono stays sample/demo-internal and is
-// not preloaded, so normal pages never download it.
+// One site font (bundled, SIL Open Font License): Archivo carries
+// display headlines, body, UI, logo and labels alike.
 const archivo = localFont({ src: "./fonts/archivo.woff2", weight: "100 900", variable: "--font-archivo", display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }] });
-const instrument = localFont({ src: [{ path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" }, { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }], variable: "--font-instrument", display: "swap", preload: true });
-const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap", preload: false });
 
 const site = getSite();
 
@@ -45,24 +41,24 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#EEF2F4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F4EEE3", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const departments = getDepartments();
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
   const ga = process.env.NEXT_PUBLIC_GA_ID;
   return (
-    <html lang="en" className={`${archivo.variable} ${instrument.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <JsonLd data={[organizationSchema(site), websiteSchema(site.description)]} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-navy focus:px-5 focus:py-2.5 focus:font-semibold focus:text-mist">Skip to content</a>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-[10px] focus:bg-ink focus:px-5 focus:py-2.5 focus:font-semibold focus:text-paper">Skip to content</a>
         <MotionProvider>
           <Loader />
           <Header
-            departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: d.theme.accent === "#0D0C0A" || d.theme.accent === "#F2471B" ? "#2451E6" : d.theme.accent }))}
+            departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: d.theme.accent }))}
             socials={site.socials}
             email={site.contact.email}
           />

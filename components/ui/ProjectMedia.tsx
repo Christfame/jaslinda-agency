@@ -135,7 +135,7 @@ function LazyVideo({
   const showVideo = playable && near;
 
   return (
-    <div ref={wrapEl} className="relative h-full w-full overflow-hidden bg-navy">
+    <div ref={wrapEl} className="relative h-full w-full overflow-hidden bg-ink">
       {/* Poster / art underneath: the graceful state in every failure mode. */}
       {poster && posterOk ? (
         vertical ? (
@@ -226,7 +226,7 @@ function LazyVideo({
       )}
 
       {(status === "unavailable" || status === "still") && (
-        <span className="mono absolute bottom-3 left-3 z-10 rounded-full bg-navy/75 px-3 py-1.5 text-[0.6rem] text-mist backdrop-blur">
+        <span className="mono absolute bottom-3 left-3 z-10 bg-ink/75 px-3 py-1.5 text-[0.6rem] text-paper backdrop-blur">
           {status === "unavailable" ? "Preview image · video can't play in this browser" : "Still preview"}
         </span>
       )}

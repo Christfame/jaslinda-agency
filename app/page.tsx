@@ -22,14 +22,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <p className={`eyebrow flex items-center gap-2.5 ${dark ? "text-mist/80" : "text-navy/70"}`}>
-      <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${dark ? "bg-lime" : "bg-blue"}`} />
-      {children}
-    </p>
-  );
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
 }
+
+/** Department spectrum — Jaslinda's colour coding, used as ticks and rules. */
+const SPECTRUM = ["#F2471B", "#FF8A3D", "#F4C06A", "#7CF2C4", "#1F6B4A", "#2F6FED", "#E23B6B", "#9C2B1E"];
 
 export default function Home() {
   const site = getSite();
@@ -92,32 +90,33 @@ export default function Home() {
         sampleCount={all.length - clientProjects.length}
       />
 
-      {/* 01 · Introduction */}
-      <section id="intro" className="section-pad relative overflow-hidden bg-white text-navy">
+      {/* Introduction */}
+      <section id="intro" className="section-pad relative overflow-hidden bg-paper-2 text-ink">
         <div className="wrap relative">
           <div className="grid grid-cols-12 gap-x-6 gap-y-8">
             <div className="col-span-12 md:col-span-3">
-              <Eyebrow>01 / 08 · {site.intro.kicker}</Eyebrow>
+              <Eyebrow>{site.intro.kicker}</Eyebrow>
             </div>
-            <h2 data-split className="display-serif col-span-12 text-[clamp(2rem,4vw,3.75rem)] leading-[1.08] md:col-span-9">
+            <h2 data-split className="display col-span-12 text-[clamp(2rem,4vw,3.75rem)] leading-[1.02] md:col-span-9">
               {site.intro.statement}
             </h2>
           </div>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
-            <div className="grid items-start gap-5 sm:grid-cols-3 lg:col-span-7 lg:pb-8" data-stagger>
+            <div className="grid items-start gap-5 sm:grid-cols-3 lg:col-span-7" data-stagger>
               {[d1, d2, d3].map((d, i) => (
                 <figure
                   key={d.slug}
-                  className={`rounded-[24px] border border-navy/10 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(10,28,56,.45)] ${i === 1 ? "lg:translate-y-8" : ""} ${i === 2 ? "lg:translate-y-4" : ""}`}
+                  className="overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 shadow-[0_30px_60px_-40px_rgba(23,18,14,.45)]"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
+                  <span aria-hidden className="block h-1.5" style={{ background: d.theme.accent }} />
+                  <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                     <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
                       <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" decoding="async" width={900} height={1100} className="h-full w-full object-cover" />
                     </div>
                   </div>
-                  <figcaption className="mono flex items-center gap-2 px-3 py-3 text-navy/70">
-                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: d.theme.accent }} />
+                  <figcaption className="mono flex items-center gap-2 px-3 py-3 text-ink/70">
+                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: d.theme.accent }} />
                     {["Developers", "Designers", "Writers"][i]} · {d.shortName}
                   </figcaption>
                 </figure>
@@ -125,15 +124,15 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col justify-end gap-8 lg:col-span-4 lg:col-start-9">
-              <p data-reveal="fade" className="text-lg leading-relaxed text-navy/70">{site.intro.body}</p>
+              <p data-reveal="fade" className="text-lg leading-relaxed text-ink/70">{site.intro.body}</p>
               <ul className="grid grid-cols-2 gap-3" data-stagger>
                 {[[String(clientProjects.length), "real client projects"], [String(all.length - clientProjects.length), "labelled samples & concepts"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l], i) => (
-                  <li key={l} className="rounded-[20px] bg-mist p-5">
-                    <span className="display-serif flex items-baseline gap-2 text-4xl leading-none">
+                  <li key={l} className="rounded-[14px] border border-ink/10 bg-sand p-5">
+                    <span className="display flex items-baseline gap-2 text-4xl leading-none">
                       {n}
-                      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${i % 2 ? "bg-blue" : "bg-lime ring-1 ring-navy/15"}`} />
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: SPECTRUM[i % SPECTRUM.length] }} />
                     </span>
-                    <span className="mt-2 block text-sm leading-snug text-navy/60">{l}</span>
+                    <span className="mt-2 block text-sm leading-snug text-ink/60">{l}</span>
                   </li>
                 ))}
               </ul>
@@ -142,14 +141,14 @@ export default function Home() {
           </div>
         </div>
 
-        <div aria-hidden className="mt-14 overflow-hidden border-y border-navy/10 py-5">
+        <div aria-hidden className="mt-14 overflow-hidden border-y-2 border-ink py-5">
           <div className="marquee" style={{ ["--dur" as string]: "70s" }}>
             {Array.from({ length: 2 }, (_, k) => (
               <span key={k} className="flex shrink-0 items-center">
                 {categories.map((c, i) => (
-                  <span key={c.slug + k} className="display-serif flex items-center pr-8 text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none">
+                  <span key={c.slug + k} className="display flex items-center pr-8 text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none">
                     {c.label}
-                    <span aria-hidden className={`ml-8 inline-block h-2.5 w-2.5 shrink-0 rotate-45 rounded-[2px] ${i % 2 ? "bg-lime" : "bg-blue"}`} />
+                    <span aria-hidden className="ml-8 inline-block h-3 w-3 shrink-0 rounded-[2px]" style={{ background: SPECTRUM[i % SPECTRUM.length] }} />
                   </span>
                 ))}
               </span>
@@ -158,17 +157,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 · What we do */}
-      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy">
+      {/* What we do */}
+      <section className="ruled relative overflow-hidden bg-paper section-pad text-ink">
         <div className="wrap relative">
           <div className="mb-10 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-8">
-              <Eyebrow>02 / 08 · What we do</Eyebrow>
-              <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+              <Eyebrow>What we do</Eyebrow>
+              <h2 data-split className="display mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
                 Ten departments. <span className="accent-word">One studio.</span>
               </h2>
             </div>
-            <p data-reveal="fade" className="col-span-12 max-w-md leading-relaxed text-navy/65 md:col-span-4">
+            <p data-reveal="fade" className="col-span-12 max-w-md leading-relaxed text-ink/65 md:col-span-4">
               Each department is a specialist practice with its own team, tools and portfolio — and every one of them can draw on the others, so the parts arrive already working together.
             </p>
           </div>
@@ -178,8 +177,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 03 · Featured projects */}
-      <section className="blueprint relative overflow-hidden bg-navy section-pad text-mist">
+      {/* Featured projects — warm ink */}
+      <section className="env-ink ruled relative overflow-hidden section-pad">
         <HorizontalWork
           projects={featured.map((p) => ({
             slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, url: p.url, images: p.images, video: p.video, videoVertical: p.videoVertical,
@@ -188,8 +187,8 @@ export default function Home() {
         />
       </section>
 
-      {/* 04 · Build yours */}
-      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy" aria-label="Build your project">
+      {/* Start with what you need */}
+      <section className="relative overflow-hidden bg-sand section-pad text-ink" aria-label="Start with what you need">
         <div className="wrap relative">
           <BuildYours
             departments={departments.map((d) => ({
@@ -203,41 +202,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 05 · AI & innovation */}
-      <section className="blueprint relative overflow-hidden bg-navy section-pad text-mist">
+      {/* AI & innovation — warm ink */}
+      <section className="env-ink ruled relative overflow-hidden section-pad">
         <div className="wrap relative grid grid-cols-12 items-center gap-y-10">
           <div className="relative col-span-12 md:col-span-6">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] border border-mist/10 bg-navy-2 lg:aspect-square">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[14px] border border-paper/10 bg-ink-2 lg:aspect-square">
               <Orb className="absolute inset-0" />
-              <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 text-mist/80">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />
+              <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 text-paper/80">
+                <span aria-hidden className="h-2 w-2 rounded-[2px] bg-mint" />
                 Move your pointer — it listens.
               </span>
             </div>
           </div>
           <div className="col-span-12 md:col-span-6 md:pl-12">
-            <Eyebrow dark>05 / 08 · AI &amp; Innovation</Eyebrow>
-            <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
-              Intelligence, <span className="serif-i text-lime">applied.</span>
+            <Eyebrow>AI &amp; Innovation</Eyebrow>
+            <h2 data-split className="display mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+              Intelligence, <span className="accent-word">applied.</span>
             </h2>
-            <p data-reveal="fade" className="mt-6 max-w-lg text-lg leading-relaxed text-mist/75">
+            <p data-reveal="fade" className="mt-6 max-w-lg text-lg leading-relaxed text-paper/75">
               We build assistants, agents, automated workflows and generative media pipelines — and we show them working. Try the demos rather than reading about them.
             </p>
-            <ul className="mt-10 border-t border-mist/15" data-stagger>
+            <ul className="mt-10 border-t border-paper/15" data-stagger>
               {aiDemos.map((d) => (
-                <li key={d.k} className="border-b border-mist/15">
+                <li key={d.k} className="border-b border-paper/15">
                   <Link href={d.href} className="group flex items-center justify-between gap-4 py-4">
                     <span className="flex min-w-0 items-baseline gap-4">
-                      <span className="mono w-28 shrink-0 text-lime">{d.k}</span>
+                      <span className="mono w-28 shrink-0 text-gold">{d.k}</span>
                       <span className="text-lg leading-snug">{d.t}</span>
                     </span>
-                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-mist/25 transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-navy motion-reduce:transition-none">→</span>
+                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] border border-paper/25 transition-all duration-500 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper motion-reduce:transition-none">→</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <Magnetic className="mt-10">
-              <Link href="/ai-innovation" className="inline-flex items-center gap-2.5 rounded-full bg-lime px-6 py-3.5 font-semibold text-navy transition-colors duration-300 hover:bg-white motion-reduce:transition-none">
+              <Link href="/ai-innovation" className="btn btn-solid">
                 Enter the AI lab <span className="arrow">→</span>
               </Link>
             </Magnetic>
@@ -245,23 +244,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 06 · Approach */}
-      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy">
+      {/* Approach */}
+      <section className="ruled relative overflow-hidden bg-paper section-pad text-ink">
         <div className="wrap relative"><Approach steps={site.approach} /></div>
       </section>
 
-      {/* 07 · Team */}
-      <section className="relative overflow-hidden bg-white section-pad text-navy">
+      {/* Team */}
+      <section className="relative overflow-hidden bg-paper-2 section-pad text-ink">
         <div className="wrap relative">
           <div className="mb-10 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-7">
-              <Eyebrow>07 / 08 · The people</Eyebrow>
-              <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+              <Eyebrow>The people</Eyebrow>
+              <h2 data-split className="display mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
                 Specialists who <span className="accent-word">share a brief.</span>
               </h2>
             </div>
             <div className="col-span-12 md:col-span-5">
-              <p data-reveal="fade" className="max-w-md leading-relaxed text-navy/65">
+              <p data-reveal="fade" className="max-w-md leading-relaxed text-ink/65">
                 Designers, developers, editors, writers, marketers, automation engineers, researchers and assistants — organised by department, collaborating on every project.
               </p>
               <Link href="/team" className="btn btn-ghost mt-6">Meet the team <span className="arrow">→</span></Link>
@@ -271,9 +270,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 08 · Answers & questions */}
+      {/* Answers & questions */}
       <AnswerCards
-        eyebrow="08 / 08 · Jaslinda Agency, in short"
+        eyebrow="Jaslinda Agency, in short"
         title="What is Jaslinda Agency?"
         items={[
           { question: "What is Jaslinda Agency?", answer: "A creative technology studio with 10 departments and 245 services under one brief — so a website, its branding, content, marketing and automation are designed to work together instead of being split across disconnected freelancers." },

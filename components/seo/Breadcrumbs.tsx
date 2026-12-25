@@ -8,10 +8,10 @@ export default function Breadcrumbs({ crumbs, className = "" }: { crumbs: Crumb[
   return (
     <>
       <JsonLd data={breadcrumbSchema(all)} />
-      <nav aria-label="Breadcrumb" className={`mono flex flex-wrap items-center gap-2 opacity-75 ${className}`}>
+      <nav aria-label="Breadcrumb" className={`mono flex flex-wrap items-center gap-2 border-b border-current/15 pb-3 opacity-80 ${className}`}>
         {all.map((c, i) => (
           <span key={c.path} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden>/</span>}
+            {i > 0 && <span aria-hidden className="font-bold text-vermilion">/</span>}
             {i === all.length - 1 ? (
               <span aria-current="page">{c.name}</span>
             ) : (

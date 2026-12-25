@@ -16,11 +16,11 @@ export default function EmailDemo({ id }: { id?: string }) {
       <div className="grid place-items-center rounded-xl bg-[#d9d3c7] p-4 md:p-8">
         <div className="overflow-hidden rounded-lg shadow-2xl transition-[width] duration-700" style={{ width: device === "desktop" ? "min(600px,100%)" : "320px", background: bg, color: fg }}>
           <div className="flex items-center justify-between border-b px-6 py-4" style={{ borderColor: dark ? "#3a2e24" : "#e8dcc6" }}>
-            <span className="serif text-2xl">Fieldnote</span><span className="text-xs opacity-60">View in browser</span>
+            <span className="text-2xl" style={{ fontFamily: "Georgia, serif" }}>Fieldnote</span><span className="text-xs opacity-60">View in browser</span>
           </div>
-          <div className="grid aspect-[16/7] place-items-center bg-[linear-gradient(135deg,#B5532B,#D9C6A8)]"><span className="serif-i text-3xl text-white">Brew day.</span></div>
+          <div className="grid aspect-[16/7] place-items-center bg-[linear-gradient(135deg,#B5532B,#D9C6A8)]"><span className="text-3xl italic text-white" style={{ fontFamily: "Georgia, serif" }}>Brew day.</span></div>
           <div className="space-y-4 px-6 py-6">
-            <h3 className={`serif leading-none ${device === "desktop" ? "text-4xl" : "text-3xl"}`}>Your first bag, brewed right</h3>
+            <h3 className={`leading-none ${device === "desktop" ? "text-4xl" : "text-3xl"}`} style={{ fontFamily: "Georgia, serif" }}>Your first bag, brewed right</h3>
             <p className="text-sm opacity-75">A 4-minute guide to the pour-over — no special kit required.</p>
             <div className={`grid gap-3 ${device === "desktop" ? "grid-cols-3" : "grid-cols-1"}`}>
               {["Grind medium-fine", "Bloom for 40s", "Pour in slow circles"].map((s, i) => (
