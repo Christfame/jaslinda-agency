@@ -358,8 +358,30 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsaf
 .anim-float { animation: floaty 6s ease-in-out infinite; }
 .anim-blink { animation: blink 1s steps(1) infinite; }
 
+/* Cinematic scenes + work shelf ------------------------------------------ */
+/* Department tour scenes: tall, calm, full-width. Content is visible by
+   default; motion only enhances. */
+.scene { min-height: 0; }
+@media (min-width: 1024px) {
+  .scene { min-height: min(88vh, 920px); }
+}
+/* Horizontal shelf: aligned to the page gutter, scrollbar hidden
+   (progress bar + arrows communicate position instead). */
+.shelf {
+  padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter)));
+  scroll-padding-inline: max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter)));
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.shelf::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .shelf { scroll-behavior: auto; }
+}
+
 /* Custom cursor --------------------------------------------------------- */
-/* Native cursor stays visible; no expanding disc covers content. */
+/* Native cursor stays visible; only a small trailing label pill appears
+   over data-cursor visuals, pointer-fine devices only (see Cursor.tsx). */
 
 /* Scrollbar ------------------------------------------------------------- */
 html { scrollbar-width: thin; scrollbar-color: var(--color-stone) transparent; }

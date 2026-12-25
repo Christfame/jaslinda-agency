@@ -33,7 +33,7 @@ export default function ContactPage() {
     : [
         ["1", "Tell us about the project", "A few fields: who you are, what you need, and what success looks like. Nothing leaves your browser yet."],
         ["2", "Prepare your summary", "The form turns your answers into one clean enquiry summary — no account, no dead end."],
-        ["3", "Send it yourself", "Copy or download the summary, or open it in your email app, and send it from there. " + contact.responseNote],
+        ["3", "Send it yourself", "Copy or download the summary, or open it in your email app or WhatsApp, and send it from there. " + contact.responseNote],
       ];
 
   return (
@@ -100,6 +100,7 @@ export default function ContactPage() {
               budgets={site.budgets}
               timelines={site.timelines}
               fallbackEmail={contact.email}
+              whatsapp={contact.whatsapp}
               responseNote={contact.responseNote}
             />
           </Suspense>

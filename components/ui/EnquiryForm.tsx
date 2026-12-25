@@ -20,7 +20,7 @@ type Snapshot = { name: string; email: string; company: string; description: str
  * bands come from content, and no contact details are invented: the email
  * app button only appears when a real fallback email is configured.
  */
-export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, endpoint = "", responseNote = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; endpoint?: string; responseNote?: string }) {
+export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, whatsapp = "", endpoint = "", responseNote = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; whatsapp?: string; endpoint?: string; responseNote?: string }) {
   const params = useSearchParams();
   const [selected, setSelected] = useState<string[]>([]);
   const [q, setQ] = useState("");
@@ -129,6 +129,8 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
     const mailto = fallbackEmail
       ? `mailto:${fallbackEmail}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(summary)}`
       : "";
+    const waDigits = whatsapp.replace(/[^\d]/g, "");
+    const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(summary)}` : "";
     return (
       <div className="card bg-white p-6 text-black ring-1 ring-black/10 md:p-10" role="status">
         <p className="mono text-neutral-600">
@@ -160,6 +162,7 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
             window.setTimeout(() => URL.revokeObjectURL(url), 1000);
           }}>Download .txt</button>
           {mailto && <a className="btn btn-ghost bg-white text-black ring-1 ring-black/25 transition-colors hover:bg-black hover:text-white" href={mailto}>Open in email app</a>}
+          {waHref && <a className="btn btn-ghost bg-white text-black ring-1 ring-black/25 transition-colors hover:bg-black hover:text-white" href={waHref} target="_blank" rel="noreferrer">Send on WhatsApp</a>}
           <button type="button" className="ulink px-2 py-3 font-semibold text-black" onClick={() => setState("idle")}>Edit enquiry</button>
         </div>
         {file && <p className="mt-5 text-sm text-black/65">Remember to attach <strong className="font-semibold text-black">{file.name}</strong> when you send — the summary mentions it, but the file itself stays with you.</p>}

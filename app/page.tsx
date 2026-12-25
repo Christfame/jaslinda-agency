@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HomepageHero, type HeroProject } from "@/components/home/HeroSamples";
-import DepartmentIndex from "@/components/home/DepartmentIndex";
+import DepartmentTour from "@/components/home/DepartmentTour";
 import HorizontalWork from "@/components/home/HorizontalWork";
 import Approach from "@/components/home/Approach";
 import BuildYours from "@/components/home/BuildYours";
@@ -31,10 +31,10 @@ export default function Home() {
   const departments = getDepartments();
   const categories = getCategories();
   const all = getProjects();
-  // Real client work leads the rail — all of it — then two labelled concepts
-  // from other departments.
+  // Real client work leads the shelf — all of it — then featured,
+  // honestly labelled concepts/samples behind the shelf filter.
   const clientProjects = all.filter((p) => p.type === "client");
-  const featured = [...clientProjects, ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
+  const featured = [...clientProjects, ...all.filter((p) => p.type !== "client" && p.featured).slice(0, 6)];
   const heroProjects: HeroProject[] = clientProjects.map((p) => ({
     slug: p.slug,
     title: p.title,
@@ -154,24 +154,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What we do */}
-      <section className="ruled relative overflow-hidden bg-paper section-pad text-ink">
-        <div className="wrap relative">
-          <div className="mb-10 grid grid-cols-12 items-end gap-6">
-            <div className="col-span-12 md:col-span-8">
-              <Eyebrow>What we do</Eyebrow>
-              <h2 data-split className="display mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
-                Ten departments. <span className="accent-word">One studio.</span>
-              </h2>
+      {/* What we do — the department tour */}
+      <section aria-label="What we do — tour the ten departments" className="relative">
+        <div className="ruled bg-paper pt-[var(--section-y)] text-ink">
+          <div className="wrap relative pb-14">
+            <div className="grid grid-cols-12 items-end gap-6">
+              <div className="col-span-12 md:col-span-8">
+                <Eyebrow>What we do</Eyebrow>
+                <h2 data-split className="display mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+                  Ten departments. <span className="accent-word">One studio.</span>
+                </h2>
+              </div>
+              <p data-reveal="fade" className="col-span-12 max-w-md leading-relaxed text-ink/65 md:col-span-4">
+                Scroll through the studio, department by department. Each one is a specialist practice with its own
+                team, tools and portfolio — and every one of them can draw on the others, so the parts arrive already
+                working together.
+              </p>
             </div>
-            <p data-reveal="fade" className="col-span-12 max-w-md leading-relaxed text-ink/65 md:col-span-4">
-              Each department is a specialist practice with its own team, tools and portfolio — and every one of them can draw on the others, so the parts arrive already working together.
-            </p>
           </div>
-          <DepartmentIndex
-            departments={departments.map((d) => ({ slug: d.slug, number: d.number, name: d.name, shortName: d.shortName, tagline: d.tagline, count: d.services.length, top: d.services.slice(0, 4).map((s) => s.name) }))}
-          />
         </div>
+        <DepartmentTour
+          departments={departments.map((d) => ({
+            slug: d.slug, number: d.number, name: d.name, shortName: d.shortName,
+            tagline: d.tagline, intro: d.intro, count: d.services.length,
+            top: d.services.slice(0, 4).map((s) => s.name),
+          }))}
+        />
       </section>
 
       {/* Featured projects — black */}
@@ -188,6 +196,10 @@ export default function Home() {
       <section className="relative overflow-hidden bg-sand section-pad text-ink" aria-label="Start with what you need">
         <div className="wrap relative">
           <BuildYours
+            budgets={site.budgets}
+            timelines={site.timelines}
+            email={site.contact.email}
+            whatsapp={site.contact.whatsapp}
             departments={departments.map((d) => ({
               slug: d.slug,
               shortName: d.shortName,
