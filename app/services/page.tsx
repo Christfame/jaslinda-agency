@@ -35,17 +35,17 @@ export default function ServicesPage() {
             Services — {departments.length} departments · {total} services
           </p>
           <h1 className="display mt-6 text-[clamp(3.4rem,9vw,8rem)] leading-[0.98]">
-            Capabilities<span aria-hidden className="text-vermilion">.</span>
+            Capabilities<span aria-hidden className="text-stone">.</span>
           </h1>
           <p className="lede mt-8 max-w-3xl text-ink/75">
             Every department is its own practice. Choose one to explore — or search everything we do below.
           </p>
-          <div aria-hidden className="spectrum-bar mt-10" />
+          <div aria-hidden className="mt-10 h-[3px] bg-ink" />
         </div>
       </section>
 
       {/* Departments — white cards on paper; media framed beside the text,
-          never behind it. Department colour is a dot, nothing more. */}
+          never behind it. Monochrome throughout: black, white and grey. */}
       <section className="bg-paper pb-[12vh]">
         <ul className="wrap grid gap-5 md:grid-cols-2" data-stagger>
           {departments.map((d, i) => {
@@ -54,13 +54,13 @@ export default function ServicesPage() {
               <li key={d.slug} className={wide ? "md:col-span-2" : ""}>
                 <Link
                   href={`/services/${d.slug}`}
-                  className="card group flex h-full flex-col gap-6 p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(23,18,14,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-row"
+                  className="card group flex h-full flex-col gap-6 p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(0,0,0,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-row"
                   data-cursor="Enter"
                 >
                   <div className={`flex flex-1 flex-col px-5 py-5 md:px-7 md:py-6 ${wide ? "sm:max-w-xl" : ""}`}>
                     <span className="mono flex items-center gap-2 text-stone">
-                      <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: d.theme.accent }} />
-                      <span className="text-vermilion">{d.number}</span> — {d.services.length} services
+                      <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
+                      <span className="text-ink">{d.number}</span> — {d.services.length} services
                     </span>
                     <h2 className={`display mt-4 leading-[1.02] text-ink ${wide ? "text-[clamp(2.4rem,4.5vw,4rem)]" : "text-[clamp(2rem,3vw,2.9rem)]"}`}>
                       {d.name}
@@ -69,9 +69,9 @@ export default function ServicesPage() {
                     <p className="mt-auto pt-8 text-sm leading-relaxed text-stone">
                       {d.services.slice(0, 5).map((s) => s.name).join(" · ")} …
                     </p>
-                    <span className="mono mt-5 inline-flex items-center gap-2 text-vermilion">
+                    <span className="mono mt-5 inline-flex items-center gap-2 text-ink">
                       Explore {d.shortName}
-                      <span aria-hidden className="grid h-8 w-8 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse motion-reduce:transition-none">→</span>
+                      <span aria-hidden className="grid h-8 w-8 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none">→</span>
                     </span>
                   </div>
                   <div className={`relative shrink-0 overflow-hidden bg-ink ${wide ? "aspect-[16/10] sm:aspect-auto sm:w-[42%]" : "aspect-[16/10] sm:aspect-auto sm:w-[38%]"}`}>
@@ -103,7 +103,7 @@ export default function ServicesPage() {
             beside each one shows which team delivers it.
           </p>
           <ServiceSearch
-            depts={departments.map((d) => ({ slug: d.slug, label: d.shortName, number: d.number, accent: d.theme.accent }))}
+            depts={departments.map((d) => ({ slug: d.slug, label: d.shortName, number: d.number, accent: "#111111" }))}
             items={departments
               .flatMap((d) =>
                 d.services.map((s) => ({
@@ -113,7 +113,7 @@ export default function ServicesPage() {
                   dept: d.slug,
                   deptLabel: d.shortName,
                   deptNumber: d.number,
-                  accent: d.theme.accent,
+                  accent: "#111111",
                 })),
               )
               .sort((a, b) => a.name.localeCompare(b.name))}

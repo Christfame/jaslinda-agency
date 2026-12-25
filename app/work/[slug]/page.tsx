@@ -38,7 +38,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     for (const d of depts.filter((x) => p.departments.includes(x.slug))) { const s = d.services.find((x) => x.slug === slug); if (s) return { href: `/services/${d.slug}/${s.slug}`, name: s.name }; }
     return null;
   }).filter(Boolean) as { href: string; name: string }[];
-  const a = p.art;
 
   return (
     <article>
@@ -61,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         },
       ]} />
 
-      {/* Header — paper; the project's own colours survive only as a dot */}
+      {/* Header — white, monochrome */}
       <header className="env-paper relative overflow-hidden pb-[7vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap relative">
           <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }, { name: p.title, path: `/work/${p.slug}` }]} className="mb-8" />
@@ -70,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <TypeBadge type={p.type} />
             {p.categories.map((c) => (
               <span key={c} className="mono inline-flex items-center gap-1.5 border border-ink/15 bg-paper-2 px-2.5 py-1 text-[0.6rem] text-stone">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: a.accent }} />
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                 {categories.find((x) => x.slug === c)?.label}
               </span>
             ))}
@@ -97,7 +96,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <ProjectMedia p={p} alt={`${p.title} — ${p.subtitle}`} top />
             </div>
             <figcaption className="mono flex flex-wrap items-center gap-2 px-3 py-3 text-stone">
-              <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: a.accent }} />
+              <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
               {p.title} · {typeLabelMap[p.type]}{p.type === "client" ? "" : " · not client work"}
             </figcaption>
           </figure>
@@ -109,17 +108,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12">
           <dl className="col-span-12 grid grid-cols-2 gap-5 text-sm md:col-span-4 md:grid-cols-1">
             <div className="bg-paper p-5">
-              <dt className="mono mb-2 text-vermilion">Type</dt>
+              <dt className="mono mb-2 text-stone">Type</dt>
               <dd className="leading-relaxed">{p.type === "client" ? "Client project" : p.type === "concept" ? "Concept project — not client work" : p.type === "demonstration" ? "Demonstration — not client work" : "Sample work — not client work"}</dd>
             </div>
             <div className="bg-paper p-5">
-              <dt className="mono mb-2 text-vermilion">Departments</dt>
+              <dt className="mono mb-2 text-stone">Departments</dt>
               <dd className="flex flex-col gap-1">
                 {p.departments.map((d) => {
                   const x = depts.find((y) => y.slug === d);
                   return x && (
                     <Link key={d} href={`/services/${d}`} className="ulink w-fit">
-                      <span className="mono mr-2 text-vermilion">{x.number}</span>
+                      <span className="mono mr-2 text-stone">{x.number}</span>
                       {x.name}
                     </Link>
                   );
@@ -127,17 +126,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </dd>
             </div>
             <div className="bg-paper p-5">
-              <dt className="mono mb-2 text-vermilion">Services</dt>
+              <dt className="mono mb-2 text-stone">Services</dt>
               <dd className="flex flex-col gap-1">{svc.map((s) => <Link key={s.href} href={s.href} className="ulink w-fit">{s.name}</Link>)}</dd>
             </div>
             <div className="bg-paper p-5">
-              <dt className="mono mb-2 text-vermilion">Tools &amp; platforms</dt>
+              <dt className="mono mb-2 text-stone">Tools &amp; platforms</dt>
               <dd className="leading-relaxed">{p.tools.join(", ")}</dd>
             </div>
             {p.url && (
               <div className="bg-paper p-5">
-                <dt className="mono mb-2 text-vermilion">{liveLinkNote(p.url) ? "Staging site" : "Live site"}</dt>
-                <dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink font-semibold text-vermilion">{displayHost(p.url)} ↗</a></dd>
+                <dt className="mono mb-2 text-stone">{liveLinkNote(p.url) ? "Staging site" : "Live site"}</dt>
+                <dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink font-semibold text-ink">{displayHost(p.url)} ↗</a></dd>
                 {liveLinkNote(p.url) && <dd className="mt-2 leading-relaxed text-stone">{liveLinkNote(p.url)}</dd>}
               </div>
             )}
@@ -169,7 +168,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <li key={d} className="border border-paper/10 bg-ink-2 p-8">
                 <span className="display flex items-baseline gap-2.5 text-5xl leading-none">
                   0{i + 1}
-                  <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: i % 2 ? "#C6F432" : a.accent }} />
+                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-stone" : "bg-paper"}`} />
                 </span>
                 <p className="mt-5 text-lg leading-relaxed text-paper/90">{d}</p>
               </li>
@@ -187,7 +186,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </p>
             <div className="grid gap-6 md:grid-cols-12">
               {p.video && (
-                <div className="bg-ink p-2 shadow-[0_30px_60px_-36px_rgba(23,18,14,.6)] md:col-span-12">
+                <div className="bg-ink p-2 shadow-[0_30px_60px_-36px_rgba(0,0,0,.6)] md:col-span-12">
                   <video className="block w-full bg-ink" src={asset(p.video)} controls playsInline preload="none" poster={p.images[0] ? asset(p.images[0]) : undefined} />
                 </div>
               )}
@@ -195,7 +194,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : p.title;
                 if (/-mobile\.(jpe?g|png|webp)$/.test(src)) return (
                   <figure key={src} className="m-0 flex flex-col items-center md:col-span-4">
-                    <div className="w-full max-w-[300px] bg-ink p-[10px] shadow-[0_30px_60px_-30px_rgba(23,18,14,.65)]">
+                    <div className="w-full max-w-[300px] bg-ink p-[10px] shadow-[0_30px_60px_-30px_rgba(0,0,0,.65)]">
                       <div className="overflow-hidden bg-paper-2"><img src={asset(src)} alt={`${p.title} website on a phone`} loading="lazy" decoding="async" width={780} height={1688} className="block h-auto w-full" /></div>
                     </div>
                     <figcaption className="mono mt-4 text-stone">Mobile view</figcaption>
@@ -207,8 +206,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       <div className="overflow-hidden border border-ink/10">
                         <div className="flex items-center gap-3 bg-paper px-4 py-2.5">
                           <span className="flex gap-1.5" aria-hidden>
-                            <i className="h-2.5 w-2.5 bg-vermilion" />
-                            <i className="h-2.5 w-2.5 bg-chartreuse ring-1 ring-ink/20" />
+                            <i className="h-2.5 w-2.5 bg-ink" />
+                            <i className="h-2.5 w-2.5 bg-stone" />
                             <i className="h-2.5 w-2.5 bg-ink" />
                           </span>
                           <span className="mono flex-1 truncate bg-paper-2 px-3 py-1 text-[11px] text-stone">{host}</span>
@@ -245,7 +244,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <ul data-stagger>
               {p.deliverables.map((d) => (
                 <li key={d} className="flex gap-3 border-t border-ink/10 py-4 text-lg leading-relaxed">
-                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />
                   {d}
                 </li>
               ))}
@@ -263,7 +262,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <ul>
                   {p.results.map((r) => (
                     <li key={r} className="flex gap-3 border-t border-ink/10 py-4 text-lg leading-relaxed">
-                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />
                       {r}
                     </li>
                   ))}
@@ -271,16 +270,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </>
             ) : p.type !== "client" ? (
               <div className="bg-paper p-8">
-                <p className="mono mb-4 flex items-center gap-2 text-vermilion">
-                  <span aria-hidden className="h-2 w-2 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+                <p className="mono mb-4 flex items-center gap-2 text-stone">
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                   About this {p.type === "concept" ? "concept" : p.type === "demonstration" ? "demonstration" : "sample"}
                 </p>
                 <p className="leading-relaxed text-ink/85">This piece was created by Jaslinda Agency to show our approach and craft. The brand and scenario are fictional. It is not client work and implies no client relationship, testimonial or business result.</p>
               </div>
             ) : (
               <div className="bg-paper p-8">
-                <p className="mono mb-4 flex items-center gap-2 text-vermilion">
-                  <span aria-hidden className="h-2 w-2 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+                <p className="mono mb-4 flex items-center gap-2 text-stone">
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                   See it for yourself
                 </p>
                 <p className="leading-relaxed text-ink/85">This case study describes what was built and why. We don&apos;t publish performance figures or testimonials we can&apos;t verify — the live work is the evidence.</p>
@@ -302,11 +301,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <Link href={`/work/${next.slug}`} className="env-ink group relative block overflow-hidden py-[12vh]" data-cursor="Next">
         <div className="wrap relative">
           <p className="eyebrow">
-            <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: next.art.accent }} />
+            <span aria-hidden className="h-2 w-2 shrink-0 bg-paper" />
             Next project · {typeLabelMap[next.type]}{next.type === "client" ? "" : " — not client work"}
           </p>
           <p className="display mt-5 text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.98] transition-transform duration-700 group-hover:translate-x-4 motion-reduce:transition-none">
-            {next.title} <span aria-hidden className="text-chartreuse">→</span>
+            {next.title} <span aria-hidden className="text-paper/60">→</span>
           </p>
           <p className="mt-4 text-xl font-medium tracking-tight text-paper/75">{next.subtitle}</p>
         </div>

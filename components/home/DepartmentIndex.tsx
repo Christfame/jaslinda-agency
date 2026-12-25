@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Department } from "@/lib/types";
 
-type D = Pick<Department, "slug" | "number" | "name" | "shortName" | "tagline" | "theme" | "motif"> & { count: number; top: string[] };
+type D = Pick<Department, "slug" | "number" | "name" | "shortName" | "tagline"> & { count: number; top: string[] };
 
 /**
- * Colour-coded department cards on warm paper. Each department keeps its own
- * spectrum accent as a top rule, tick and hover border; every department, its
+ * Department cards on white, told apart by name and number — never by
+ * colour. A black top rule, tick and hover border; every department, its
  * top services and its count stay in the DOM. Cards stretch to equal height
  * with actions pinned to the foot — no staggered offsets, no empty stretch.
  */
@@ -15,14 +15,13 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
       {departments.map((dep) => (
         <li key={dep.slug} className="h-full">
           <article
-            className="flex h-full flex-col overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 text-ink shadow-[0_24px_48px_-32px_rgba(23,18,14,.35)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-[var(--dept)] hover:shadow-[0_36px_64px_-36px_rgba(23,18,14,.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            style={{ ["--dept" as string]: dep.theme.accent }}
+            className="flex h-full flex-col overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 text-ink shadow-[0_24px_48px_-32px_rgba(10,10,10,.35)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-ink hover:shadow-[0_36px_64px_-36px_rgba(10,10,10,.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <span aria-hidden className="block h-1.5 shrink-0" style={{ background: dep.theme.accent }} />
+            <span aria-hidden className="block h-1 shrink-0 bg-ink" />
             <div className="flex flex-1 flex-col p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="mono flex min-w-0 items-center gap-2.5 leading-relaxed text-stone">
-                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: dep.theme.accent }} />
+                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-ink" />
                   {dep.name}
                 </p>
                 <span className="mono shrink-0 rounded-[6px] border border-ink/15 px-2.5 py-1 text-ink/65">
@@ -49,14 +48,14 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
               <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
                 <Link
                   href={`/services/${dep.slug}`}
-                  className="inline-flex items-center gap-2 rounded-[8px] bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-300 hover:bg-vermilion motion-reduce:transition-none"
+                  className="inline-flex items-center gap-2 rounded-[8px] border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-300 hover:bg-paper hover:text-ink motion-reduce:transition-none"
                   aria-label={`Explore ${dep.name} — all ${dep.count} services`}
                 >
                   Explore <span aria-hidden>→</span>
                 </Link>
                 <Link
                   href={`/contact?department=${dep.slug}`}
-                  className="inline-flex items-center gap-2 rounded-[8px] border border-ink/25 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:border-vermilion hover:text-vermilion-deep motion-reduce:transition-none"
+                  className="inline-flex items-center gap-2 rounded-[8px] border border-ink/30 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper motion-reduce:transition-none"
                   aria-label={`Talk to us about ${dep.name}`}
                 >
                   Talk to us

@@ -16,8 +16,8 @@ export default function ListingDemo({ id }: { id?: string }) {
   const L = after ? AFTER : BEFORE;
   return (
     <DemoFrame id={id} title="Listing optimisation · before / after" note="Fictional property · no booking outcomes implied" dark={false}>
-      <div className="mb-5 inline-flex border border-ink/15 bg-paper p-1" role="tablist">
-        {["Before", "After"].map((l, i) => <button key={l} role="tab" aria-selected={after === !!i} onClick={() => setAfter(!!i)} className={`px-5 py-2 text-sm font-semibold transition-colors ${after === !!i ? "bg-ink text-paper" : "text-ink/70 hover:text-ink"}`}>{l}</button>)}
+      <div className="mb-5 inline-flex border border-black/15 bg-neutral-100 p-1" role="tablist">
+        {["Before", "After"].map((l, i) => <button key={l} role="tab" aria-selected={after === !!i} onClick={() => setAfter(!!i)} className={`px-5 py-2 text-sm font-semibold transition-colors ${after === !!i ? "bg-black text-white" : "text-black/70 hover:bg-neutral-200 hover:text-black"}`}>{l}</button>)}
       </div>
       <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
         <div>
@@ -34,8 +34,8 @@ export default function ListingDemo({ id }: { id?: string }) {
         </div>
         <ul className="space-y-3">
           {NOTES.map((n, i) => (
-            <li key={n} className={`rounded-xl border p-4 text-sm transition-all duration-500 ${after ? "border-[#E0663A] bg-[#E0663A]/8" : "border-ink/10 opacity-40"}`}>
-              <span className="mono text-[0.6rem] text-[#E0663A]">Change 0{i + 1}</span><p className="mt-1">{n}</p>
+            <li key={n} className={`rounded-xl border p-4 text-sm transition-all duration-500 ${after ? "border-black bg-neutral-100" : "border-black/10 opacity-40"}`}>
+              <span className="mono text-[0.6rem] text-black">Change 0{i + 1}</span><p className="mt-1">{n}</p>
             </li>
           ))}
         </ul>

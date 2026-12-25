@@ -84,12 +84,12 @@ export default function HeroFilm({
           </div>
           <ul className="grid gap-3 text-sm lg:col-span-4" aria-label="What we build first">
             {[
-              ["#F2471B", "A clear offer", "Visitors understand who it is for in seconds."],
-              ["#E23B6B", "An easy enquiry path", "Booking, contact and payment without dead ends."],
-              ["#1F6B4A", "Follow-up that runs itself", "Replies, reminders and handover to a human."],
-            ].map(([tick, title, body]) => (
+              ["A clear offer", "Visitors understand who it is for in seconds."],
+              ["An easy enquiry path", "Booking, contact and payment without dead ends."],
+              ["Follow-up that runs itself", "Replies, reminders and handover to a human."],
+            ].map(([title, body]) => (
               <li key={title} className="card p-5">
-                <span aria-hidden className="block h-2.5 w-2.5 rounded-[2px]" style={{ background: tick }} />
+                <span aria-hidden className="block h-2.5 w-2.5 rounded-[2px] bg-ink" />
                 <strong className="mt-2 block text-lg text-ink">{title}</strong>
                 <span className="mt-1 block leading-relaxed text-ink/65">{body}</span>
               </li>
@@ -99,7 +99,7 @@ export default function HeroFilm({
 
         {hasVideo && (
           <figure className="card-ink relative mt-14 overflow-hidden rounded-[14px]">
-            <span aria-hidden className="spectrum-bar block h-1.5 w-full" />
+            <span aria-hidden className="block h-1.5 w-full bg-paper" />
             <div className="relative aspect-video max-h-[72svh] w-full bg-ink">
               {poster && (
                 <img
@@ -139,7 +139,7 @@ export default function HeroFilm({
                   aria-label="Play the Jaslinda Agency welcome film"
                 >
                   <span className="flex flex-col items-center gap-4 px-6 text-center">
-                    <span aria-hidden className="grid h-20 w-20 place-items-center rounded-[12px] bg-vermilion text-paper shadow-2xl transition-transform group-hover:scale-105 motion-reduce:transition-none">
+                    <span aria-hidden className="grid h-20 w-20 place-items-center rounded-[12px] bg-paper text-ink shadow-2xl transition-transform group-hover:scale-105 motion-reduce:transition-none">
                       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
                     </span>
                     <span className="display text-3xl md:text-5xl">Watch the film</span>
@@ -162,7 +162,7 @@ export default function HeroFilm({
                 {disclosure.charAt(0).toUpperCase() + disclosure.slice(1)} It is not footage of our studio or team — watch it when you want the showreel, not before you can read the offer.
               </span>
               {video.hasAudio && started && !failed && (
-                <button type="button" onClick={() => setMuted((m) => !m)} className="mono shrink-0 rounded-[8px] border border-paper/30 px-3 py-2 text-paper hover:border-vermilion hover:text-gold" aria-pressed={!muted}>
+                <button type="button" onClick={() => setMuted((m) => !m)} className="mono shrink-0 rounded-[8px] border border-paper/30 px-3 py-2 text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink motion-reduce:transition-none" aria-pressed={!muted}>
                   Sound {muted ? "off" : "on"}
                 </button>
               )}

@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
  * Numbered process: full-width heading row (title left, intro + live stage
  * counter right), then all six steps in a grid — no dead half, and no sticky
  * column (which cannot stick inside an overflow-hidden section anyway).
- * The card nearest the middle of the viewport is active (spectrum tick,
- * vermilion border). IntersectionObserver only — no scroll-jacking, and nothing moves
+ * The card nearest the middle of the viewport is active (black tick and
+ * border). IntersectionObserver only — no scroll-jacking, and nothing moves
  * for reduced-motion visitors.
  */
 export default function Approach({ steps }: { steps: { title: string; body: string }[] }) {
@@ -46,7 +46,7 @@ export default function Approach({ steps }: { steps: { title: string; body: stri
             Every discipline works from the same brief, so nothing gets lost between design, build and launch — and you always know which stage your project is in.
           </p>
           <div className="mt-5 flex items-end gap-5" aria-hidden>
-            <span className="display text-6xl leading-[0.9] text-vermilion-deep">
+            <span className="display text-6xl leading-[0.9] text-ink">
               {String(active + 1).padStart(2, "0")}
             </span>
             <span className="display pb-1 text-2xl text-ink/70">{steps[active]?.title}.</span>
@@ -55,7 +55,7 @@ export default function Approach({ steps }: { steps: { title: string; body: stri
                 <span
                   key={s.title}
                   className={`h-2 rounded-[2px] transition-all duration-500 motion-reduce:transition-none ${
-                    i === active ? "w-8 bg-vermilion" : "w-2 bg-ink/20"
+                    i === active ? "w-8 bg-ink" : "w-2 bg-ink/20"
                   }`}
                 />
               ))}
@@ -71,18 +71,18 @@ export default function Approach({ steps }: { steps: { title: string; body: stri
             <li
               key={s.title}
               data-step={i}
-              className={`h-full overflow-hidden rounded-[14px] border bg-paper-2 shadow-[0_24px_48px_-36px_rgba(23,18,14,.4)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${
-                isActive ? "border-vermilion/60 shadow-[0_28px_56px_-32px_rgba(242,71,27,.45)]" : "border-ink/10"
+              className={`h-full overflow-hidden rounded-[14px] border bg-paper-2 shadow-[0_24px_48px_-36px_rgba(10,10,10,.4)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${
+                isActive ? "border-ink shadow-[0_28px_56px_-32px_rgba(10,10,10,.45)]" : "border-ink/10"
               }`}
             >
-              <span aria-hidden className="block h-1.5" style={{ background: ["#F2471B", "#FF8A3D", "#F4C06A", "#1F6B4A", "#2F6FED", "#E23B6B"][i % 6] }} />
+              <span aria-hidden className={`block h-1.5 ${isActive ? "bg-ink" : "bg-ink/15"}`} />
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <span className={`display text-4xl leading-none ${isActive ? "text-vermilion-deep" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`display text-4xl leading-none ${isActive ? "text-ink" : "text-stone"}`}>{String(i + 1).padStart(2, "0")}</span>
                   <span
                     aria-hidden
                     className={`mt-1.5 h-3 w-3 shrink-0 rounded-[2px] transition-all duration-500 motion-reduce:transition-none ${
-                      isActive ? "bg-vermilion" : "bg-ink/15"
+                      isActive ? "bg-ink" : "bg-ink/15"
                     }`}
                   />
                 </div>

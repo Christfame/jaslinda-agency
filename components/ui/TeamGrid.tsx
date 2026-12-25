@@ -6,8 +6,8 @@ import { asset } from "@/lib/base";
 /**
  * Shows real, published team members. Until profiles are added, it presents the
  * specialist disciplines honestly — no invented names, faces or credentials.
- * Cards sit on warm paper with each department's spectrum accent as a top
- * rule, so they read correctly on paper and ink sections alike; text outside
+ * Cards sit on white with a black top rule, so they read correctly on
+ * white and black sections alike; text outside
  * the cards inherits the section colour.
  */
 export default function TeamGrid({ members, departments, limit }: { members: TeamMember[]; departments: Department[]; limit?: number }) {
@@ -17,15 +17,14 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
       <ul className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4" data-stagger>
         {list.map((m) => {
           const d = departments.find((x) => x.slug === m.department);
-          const accent = d ? d.theme.accent : "#F2471B";
           return (
             <li key={m.slug} className="h-full">
               <Link
                 href={`/team/${m.slug}`}
-                className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(23,18,14,.32)]"
+                className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(10,10,10,.32)]"
                 data-cursor="Profile"
               >
-                <span aria-hidden className="h-1.5 shrink-0" style={{ background: accent }} />
+                <span aria-hidden className="h-1 shrink-0 bg-ink" />
                 <div className="relative aspect-[3/4] overflow-hidden bg-ink">
                   {m.photo ? (
                     <img src={asset(m.photo)} alt={`Portrait of ${m.name}`} loading="lazy" className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0" />
@@ -38,7 +37,7 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
                   <p className="mt-1 text-sm text-stone">{m.role}</p>
                   {d && (
                     <p className="mono mt-4 flex items-center gap-2 text-[0.65rem] text-stone">
-                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: accent }} />
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-ink" />
                       {d.shortName}
                     </p>
                   )}
@@ -55,22 +54,21 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
     <div>
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5" data-stagger>
         {seats.map((d) => {
-          const accent = d.theme.accent;
           return (
             <li key={d.slug} className="h-full">
               <Link
                 href={`/services/${d.slug}`}
-                className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(23,18,14,.32)]"
+                className="card group flex h-full flex-col overflow-hidden transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(10,10,10,.32)]"
                 data-cursor={d.shortName}
               >
-                <span aria-hidden className="h-1.5 shrink-0" style={{ background: accent }} />
+                <span aria-hidden className="h-1 shrink-0 bg-ink" />
                 <div className="relative aspect-[16/10] overflow-hidden bg-ink">
                   <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
                 </div>
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <p className="flex items-center gap-2.5 text-lg font-semibold leading-tight text-ink">
-                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: accent }} />
+                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-ink" />
                     {d.shortName} specialists
                   </p>
                   <p className="mono mt-auto pt-4 text-[0.6rem] text-stone">Profiles coming soon</p>

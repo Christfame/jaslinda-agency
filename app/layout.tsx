@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#F4EEE3", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const departments = getDepartments();
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <Loader />
           <Header
-            departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: d.theme.accent }))}
+            departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName }))}
             socials={site.socials}
             email={site.contact.email}
           />

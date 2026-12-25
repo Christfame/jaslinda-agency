@@ -20,7 +20,7 @@ export default function NotFound() {
         <h1 className="display max-w-4xl text-[clamp(2.8rem,8.5vw,8rem)] leading-[0.98] text-ink">
           That page <span className="accent-word">isn&apos;t here.</span>
         </h1>
-        <div aria-hidden className="spectrum-bar mt-10 max-w-xl" />
+        <div aria-hidden className="mt-10 h-[3px] max-w-xl bg-ink" />
         <p className="lede mt-8 max-w-2xl text-ink/75">
           The link may be old or mistyped. Explore 245 services across 10 departments, see 7 real client
           projects with samples labelled honestly, or tell us what you need.
@@ -38,7 +38,7 @@ export default function NotFound() {
           ].map(([n, title, body, href]) => (
             <li key={n}>
               <Link href={href} className="card block p-5 transition-transform duration-500 hover:-translate-y-1 motion-reduce:transition-none">
-                <span className="mono text-vermilion">{n}</span>
+                <span className="mono text-stone">{n}</span>
                 <strong className="mt-2 block text-lg text-ink">{title}</strong>
                 <span className="mt-1 block leading-relaxed text-ink/65">{body}</span>
               </Link>

@@ -9,7 +9,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
   const socials = site.socials.filter((s) => s.url);
   return (
     <footer className="env-ink ruled relative overflow-hidden pt-16 md:pt-20">
-      <div aria-hidden className="spectrum-bar absolute inset-x-0 top-0 h-[3px]" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-paper" />
       <div className="wrap relative grid grid-cols-12 gap-y-10 gap-x-6">
         <div className="col-span-12 lg:col-span-5">
           <p className="eyebrow mb-6">Jaslinda Agency</p>
@@ -33,7 +33,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
             {departments.map((d) => (
               <li key={d.slug}>
                 <Link className="group inline-flex items-center gap-2.5 text-paper/85 transition-colors hover:text-paper-2" href={`/services/${d.slug}`}>
-                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125" style={{ background: d.theme.accent }} />
+                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-paper/40 transition-all duration-300 group-hover:scale-125 group-hover:bg-paper" />
                   <span className="ulink">{d.shortName}</span>
                 </Link>
               </li>
@@ -47,7 +47,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
             {contact.phone && <li><a className="ulink text-paper/85 transition-colors hover:text-paper-2" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>}
             {contact.whatsapp && <li><a className="ulink text-paper/85 transition-colors hover:text-paper-2" href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a></li>}
             {contact.location && <li className="text-paper/60">{contact.location}</li>}
-            <li><Link className="ulink font-medium text-gold" href="/contact">Project enquiry →</Link></li>
+            <li><Link className="ulink font-semibold text-paper" href="/contact">Project enquiry →</Link></li>
           </ul>
           {socials.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1">{socials.map((s) => <li key={s.label}><a className="mono ulink text-paper/65 transition-colors hover:text-paper-2" href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
@@ -58,14 +58,14 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
         <span>© {new Date().getFullYear()} Jaslinda Agency. All rights reserved.</span>
         <span className="mono">Concept and sample work is labelled as such throughout this site.</span>
       </div>
-      {/* The full wordmark, designed on its baseline: spectrum rule above,
-          Archivo wordmark with its vermilion full stop, agency label set
-          against it. Nothing cropped, nothing masked. */}
+      {/* The full wordmark on its baseline: white rule above, Archivo
+          wordmark with its full stop, agency label set against it.
+          Nothing cropped, nothing masked. */}
       <div aria-hidden className="wrap relative select-none pb-10 pt-2">
-        <div className="spectrum-bar mb-6 h-[5px] rounded-[2px]" />
+        <div className="mb-6 h-[5px] rounded-[2px] bg-paper" />
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <p className="display whitespace-nowrap text-[clamp(3.2rem,10.5vw,9.5rem)] leading-[0.9] text-paper">
-            Jaslinda<span className="text-vermilion">.</span>
+            Jaslinda.
           </p>
           <p className="mono pb-3 text-paper/50">
             Agency<br />Creative technology studio

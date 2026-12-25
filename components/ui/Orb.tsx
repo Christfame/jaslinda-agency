@@ -2,11 +2,12 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Interactive 3D "intelligence" form: a noise-displaced icosahedron with a
+ * Interactive monochrome "intelligence" form (white/grey by default; this
+ * is an abstract orb, never a letterform): a noise-displaced icosahedron with a
  * fresnel shader that leans toward the pointer. three.js is loaded lazily,
  * rendering pauses off-screen, and reduced-motion users get a still frame.
  */
-export default function Orb({ colorA = "#7CF2C4", colorB = "#F2471B", className = "" }: { colorA?: string; colorB?: string; className?: string }) {
+export default function Orb({ colorA = "#FFFFFF", colorB = "#737373", className = "" }: { colorA?: string; colorB?: string; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

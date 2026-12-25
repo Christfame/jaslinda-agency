@@ -34,7 +34,7 @@ export default function TeamPage() {
             Jaslinda Agency is a collective of specialists organised into ten departments. Each person brings
             deep expertise in their field — and works alongside the others on every project.
           </p>
-          <div aria-hidden className="spectrum-bar mt-10 max-w-xl" />
+          <div aria-hidden className="mt-10 h-[3px] max-w-xl bg-ink" />
         </div>
       </section>
       <section className="bg-paper-2 pb-[14vh] pt-[8vh] text-ink">
@@ -44,8 +44,8 @@ export default function TeamPage() {
               {byDept.map(({ d, members }) => (
                 <div key={d.slug}>
                   <div className="mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-b border-ink/10 pb-5">
-                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 translate-y-[-2px] ring-1 ring-ink/15" style={{ background: d.theme.accent }} />
-                    <span className="mono text-vermilion">{d.number}</span>
+                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 translate-y-[-2px] bg-ink" />
+                    <span className="mono text-stone">{d.number}</span>
                     <h2 className="display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02]">{d.name}</h2>
                   </div>
                   <TeamGrid members={members} departments={departments} />

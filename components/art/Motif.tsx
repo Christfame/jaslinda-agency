@@ -1,12 +1,20 @@
 import type { Motif as MotifKind } from "@/lib/types";
 
-/** Deterministic generative SVG motif per department. Server-rendered, CSS-animated. */
+/** Deterministic generative SVG motif per department. Server-rendered, CSS-animated.
+ * Monochrome-safe: caller accent/fg hues are ignored — only the lightness of
+ * `fg` is read, so the motif renders black/grey on light grounds and
+ * white/grey on dark grounds. One typeface (Archivo) for its labels. */
 function rng(seed: number) {
   return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 }
 
-export default function Motif({ motif, accent, fg, className = "" }: { motif: MotifKind; accent: string; fg: string; className?: string }) {
+export default function Motif({ motif, accent: _accent, fg: fgHint, className = "" }: { motif: MotifKind; accent: string; fg: string; className?: string }) {
   const r = rng(motif.length * 977 + motif.charCodeAt(0));
+  // Light hint (dark ground) -> white/grey; otherwise black/grey.
+  const hex = fgHint.replace("#", "");
+  const lum = hex.length >= 6 ? (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000 : 0;
+  const fg = lum > 160 ? "#FFFFFF" : "#111111";
+  const accent = lum > 160 ? "#A3A3A3" : "#737373";
   const line = { stroke: fg, strokeOpacity: 0.28, fill: "none", strokeWidth: 1 } as const;
   let body: React.ReactNode = null;
 
@@ -65,7 +73,7 @@ export default function Motif({ motif, accent, fg, className = "" }: { motif: Mo
             {[0, 1, 2, 3].map((i) => <rect key={i} x={-20 + i * 120} y={148} width={108} height={104} fill={i === 1 ? accent : fg} fillOpacity={i === 1 ? 0.85 : 0.12} />)}
             <polygon points="132,180 132,220 166,200" fill={fg} />
           </g>
-          <text x={24} y={370} fill={fg} fillOpacity={0.6} fontFamily="monospace" fontSize={13}>REC ● 00:00:12:08</text>
+          <text x={24} y={370} fill={fg} fillOpacity={0.6} fontFamily="var(--font-archivo), system-ui, sans-serif" fontWeight={700} fontSize={13}>REC ● 00:00:12:08</text>
           <circle cx={360} cy={40} r={6} fill={accent} className="anim-blink" />
         </>
       );
@@ -77,8 +85,8 @@ export default function Motif({ motif, accent, fg, className = "" }: { motif: Mo
           <rect x={200} y={200} width={150} height={150} fill={fg} />
           <path d="M200 200 A150 150 0 0 1 350 350 L200 350 Z" fill={accent} fillOpacity={0.9} />
           <circle cx={200} cy={200} r={170} {...line} strokeDasharray="1 7" className="anim-spin" />
-          <text x={34} y={370} fill={fg} fontFamily="serif" fontStyle="italic" fontSize={40}>Aa</text>
-          {["#0D0C0A", accent, "#EFE9DF", "#8C857A"].map((c, i) => <rect key={c + i} x={280 + i * 22} y={30} width={18} height={18} fill={c} stroke={fg} strokeOpacity={0.3} />)}
+          <text x={34} y={370} fill={fg} fontFamily="var(--font-archivo), system-ui, sans-serif" fontWeight={800} fontSize={40}>Aa</text>
+          {["#111111", accent, "#FFFFFF", "#D4D4D4"].map((c, i) => <rect key={c + i} x={280 + i * 22} y={30} width={18} height={18} fill={c} stroke={fg} strokeOpacity={0.3} />)}
         </>
       );
       break;
@@ -93,7 +101,7 @@ export default function Motif({ motif, accent, fg, className = "" }: { motif: Mo
             </g>
           ))}
           <circle cx={200} cy={200} r={30} fill={accent} />
-          <path d="M190 200 l8 8 l14 -16" stroke={fg === "#16110F" ? "#fff" : "#000"} strokeWidth={3} fill="none" />
+          <path d="M190 200 l8 8 l14 -16" stroke={fg === "#111111" ? "#FFFFFF" : "#000000"} strokeWidth={3} fill="none" />
         </>
       );
       break;
@@ -119,7 +127,7 @@ export default function Motif({ motif, accent, fg, className = "" }: { motif: Mo
           <path d="M200 90 C150 70 80 70 40 90 L40 330 C80 310 150 310 200 330 Z" fill={fg} fillOpacity={0.06} stroke={fg} strokeOpacity={0.35} />
           <path d="M200 90 C250 70 320 70 360 90 L360 330 C320 310 250 310 200 330 Z" fill={fg} fillOpacity={0.06} stroke={fg} strokeOpacity={0.35} />
           {Array.from({ length: 12 }, (_, i) => <line key={`l${i}`} x1={62} y1={120 + i * 16} x2={i === 11 ? 120 : 180} y2={120 + i * 16 - 2} stroke={fg} strokeOpacity={0.3} strokeDasharray="200" strokeDashoffset="200" style={{ animation: `dash 1.4s ${i * 0.12}s ease forwards` }} />)}
-          <text x={222} y={160} fill={accent} fontFamily="serif" fontSize={64}>O</text>
+          <text x={222} y={160} fill={accent} fontFamily="var(--font-archivo), system-ui, sans-serif" fontWeight={800} fontSize={64}>O</text>
           {Array.from({ length: 9 }, (_, i) => <line key={`r${i}`} x1={i < 3 ? 262 : 222} y1={124 + i * 18 + (i >= 3 ? 30 : 0)} x2={340} y2={124 + i * 18 + (i >= 3 ? 30 : 0)} stroke={fg} strokeOpacity={0.3} />)}
           <line x1={200} y1={90} x2={200} y2={330} stroke={accent} />
         </>
@@ -172,7 +180,7 @@ export default function Motif({ motif, accent, fg, className = "" }: { motif: Mo
             <line x1={200} y1={200} x2={200} y2={40} stroke={accent} strokeWidth={1.5} />
           </g>
           {[[260, 130], [150, 270], [300, 250], [120, 150]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 0 ? 7 : 4} fill={i === 0 ? accent : fg} className="anim-pulse" style={{ animationDelay: `${i * 0.5}s` }} />)}
-          <text x={268} y={124} fill={fg} fillOpacity={0.6} fontFamily="monospace" fontSize={11}>#1</text>
+          <text x={268} y={124} fill={fg} fillOpacity={0.6} fontFamily="var(--font-archivo), system-ui, sans-serif" fontWeight={700} fontSize={11}>#1</text>
         </>
       );
       break;

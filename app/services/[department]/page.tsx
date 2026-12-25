@@ -38,7 +38,6 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
   const categories = getCategories();
   const featured = d.services.filter((s) => s.featured);
   const rest = d.services.filter((s) => !s.featured);
-  const accent = d.theme.accent;
 
   return (
     <>
@@ -63,13 +62,13 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
         },
       ]} />
 
-      {/* Hero — paper; department colour is one dot, the number is vermilion */}
+      {/* Hero — white; black dot, grey number */}
       <section className="env-paper relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap relative grid grid-cols-12 items-end gap-x-6 gap-y-10">
           <div className="col-span-12 lg:col-span-8">
             <Breadcrumbs crumbs={[{ name: "Services", path: "/services" }, { name: d.name, path: `/services/${d.slug}` }]} className="mb-10" />
             <p className="eyebrow">
-              <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: accent }} />
+              <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
               {d.number} — Department · {d.services.length} services
             </p>
             <h1 className="display mt-6 text-[clamp(2.9rem,7vw,6.5rem)] leading-[0.98]">{d.name}</h1>
@@ -83,7 +82,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
                 </div>
               </div>
               <figcaption className="mono flex items-center gap-2 px-3 py-3 text-stone">
-                <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: accent }} />
+                <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                 {d.number} · {d.shortName}
               </figcaption>
             </figure>
@@ -112,7 +111,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
               <li key={p.title} className="flex flex-col gap-5 bg-paper p-8">
                 <span className="display flex items-baseline gap-2.5 text-5xl leading-none text-ink">
                   0{i + 1}
-                  <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: i % 2 ? "#F2471B" : accent }} />
+                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-stone" : "bg-ink"}`} />
                 </span>
                 <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
                 <p className="leading-relaxed text-stone">{p.body}</p>
@@ -122,7 +121,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
         </div>
       </section>
 
-      {/* Featured services — ink band, ink-2 cards, chartreuse cues */}
+      {/* Featured services — black band, dark grey cards, white cues */}
       {featured.length > 0 && (
         <section className="env-ink relative overflow-hidden py-[10vh]">
           <div className="wrap relative">
@@ -138,15 +137,15 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
                   key={s.slug}
                   href={`/services/${d.slug}/${s.slug}`}
                   data-cursor="Open"
-                  className={`group relative flex min-h-[300px] flex-col border border-paper/10 bg-ink-2 p-8 shadow-[0_30px_60px_-40px_rgba(0,0,0,.8)] transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-chartreuse/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${i === 0 && featured.length % 2 ? "md:col-span-2" : ""}`}
+                  className={`group relative flex min-h-[300px] flex-col border border-paper/10 bg-ink-2 p-8 shadow-[0_30px_60px_-40px_rgba(0,0,0,.8)] transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-paper/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${i === 0 && featured.length % 2 ? "md:col-span-2" : ""}`}
                 >
                   <span className="mono flex items-center gap-2 text-paper/70">
-                    <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: accent }} />
+                    <span aria-hidden className="h-2 w-2 shrink-0 bg-paper" />
                     {s.demo ? "Includes interactive demo" : "Service"} · {d.shortName}
                   </span>
                   <h3 className="display mt-5 max-w-xl text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.04]">{s.name}</h3>
                   <p className="mt-4 max-w-md leading-relaxed text-paper/75">{s.summary}</p>
-                  <span aria-hidden className="mt-auto grid h-14 w-14 place-items-center self-end border border-paper/25 text-paper transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse group-hover:text-ink motion-reduce:transition-none">→</span>
+                  <span aria-hidden className="mt-auto grid h-14 w-14 place-items-center self-end border border-paper/25 text-paper transition-all duration-500 group-hover:-rotate-45 group-hover:border-paper group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none">→</span>
                 </Link>
               ))}
             </div>
@@ -175,12 +174,12 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
             {[...featured, ...rest].map((s, i) => (
               <li key={s.slug} className="border-b border-ink/10 last:border-b-0">
                 <Link href={`/services/${d.slug}/${s.slug}`} className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-5">
-                  <span className="mono text-vermilion">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="mono text-stone">{String(i + 1).padStart(2, "0")}</span>
                   <span className="min-w-0">
                     <span className="block text-xl font-semibold tracking-tight text-ink transition-transform duration-500 group-hover:translate-x-2 motion-reduce:transition-none md:text-2xl">{s.name}</span>
                     <span className="mt-1 block max-w-2xl text-sm leading-relaxed text-stone">{s.summary}</span>
                   </span>
-                  <span aria-hidden className="grid h-9 w-9 shrink-0 translate-y-1 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse motion-reduce:transition-none">→</span>
+                  <span aria-hidden className="grid h-9 w-9 shrink-0 translate-y-1 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none">→</span>
                 </Link>
               </li>
             ))}
@@ -198,7 +197,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
             <ul className="mt-8 space-y-0" data-stagger>
               {d.deliverables.map((x) => (
                 <li key={x} className="flex items-start gap-4 border-t border-ink/10 py-4 text-xl md:text-2xl">
-                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                  <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />
                   {x}
                 </li>
               ))}
@@ -211,7 +210,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
             <ul className="mt-8 flex flex-wrap gap-2" data-stagger>
               {d.tools.map((t) => (
                 <li key={t} className="mono inline-flex items-center gap-2 border border-ink/15 bg-paper px-4 py-2.5 text-ink">
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: accent }} />
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                   {t}
                 </li>
               ))}
@@ -253,11 +252,11 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
         <div className="wrap relative flex items-end justify-between gap-6">
           <div>
             <p className="eyebrow">
-              <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: next.theme.accent }} />
+              <span aria-hidden className="h-2 w-2 shrink-0 bg-paper" />
               {next.number} — Next department
             </p>
             <p className="display mt-5 text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.0] transition-transform duration-700 group-hover:translate-x-4 motion-reduce:transition-none">
-              {next.name} <span aria-hidden className="text-chartreuse">→</span>
+              {next.name} <span aria-hidden className="text-paper/60">→</span>
             </p>
           </div>
           <span className="card hidden shrink-0 p-1.5 md:block">

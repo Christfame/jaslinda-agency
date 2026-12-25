@@ -43,7 +43,7 @@ export default function AIPage() {
         itemListSchema("AI capabilities", capabilities.map((c) => ({ name: c.t, path: `/services/${ai.slug}/${c.s}`, description: c.b }))),
       ]} />
 
-      {/* Hero — warm ink; the orb lives in its own panel beside the
+      {/* Hero — black band; the orb lives in its own panel beside the
           text, never behind it */}
       <section className="env-ink relative overflow-hidden pb-[10vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap relative grid grid-cols-12 items-center gap-x-6 gap-y-12">
@@ -65,9 +65,9 @@ export default function AIPage() {
                 <a
                   key={h}
                   href={h}
-                  className="mono inline-flex items-center gap-2 border border-paper/25 px-4 py-2.5 text-paper transition-colors hover:border-chartreuse hover:bg-chartreuse hover:text-ink motion-reduce:transition-none"
+                  className="mono group inline-flex items-center gap-2 border border-paper/25 px-4 py-2.5 text-paper transition-colors hover:border-paper hover:bg-paper hover:text-ink motion-reduce:transition-none"
                 >
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse" />
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-paper transition-colors group-hover:bg-ink motion-reduce:transition-none" />
                   {l} ↓
                 </a>
               ))}
@@ -77,7 +77,7 @@ export default function AIPage() {
             <div className="relative aspect-square overflow-hidden border border-paper/10 bg-ink-2 shadow-[0_36px_72px_-44px_rgba(0,0,0,.85)]">
               <Orb className="absolute inset-0" />
               <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 bg-ink px-3.5 py-2 text-paper/85 ring-1 ring-paper/20">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse" />
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-paper" />
                 Move your pointer — it listens.
               </span>
             </div>
@@ -99,15 +99,15 @@ export default function AIPage() {
               <li key={c.s}>
                 <Link
                   href={`/services/${ai.slug}/${c.s}`}
-                  className="group flex h-full flex-col gap-4 bg-paper p-7 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(23,18,14,.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex h-full flex-col gap-4 bg-paper p-7 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(0,0,0,.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span className="display flex items-baseline gap-2.5 text-4xl leading-none">
                     {String(i + 1).padStart(2, "0")}
-                    <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-vermilion" : "bg-chartreuse ring-1 ring-ink/20"}`} />
+                    <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-ink" : "bg-stone"}`} />
                   </span>
                   <h3 className="text-2xl font-semibold leading-tight tracking-tight">{c.t}</h3>
                   <p className="text-sm leading-relaxed text-stone">{c.b}</p>
-                  <span aria-hidden className="mt-auto grid h-10 w-10 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse motion-reduce:transition-none">→</span>
+                  <span aria-hidden className="mt-auto grid h-10 w-10 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none">→</span>
                 </Link>
               </li>
             ))}
@@ -188,7 +188,7 @@ export default function AIPage() {
             {ugc && (
               <Link
                 href={`/work/${ugc.slug}`}
-                className="card group block p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(23,18,14,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="card group block p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(0,0,0,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 data-cursor="View"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-ink">
@@ -197,30 +197,30 @@ export default function AIPage() {
                 </div>
                 <div className="px-4 pb-4 pt-5">
                   <p className="mono flex items-center gap-2 text-stone">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                     UGC-style ad · stock footage + AI voice
                   </p>
-                  <p className="display mt-3 text-[1.9rem] leading-[1.08] text-ink transition-colors group-hover:text-vermilion">{ugc.title}</p>
+                  <p className="display mt-3 text-[1.9rem] leading-[1.08] text-ink transition-colors group-hover:text-stone">{ugc.title}</p>
                   <p className="mt-2 leading-relaxed text-stone">{ugc.summary}</p>
                 </div>
               </Link>
             )}
             <div className="card p-7 md:p-8">
-              <p className="mono mb-6 flex items-center gap-2 text-vermilion">
-                <span aria-hidden className="h-2 w-2 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+              <p className="mono mb-6 flex items-center gap-2 text-stone">
+                <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                 AI product photography · pipeline
               </p>
               <div className="grid grid-cols-3 gap-3">
-                {[["Packshot", "#17120E", "#F4EEE3"], ["Scene", "#F2471B", "#F4EEE3"], ["Variants", "#17120E", "#C6F432"]].map(([l, bg, prod], i) => (
+                {[["Packshot", "#111111", "#ffffff"], ["Scene", "#262626", "#d4d4d4"], ["Variants", "#000000", "#f5f5f5"]].map(([l, bg, prod], i) => (
                   <div key={l}>
-                    <div className="relative grid aspect-[3/4] place-items-center overflow-hidden ring-1 ring-ink/10" style={{ background: i === 0 ? "#F4EEE3" : `linear-gradient(170deg, ${prod}, ${bg})` }}>
+                    <div className="relative grid aspect-[3/4] place-items-center overflow-hidden ring-1 ring-ink/10" style={{ background: i === 0 ? "#ffffff" : `linear-gradient(170deg, ${prod}, ${bg})` }}>
                       {i > 0 && <div className="absolute inset-x-0 bottom-0 h-1/3" style={{ background: bg, opacity: 0.55 }} />}
-                      <div className="relative h-[44%] w-[24%]" style={{ background: i === 2 ? "#F2471B" : "#17120E" }}>
+                      <div className="relative h-[44%] w-[24%] ring-1 ring-ink/15" style={{ background: i === 2 ? "#ffffff" : "#111111" }}>
                         <div className="mx-auto mt-[18%] h-[14%] w-[60%] bg-paper-2/85" />
                       </div>
                     </div>
                     <p className="mono mt-2.5 text-[0.62rem] text-stone">
-                      <span className="text-vermilion">0{i + 1}</span> {l}
+                      <span className="text-ink">0{i + 1}</span> {l}
                     </p>
                   </div>
                 ))}
@@ -252,7 +252,7 @@ export default function AIPage() {
               <li key={t} className="border border-paper/10 bg-ink-2 p-7">
                 <span className="display flex items-baseline gap-2.5 text-4xl leading-none">
                   0{i + 1}
-                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-vermilion" : "bg-chartreuse"}`} />
+                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-paper" : "bg-stone"}`} />
                 </span>
                 <h3 className="mt-4 text-xl font-semibold tracking-tight">{t}</h3>
                 <p className="mt-2 leading-relaxed text-paper/75">{b}</p>

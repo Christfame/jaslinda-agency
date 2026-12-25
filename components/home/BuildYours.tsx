@@ -7,7 +7,6 @@ export type BuildYoursDepartment = {
   slug: string;
   shortName: string;
   label?: string;
-  accent: string;
   count: number;
 };
 
@@ -32,8 +31,8 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
     : "/contact";
 
   return (
-    <div className="overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 shadow-[0_36px_72px_-44px_rgba(23,18,14,.45)]">
-      <span aria-hidden className="spectrum-bar block h-2 w-full" />
+    <div className="overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 shadow-[0_36px_72px_-44px_rgba(10,10,10,.45)]">
+      <span aria-hidden className="block h-1.5 w-full bg-ink" />
       <div className="p-6 sm:p-8 lg:p-10">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
@@ -46,7 +45,7 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
           </p>
 
           <p aria-live="polite" className="mt-6 flex items-baseline gap-3">
-            <span className="display text-5xl leading-none text-vermilion-deep">{chosen.length}</span>
+            <span className="display text-5xl leading-none text-ink">{chosen.length}</span>
             <span className="max-w-[20ch] text-sm font-medium leading-snug text-ink/70">
               selected — one brief, one studio
             </span>
@@ -86,18 +85,18 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
                     onClick={() => toggle(d.slug)}
                     className={`mono inline-flex items-center gap-2.5 rounded-[8px] border px-4 py-3 transition-all duration-300 motion-reduce:transition-none ${
                       on
-                        ? "border-ink bg-ink text-paper shadow-[0_16px_32px_-18px_rgba(23,18,14,.7)]"
-                        : "border-ink/25 bg-paper-2 text-ink hover:border-vermilion hover:text-vermilion-deep"
+                        ? "border-ink bg-ink text-paper shadow-[0_16px_32px_-18px_rgba(10,10,10,.7)]"
+                        : "border-ink/30 bg-paper text-ink hover:border-ink hover:bg-sand"
                     }`}
                   >
                     {on ? (
-                      <span aria-hidden className="grid h-4 w-4 shrink-0 place-items-center rounded-[4px] bg-vermilion text-paper">
+                      <span aria-hidden className="grid h-4 w-4 shrink-0 place-items-center rounded-[4px] bg-paper text-ink">
                         <svg width="9" height="9" viewBox="0 0 24 24" fill="none" aria-hidden>
                           <path d="M4 12.5l5 5L20 6.5" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </span>
                     ) : (
-                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: d.accent }} />
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-ink" />
                     )}
                     {d.label ?? d.shortName}
                     <span className={on ? "text-paper/60" : "text-ink/45"}>{d.count}</span>
@@ -110,9 +109,9 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
           <div className="mt-6 rounded-[14px] border border-ink/10 bg-sand p-5 sm:p-6">
             <p className="eyebrow">How it works</p>
             <ol className="mt-4 grid gap-4 text-[15px] leading-relaxed text-ink/75 sm:grid-cols-3">
-              <li><span className="display mr-2 text-xl text-vermilion-deep">1</span>Choose what you need — one department or all ten.</li>
-              <li><span className="display mr-2 text-xl text-vermilion-deep">2</span>Send the brief; it arrives with your departments attached.</li>
-              <li><span className="display mr-2 text-xl text-vermilion-deep">3</span>We reply with scope, priorities and next steps in writing.</li>
+              <li><span className="display mr-2 text-xl text-ink">1</span>Choose what you need — one department or all ten.</li>
+              <li><span className="display mr-2 text-xl text-ink">2</span>Send the brief; it arrives with your departments attached.</li>
+              <li><span className="display mr-2 text-xl text-ink">3</span>We reply with scope, priorities and next steps in writing.</li>
             </ol>
           </div>
         </div>

@@ -25,19 +25,19 @@ export default function ServiceSearch({ items, depts }: { items: Item[]; depts: 
   }, [q, dept, items]);
 
   return (
-    <div className="text-ink">
-      <div className="sticky top-[var(--header-h)] z-10 -mx-[var(--gutter)] mb-8 bg-paper-2/95 px-[var(--gutter)] pb-5 pt-5 backdrop-blur">
+    <div className="text-black">
+      <div className="sticky top-[var(--header-h)] z-10 -mx-[var(--gutter)] mb-8 bg-white/95 px-[var(--gutter)] pb-5 pt-5 backdrop-blur">
         <label htmlFor="svc-q" className="sr-only">Search services</label>
-        <div className="flex items-center gap-4 border border-ink/20 bg-paper px-5 transition-colors focus-within:border-vermilion">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="shrink-0 text-vermilion"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+        <div className="flex items-center gap-4 border border-black/20 bg-neutral-100 px-5 transition-colors focus-within:border-black focus-within:ring-2 focus-within:ring-black/15">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden className="shrink-0 text-black"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
           <input
             id="svc-q"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search 245 services — try “Shopify”, “UGC”, “Airbnb”, “KDP”…"
-            className="w-full bg-transparent py-4 text-lg text-ink outline-none placeholder:text-stone md:text-2xl"
+            className="w-full bg-transparent py-4 text-lg text-black outline-none placeholder:text-neutral-600 md:text-2xl"
           />
-          <span className="mono shrink-0 text-stone" aria-live="polite">{results.length} found</span>
+          <span className="mono shrink-0 text-neutral-600" aria-live="polite">{results.length} found</span>
         </div>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by department">
           {[{ slug: "all", label: "All departments", number: "", accent: undefined }, ...depts].map((d) => {
@@ -47,14 +47,10 @@ export default function ServiceSearch({ items, depts }: { items: Item[]; depts: 
                 key={d.slug}
                 onClick={() => setDept(d.slug)}
                 aria-pressed={on}
-                className={`chip ${on ? "chip-selected" : "bg-paper-2 text-ink"}`}
+                className={`mono inline-flex min-h-10 items-center gap-2 border px-3.5 py-2 transition-colors ${on ? "border-black bg-black text-white" : "border-black/20 bg-white text-black hover:border-black hover:bg-neutral-100"}`}
               >
-                <span
-                  aria-hidden
-                  className={`h-1.5 w-1.5 shrink-0 ${on ? "bg-chartreuse" : "bg-vermilion"}`}
-                  style={d.accent && !on ? { background: d.accent } : undefined}
-                />
-                {d.number && <span className={on ? "text-chartreuse" : "text-vermilion"}>{d.number}</span>}
+                <span aria-hidden className={`h-1.5 w-1.5 shrink-0 ${on ? "bg-white" : "bg-black"}`} />
+                {d.number && <span className={on ? "text-white/70" : "text-neutral-500"}>{d.number}</span>}
                 {d.label}
               </button>
             );
@@ -64,21 +60,21 @@ export default function ServiceSearch({ items, depts }: { items: Item[]; depts: 
 
       <ul className="grid gap-x-10 md:grid-cols-2">
         {results.map((i) => (
-          <li key={i.href} className="border-b border-ink/10">
-            <Link href={i.href} className="group flex items-start gap-4 px-3 py-4 transition-colors hover:bg-paper">
+          <li key={i.href} className="border-b border-black/10">
+            <Link href={i.href} className="group flex items-start gap-4 px-3 py-4 transition-colors hover:bg-neutral-100">
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <span className="text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-vermilion">{i.name}</span>
-                  <span className="mono inline-flex items-center gap-1.5 border border-ink/15 bg-paper-2 px-2.5 py-1 text-[0.6rem] text-stone">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: i.accent }} />
+                  <span className="text-lg font-semibold leading-snug text-black transition-colors group-hover:text-black group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{i.name}</span>
+                  <span className="mono inline-flex items-center gap-1.5 border border-black/15 bg-white px-2.5 py-1 text-[0.6rem] text-neutral-600">
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-black" />
                     {i.deptNumber} · {i.deptLabel}
                   </span>
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-stone">{i.summary}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-neutral-600">{i.summary}</span>
               </span>
               <span
                 aria-hidden
-                className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse motion-reduce:transition-none"
+                className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center border border-black/15 text-black transition-all duration-500 group-hover:-rotate-45 group-hover:border-black group-hover:bg-black group-hover:text-white motion-reduce:transition-none"
               >
                 →
               </span>
@@ -87,9 +83,9 @@ export default function ServiceSearch({ items, depts }: { items: Item[]; depts: 
         ))}
       </ul>
       {results.length === 0 && (
-        <p className="py-16 text-center text-lg text-stone">
+        <p className="py-16 text-center text-lg text-neutral-600">
           No services match “{q}”.{" "}
-          <Link href="/contact" className="ulink font-semibold text-vermilion">Tell us what you need</Link>{" "}
+          <Link href="/contact" className="ulink font-semibold text-black">Tell us what you need</Link>{" "}
           — we may still be able to help.
         </p>
       )}

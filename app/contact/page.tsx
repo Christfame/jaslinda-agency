@@ -56,7 +56,7 @@ export default function ContactPage() {
             </p>
 
             {!connected && (
-              <div className="mt-8 border border-vermilion/30 bg-vermilion/5 p-5 text-sm leading-relaxed text-ink" role="note">
+              <div className="mt-8 border border-ink/25 border-l-[3px] border-l-ink bg-paper-2 p-5 text-sm leading-relaxed text-ink" role="note">
                 <strong className="font-semibold">Online sending is not connected yet.</strong>{" "}
                 This page cannot send or store your enquiry, so it prepares a summary for you to copy, download, or open in your email app instead. Three short steps, below.
               </div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
         <div className="col-span-12 lg:col-span-7 lg:col-start-6">
           <Suspense fallback={<div className="card h-96" aria-hidden />}>
             <EnquiryForm
-              departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: d.theme.accent, services: d.services.map((s) => s.name) }))}
+              departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName, accent: "#111111", services: d.services.map((s) => s.name) }))}
               endpoint={endpoint}
               budgets={site.budgets}
               timelines={site.timelines}

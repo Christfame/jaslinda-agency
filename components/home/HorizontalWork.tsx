@@ -6,8 +6,8 @@ import { displayHost, liveLinkLabel } from "@/lib/labels";
 type P = Pick<Project, "slug" | "title" | "subtitle" | "summary" | "art" | "type" | "url" | "images" | "video" | "videoVertical"> & { typeLabel: string; category: string };
 
 /**
- * Featured work on warm ink: a grid of squared browser-frame cards on
- * paper (no pinned horizontal scroll, no staggered offsets). Real client projects lead, in the
+ * Featured work on black: a grid of squared browser-frame cards on
+ * white (no pinned horizontal scroll, no staggered offsets). Real client projects lead, in the
  * order passed in; concepts follow with their honest label. Media stays
  * lazy/deferred inside ProjectMedia.
  */
@@ -45,9 +45,9 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
                 {/* Browser chrome */}
                 <div className="flex flex-wrap items-center gap-2 border-b border-ink/10 px-4 py-3">
                   <span aria-hidden className="flex shrink-0 gap-1.5">
-                    <span className="h-2 w-2 rounded-[2px] bg-vermilion" />
-                    <span className="h-2 w-2 rounded-[2px] bg-gold" />
-                    <span className="h-2 w-2 rounded-[2px] bg-forest" />
+                    <span className="h-2 w-2 rounded-[2px] bg-ink" />
+                    <span className="h-2 w-2 rounded-[2px] bg-ink/45" />
+                    <span className="h-2 w-2 rounded-[2px] bg-ink/20" />
                   </span>
                   <span className="min-w-0 flex-1 basis-40 break-words rounded-[6px] bg-sand px-3.5 py-1 text-xs font-medium leading-snug text-ink/60">
                     {p.url ? displayHost(p.url) : `${p.title} · ${p.subtitle}`}
@@ -86,11 +86,11 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
                     <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-ink/65">{p.summary}</p>
                     {/* Separate from the case-study links above — never nested. */}
                     <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-                      <Link href={`/work/${p.slug}`} className="mono text-vermilion-deep underline-offset-4 hover:underline">
+                      <Link href={`/work/${p.slug}`} className="mono text-ink underline underline-offset-4 hover:no-underline">
                         Read the case study →
                       </Link>
                       {p.url && (
-                        <a href={p.url} target="_blank" rel="noreferrer" className="mono text-ink/70 underline-offset-4 hover:text-vermilion-deep hover:underline">
+                        <a href={p.url} target="_blank" rel="noreferrer" className="mono text-ink/70 underline-offset-4 hover:text-ink hover:underline">
                           {liveLinkLabel(p.url)} · {displayHost(p.url)} ↗
                         </a>
                       )}
@@ -99,7 +99,7 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
                   <Link
                     href={`/work/${p.slug}`}
                     aria-label={`${p.title} — read the case study`}
-                    className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-[8px] border border-ink/20 text-lg transition-all duration-500 group-hover:-rotate-45 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper motion-reduce:transition-none"
+                    className="mt-1 grid h-12 w-12 shrink-0 place-items-center rounded-[8px] border border-ink/20 text-lg transition-all duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none"
                   >
                     →
                   </Link>

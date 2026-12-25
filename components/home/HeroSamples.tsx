@@ -36,11 +36,11 @@ function SampleShell({
       <div className={`border-y ${dark ? "border-paper/15 bg-ink text-paper" : "border-ink/10 bg-paper-2 text-ink"}`}>
         <div className="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5">
           <h2 id={`${id}-title`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className={`mono ${dark ? "text-gold" : "text-vermilion-deep"}`}>Sample {letter}</span>
+            <span className={`mono ${dark ? "text-paper/70" : "text-stone"}`}>Sample {letter}</span>
             <span className="display text-2xl md:text-3xl">{name}</span>
           </h2>
           <p className={`max-w-xl text-sm leading-relaxed ${dark ? "text-paper/70" : "text-ink/65"}`}>{description}</p>
-          <p className={`mono w-full sm:w-auto ${dark ? "text-gold" : "text-vermilion-deep"}`}>Choose this direction → tell Muse “{letter}”</p>
+          <p className={`mono w-full sm:w-auto ${dark ? "text-paper/70" : "text-stone"}`}>Choose this direction → tell Muse “{letter}”</p>
         </div>
       </div>
       {children}
@@ -121,8 +121,8 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   }, [started]);
 
   return (
-    <figure className="overflow-hidden rounded-[14px] bg-paper-2 shadow-[0_40px_80px_-40px_rgba(23,18,14,.55)]">
-      <span aria-hidden className="spectrum-bar block h-1.5 w-full" />
+    <figure className="overflow-hidden rounded-[14px] bg-paper-2 shadow-[0_40px_80px_-40px_rgba(10,10,10,.55)]">
+      <span aria-hidden className="block h-1.5 w-full bg-ink" />
       <div className="p-2">
       <div className={`relative w-full overflow-hidden rounded-[8px] bg-ink ${tall ? "aspect-[16/10]" : "aspect-video"}`}>
         <video
@@ -148,7 +148,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
             aria-label="Play the Jaslinda Agency welcome film, sound off"
           >
             <span className="absolute bottom-5 left-5 flex items-center gap-4 md:bottom-7 md:left-7">
-              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-vermilion text-paper shadow-xl transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
+              <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-[10px] bg-paper text-ink shadow-xl transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
                 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
               </span>
               <span>
@@ -162,7 +162,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
       </div>
       <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-ink/65">
         <span>{caption} Illustrative film — stock footage and AI voice-over, not footage of our studio or team.{failed ? " This browser can’t play the film; the poster above is a still from it." : ""}</span>
-        <span className="mono text-vermilion-deep">Jaslinda Agency</span>
+        <span className="mono text-stone">Jaslinda Agency</span>
       </figcaption>
     </figure>
   );
@@ -170,14 +170,14 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
 
 /** A real client website in a squared browser frame — chrome bar, honest badge. */
 function ProjectCard({ project, className = "", eager = false, decorative = false }: { project: HeroProject; className?: string; eager?: boolean; decorative?: boolean }) {
-  const cardClass = `group block overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 text-ink shadow-[0_30px_60px_-32px_rgba(23,18,14,.45)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${className}`;
+  const cardClass = `group block overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 text-ink shadow-[0_30px_60px_-32px_rgba(10,10,10,.45)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${className}`;
   const inner = (
     <>
       <span className="flex items-center gap-2 border-b border-ink/10 bg-paper-2 px-3.5 py-2.5">
         <span aria-hidden className="flex shrink-0 gap-1.5">
-          <span className="h-2 w-2 rounded-[2px] bg-vermilion" />
-          <span className="h-2 w-2 rounded-[2px] bg-gold" />
-          <span className="h-2 w-2 rounded-[2px] bg-forest" />
+          <span className="h-2 w-2 rounded-[2px] bg-ink" />
+          <span className="h-2 w-2 rounded-[2px] bg-ink/45" />
+          <span className="h-2 w-2 rounded-[2px] bg-ink/20" />
         </span>
         <span className="min-w-0 flex-1 break-words rounded-[6px] bg-sand px-3 py-1 text-[11px] font-medium leading-snug text-ink/60">
           {project.title} · {project.sector}
@@ -201,7 +201,7 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
           <span className="mt-0.5 block break-words text-sm leading-snug text-ink/60">{project.sector}</span>
         </span>
         <span className="mono shrink-0 rounded-[6px] bg-ink px-2.5 py-1 text-paper">Client work</span>
-        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-ink/15 text-sm transition-all duration-500 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper motion-reduce:transition-none">→</span>
+        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] border border-ink/15 text-sm transition-all duration-500 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none">→</span>
       </span>
     </>
   );
@@ -215,7 +215,7 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
 }
 
 /**
- * Real client cards under a spectrum rule — shared by Sample B and the
+ * Real client cards under a black rule — shared by Sample B and the
  * homepage hero. Only the homepage instance passes `priority`, so exactly one
  * image on the page (the lead hero card, the likely LCP element) is eager +
  * fetchPriority="high"; every other card image is lazy + low priority.
@@ -229,7 +229,7 @@ function EditorialCards({ projects, priority = false }: { projects: HeroProject[
     <div className="relative" aria-label="Real client portfolio">
       <div className="mb-4 flex items-center gap-4">
         <p className="eyebrow shrink-0">Real client work</p>
-        <span aria-hidden className="spectrum-bar h-1.5 min-w-0 flex-1" />
+        <span aria-hidden className="h-[3px] min-w-0 flex-1 bg-ink" />
       </div>
       <ProjectCard project={lead} eager={priority} />
       <div className="mt-5 grid items-start gap-5 sm:grid-cols-2">
@@ -241,12 +241,12 @@ function EditorialCards({ projects, priority = false }: { projects: HeroProject[
   );
 }
 
-export type HeroServiceChip = { label: string; href: string; accent?: string };
+export type HeroServiceChip = { label: string; href: string };
 
 /**
  * Homepage hero — short professional heading, long description, department
  * chips, real client portfolio cards, honest stats. The welcome film follows
- * in a warm-ink section (poster, play button, sound off, never autoplay).
+ * in a black section (poster, play button, sound off, never autoplay).
  */
 export function HomepageHero({
   projects,
@@ -275,7 +275,7 @@ export function HomepageHero({
               Built to be <span className="accent-word">chosen.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{statement}</p>
-            <p className="mt-5 max-w-xl border-l-[3px] border-vermilion pl-4 text-[15px] font-medium leading-relaxed text-ink/80">
+            <p className="mt-5 max-w-xl border-l-[3px] border-ink pl-4 text-[15px] font-medium leading-relaxed text-ink/80">
               For service businesses and growing brands that need more than one digital discipline done well.
             </p>
             <div className="mt-7"><Ctas /></div>
@@ -285,7 +285,6 @@ export function HomepageHero({
                   <Link
                     href={s.href}
                     className="chip-accent mono inline-flex items-center gap-2 rounded-[8px] px-3.5 py-2"
-                    style={{ ["--chip" as string]: s.accent ?? "#F2471B" }}
                   >
                     <span aria-hidden className="chip-dot h-2 w-2 shrink-0 rounded-[2px]" />
                     {s.label}
@@ -299,11 +298,11 @@ export function HomepageHero({
                 [String(sampleCount), "labelled samples & concepts"],
                 ["10", "departments, one studio"],
               ].map(([n, label], i) => (
-                <div key={label} className="rounded-[14px] border border-ink/10 bg-paper-2 p-4 shadow-[0_18px_36px_-24px_rgba(23,18,14,.35)] sm:p-5">
+                <div key={label} className="rounded-[14px] border border-ink/10 bg-paper-2 p-4 shadow-[0_18px_36px_-24px_rgba(10,10,10,.35)] sm:p-5">
                   <dt className="sr-only">{label}</dt>
                   <dd className="display flex items-baseline gap-2 text-4xl leading-none sm:text-5xl">
                     {n}
-                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: ["#F2471B", "#E23B6B", "#1F6B4A"][i] }} />
+                    <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-[2px] ${["bg-ink", "bg-ink/50", "bg-ink/25"][i]}`} />
                   </dd>
                   <dd className="mt-2 text-[13px] leading-snug text-ink/60">{label}</dd>
                 </div>
@@ -314,7 +313,7 @@ export function HomepageHero({
             <EditorialCards projects={projects} priority />
           </div>
         </div>
-        <div aria-hidden className="spectrum-bar absolute inset-x-0 bottom-0 h-2" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-ink" />
       </section>
 
       {/* Welcome film — proof a visitor can choose to watch, never a gate. */}
@@ -346,7 +345,7 @@ export function HeroSampleA({ projects, video }: SampleProps) {
       id="sample-a"
       letter="A"
       name="Cinematic portfolio"
-      description="The showreel feeling, disciplined: bold Archivo type on warm ink, the film as a framed object, and real client work moving beneath the offer."
+      description="The showreel feeling, disciplined: bold Archivo type on black, the film as a framed object, and real client work moving beneath the offer."
     >
       <div className="env-ink ruled relative overflow-hidden pb-28 pt-14 md:pb-32 md:pt-20">
         <div className="wrap relative grid items-center gap-12 lg:grid-cols-12">
@@ -390,14 +389,14 @@ export function HeroSampleA({ projects, video }: SampleProps) {
   );
 }
 
-/** Sample B — editorial split on warm paper. Chosen for the homepage (see HomepageHero). */
+/** Sample B — editorial split on white. Chosen for the homepage (see HomepageHero). */
 export function HeroSampleB({ projects }: SampleProps) {
   return (
     <SampleShell
       id="sample-b"
       letter="B"
       name="Editorial split"
-      description="A magazine cover for the agency: warm paper space, bold Archivo type, a spectrum rule, and real client websites in squared browser frames."
+      description="A magazine cover for the agency: white space, bold Archivo type, a black rule, and real client websites in squared browser frames."
       dark={false}
     >
       <div className="ruled relative overflow-hidden bg-paper pb-28 pt-14 text-ink md:pb-32 md:pt-20">
@@ -413,11 +412,11 @@ export function HeroSampleB({ projects }: SampleProps) {
             <div className="mt-9"><Ctas /></div>
             <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
               {[["7", "real client projects"], ["15", "labelled samples"], ["1", "shared brief"]].map(([n, label], i) => (
-                <div key={label} className="rounded-[14px] border border-ink/10 bg-paper-2 p-4 shadow-[0_18px_36px_-24px_rgba(23,18,14,.35)] sm:p-5">
+                <div key={label} className="rounded-[14px] border border-ink/10 bg-paper-2 p-4 shadow-[0_18px_36px_-24px_rgba(10,10,10,.35)] sm:p-5">
                   <dt className="sr-only">{label}</dt>
                   <dd className="display flex items-baseline gap-2 text-4xl leading-none sm:text-5xl">
                     {n}
-                    <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: ["#F2471B", "#E23B6B", "#1F6B4A"][i] }} />
+                    <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-[2px] ${["bg-ink", "bg-ink/50", "bg-ink/25"][i]}`} />
                   </dd>
                   <dd className="mt-2 text-[13px] leading-snug text-ink/60">{label}</dd>
                 </div>
@@ -441,7 +440,7 @@ export function HeroSampleC({ projects, video }: SampleProps) {
       id="sample-c"
       letter="C"
       name="Dark luxury minimal"
-      description="Quiet confidence: centred bold type on warm ink, thin rules, the film framed like artwork, and a restrained strip of real portfolio thumbnails."
+      description="Quiet confidence: centred bold type on black, thin rules, the film framed like artwork, and a restrained strip of real portfolio thumbnails."
     >
       <div className="env-ink ruled relative overflow-hidden pb-32 pt-16 md:pt-24">
         <div className="wrap relative">

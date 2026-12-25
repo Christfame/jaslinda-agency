@@ -24,13 +24,13 @@ export default function Newsletter({ endpoint = "" }: { endpoint?: string }) {
   return (
     <form onSubmit={submit} className="w-full" noValidate>
       <label htmlFor="nl-email" className="mono mb-3 block text-paper/55">Journal by email</label>
-      <div className="flex items-center rounded-[10px] border border-paper/25 bg-ink-2 px-4 transition-colors focus-within:border-gold">
+      <div className="flex items-center rounded-[10px] border border-paper/25 bg-ink-2 px-4 transition-colors focus-within:border-paper">
         <input id="nl-email" name="email" type="email" required placeholder="you@company.com" autoComplete="email"
           className="w-full bg-transparent py-3 text-lg text-paper outline-none placeholder:text-paper/35" />
         <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <button disabled={state === "sending"} className="mono shrink-0 py-3 pl-4 text-tangerine transition-colors hover:text-gold disabled:opacity-50">{state === "sending" ? "Sending…" : "Subscribe →"}</button>
+        <button disabled={state === "sending"} className="mono shrink-0 py-3 pl-4 text-paper underline-offset-4 transition-colors hover:underline disabled:opacity-50">{state === "sending" ? "Sending…" : "Subscribe →"}</button>
       </div>
-      <p role="status" aria-live="polite" className={`mt-2 min-h-5 text-sm ${state === "error" ? "text-tangerine" : "text-paper/60"}`}>{msg}</p>
+      <p role="status" aria-live="polite" className={`mt-2 min-h-5 text-sm ${state === "error" ? "font-semibold text-paper underline decoration-2 underline-offset-4" : "text-paper/60"}`}>{msg}</p>
     </form>
   );
 }

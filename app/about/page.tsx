@@ -41,7 +41,7 @@ export default function AboutPage() {
             Many disciplines.
             <span className="accent-word block">One way of working.</span>
           </h1>
-          <div aria-hidden className="spectrum-bar mt-10 max-w-xl" />
+          <div aria-hidden className="mt-10 h-[3px] max-w-xl bg-ink" />
         </div>
         <div aria-hidden className="relative mt-[9vh] flex gap-4 overflow-hidden px-[var(--gutter)] pb-6">
           {departments.map((d, i) => (
@@ -56,8 +56,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <span
-                className="absolute bottom-4 left-4 h-2.5 w-2.5 ring-2 ring-paper"
-                style={{ background: d.theme.accent }}
+                className="absolute bottom-4 left-4 h-2.5 w-2.5 bg-paper ring-2 ring-ink/40"
               />
             </div>
           ))}
@@ -95,7 +94,7 @@ export default function AboutPage() {
               <li key={b.t} className="border border-paper/10 bg-ink-2 p-8 md:p-10">
                 <span className="display flex items-baseline gap-2.5 text-6xl leading-none">
                   0{i + 1}
-                  <span aria-hidden className={`h-2.5 w-2.5 shrink-0 ${i % 2 ? "bg-vermilion" : "bg-chartreuse"}`} />
+                  <span aria-hidden className={`h-2.5 w-2.5 shrink-0 ${i % 2 ? "bg-paper" : "bg-stone"}`} />
                 </span>
                 <h3 className="mt-6 text-3xl font-semibold tracking-tight">{b.t}</h3>
                 <p className="mt-4 max-w-lg leading-relaxed text-paper/75">{b.b}</p>
@@ -122,19 +121,19 @@ export default function AboutPage() {
               <li key={d.slug}>
                 <Link
                   href={`/services/${d.slug}`}
-                  className="card group flex h-full items-center gap-4 p-4 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgba(23,18,14,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="card group flex h-full items-center gap-4 p-4 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span className="grid h-12 w-12 shrink-0 place-items-center bg-paper">
-                    <Motif motif={d.motif} accent={d.theme.accent} fg="#17120E" className="h-9 w-9" />
+                    <Motif motif={d.motif} accent="#737373" fg="#111111" className="h-9 w-9" />
                   </span>
                   <span className="min-w-0">
                     <span className="mono flex items-center gap-1.5 text-stone">
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: d.theme.accent }} />
-                      <span className="text-vermilion">{d.number}</span>
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
+                      <span className="text-stone">{d.number}</span>
                     </span>
-                    <span className="mt-0.5 block text-sm font-semibold leading-snug text-ink group-hover:text-vermilion">{d.name}</span>
+                    <span className="mt-0.5 block text-sm font-semibold leading-snug text-ink group-hover:text-stone">{d.name}</span>
                   </span>
-                  <span aria-hidden className="ml-auto grid h-8 w-8 shrink-0 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse motion-reduce:transition-none">→</span>
+                  <span aria-hidden className="ml-auto grid h-8 w-8 shrink-0 place-items-center border border-ink/15 text-ink transition-all duration-500 group-hover:-rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper motion-reduce:transition-none">→</span>
                 </Link>
               </li>
             ))}
@@ -142,8 +141,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* How we work — paper-2 band, paper step cards */}
-      <section className="bg-sand py-[12vh] text-ink">
+      {/* How we work — light grey band, white step cards */}
+      <section className="bg-paper-2 py-[12vh] text-ink">
         <div className="wrap">
           <p className="eyebrow">
             How we work
@@ -153,10 +152,10 @@ export default function AboutPage() {
           </h2>
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
             {site.approach.map((s, i) => (
-              <li key={s.title} className="border border-ink/10 bg-paper-2 p-7">
+              <li key={s.title} className="border border-ink/10 bg-paper p-7">
                 <span className="display flex items-baseline gap-2.5 text-4xl leading-none">
                   0{i + 1}
-                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-vermilion" : "bg-chartreuse ring-1 ring-ink/20"}`} />
+                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-ink" : "bg-stone"}`} />
                 </span>
                 <h3 className="display mt-4 text-3xl leading-tight">{s.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{s.body}</p>

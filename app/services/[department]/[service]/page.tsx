@@ -52,14 +52,13 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
   const creates = s.creates ?? d.deliverables;
   const enquire = `/contact?service=${encodeURIComponent(s.name)}`;
   const sample = getSample(d.slug, s.slug);
-  const accent = d.theme.accent;
 
   /* Department context sits directly above the title on every variant, so
      a same-named service in another department is never ambiguous. The
      heading is plain visible markup — no reveal animation gates it. */
   const Eyebrow = (
     <p className={`eyebrow ${variant === 1 ? "justify-center" : ""}`}>
-      <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: accent }} />
+      <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
       {d.number} — {d.name}
     </p>
   );
@@ -102,7 +101,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
                   <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full" />
                 </div>
                 <figcaption className="mono flex items-center gap-2 px-3 py-3 text-stone">
-                  <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: accent }} />
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                   {d.shortName}
                 </figcaption>
               </figure>
@@ -110,8 +109,8 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           )}
           {variant === 1 && (
             <div className="relative text-center">
-              <Motif motif={d.motif} accent={accent} fg="#17120E" className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.10]" />
-              <div className="relative mx-auto max-w-4xl border border-ink/10 bg-paper-2 px-6 py-12 shadow-[0_30px_60px_-40px_rgba(23,18,14,.4)] sm:px-12">
+              <Motif motif={d.motif} accent="#737373" fg="#111111" className="pointer-events-none absolute left-1/2 top-1/2 h-[150%] w-auto -translate-x-1/2 -translate-y-1/2 opacity-[0.10]" />
+              <div className="relative mx-auto max-w-4xl border border-ink/10 bg-paper-2 px-6 py-12 shadow-[0_30px_60px_-40px_rgba(0,0,0,.4)] sm:px-12">
                 {Eyebrow}{Title}{Summary}
               </div>
             </div>
@@ -123,7 +122,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
                   <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full" />
                 </div>
                 <figcaption className="mono flex items-center gap-2 px-3 py-3 text-stone">
-                  <span aria-hidden className="h-2 w-2 shrink-0 ring-1 ring-ink/15" style={{ background: accent }} />
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                   {d.number} · {d.shortName}
                 </figcaption>
               </figure>
@@ -150,27 +149,27 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             <div className="bg-paper p-7">
-              <h3 className="mono mb-4 flex items-center gap-2 text-vermilion">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: accent }} />
+              <h3 className="mono mb-4 flex items-center gap-2 text-stone">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                 What it is
               </h3>
               <p className="leading-relaxed text-ink/85">{what}</p>
             </div>
             <div className="bg-paper p-7">
-              <h3 className="mono mb-4 flex items-center gap-2 text-vermilion">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+              <h3 className="mono mb-4 flex items-center gap-2 text-stone">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-stone" />
                 Who it is for
               </h3>
               <p className="leading-relaxed text-ink/85">Businesses that recognise the problems below and want {s.name.toLowerCase()} handled as part of a joined-up {d.shortName.toLowerCase()} effort — on its own, or combined with other Jaslinda departments under one brief.</p>
             </div>
             <div className="bg-paper p-7">
-              <h3 className="mono mb-4 flex items-center gap-2 text-vermilion">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-vermilion" />
+              <h3 className="mono mb-4 flex items-center gap-2 text-stone">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                 What you receive
               </h3>
               <ul className="space-y-2.5 leading-relaxed text-ink/85">
                 {creates.slice(0, 5).map((c) => (
-                  <li key={c} className="flex gap-2.5"><span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />{c}</li>
+                  <li key={c} className="flex gap-2.5"><span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />{c}</li>
                 ))}
               </ul>
             </div>
@@ -203,17 +202,17 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
 
             <div className="grid items-start gap-8 lg:grid-cols-12">
               <div className="min-w-0 text-paper lg:col-span-8">
-                <Sample spec={sample} accent={d.theme.accent} />
+                <Sample spec={sample} accent="#111111" />
               </div>
               <aside className="card p-6 md:p-8 lg:sticky lg:top-28 lg:col-span-4" aria-label="What you receive">
-                <p className="mono flex items-center gap-2 text-vermilion">
-                  <span aria-hidden className="h-2 w-2 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+                <p className="mono flex items-center gap-2 text-stone">
+                  <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                   What you receive
                 </p>
                 <ul className="mt-5 grid gap-3 text-ink">
                   {((sample.receives as string[] | undefined) ?? creates).slice(0, 6).map((item) => (
                     <li key={item} className="flex gap-3 leading-relaxed">
-                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -253,7 +252,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
             <ul data-stagger>
               {problems.map((p, i) => (
                 <li key={p} className="flex gap-5 border-t border-ink/10 py-5">
-                  <span className="mono pt-1 text-vermilion">0{i + 1}</span>
+                  <span className="mono pt-1 text-stone">0{i + 1}</span>
                   <span className="text-lg leading-relaxed">{p}</span>
                 </li>
               ))}
@@ -270,7 +269,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
               <ul className="space-y-3.5" data-stagger>
                 {creates.map((c) => (
                   <li key={c} className="flex items-start gap-3 text-lg leading-relaxed text-paper/90">
-                    <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-chartreuse" />
+                    <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-paper" />
                     {c}
                   </li>
                 ))}
@@ -338,7 +337,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
               <li key={st.title} className="card p-7">
                 <span className="display flex items-baseline gap-2.5 text-4xl leading-none">
                   0{i + 1}
-                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-vermilion" : "bg-chartreuse ring-1 ring-ink/20"}`} />
+                  <span aria-hidden className={`h-2 w-2 shrink-0 ${i % 2 ? "bg-ink" : "bg-stone"}`} />
                 </span>
                 <h3 className="mt-4 text-2xl font-semibold tracking-tight">{st.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone">{st.body}</p>
@@ -352,7 +351,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
       <section className="env-ink relative overflow-hidden py-[10vh]">
         <div className="wrap relative">
           <p className="eyebrow">
-            <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: accent }} />
+            <span aria-hidden className="h-2 w-2 shrink-0 bg-paper" />
             {d.number} — Related services in {d.shortName}
           </p>
           <h2 className="display mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.0]">
@@ -363,15 +362,15 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
               <li key={x.slug}>
                 <Link
                   href={`/services/${d.slug}/${x.slug}`}
-                  className="group flex h-full flex-col border border-paper/10 bg-ink-2 p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-chartreuse/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex h-full flex-col border border-paper/10 bg-ink-2 p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-paper/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   <span className="mono flex items-center gap-2 text-paper/65">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0" style={{ background: accent }} />
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-paper" />
                     {d.number} · {d.shortName}
                   </span>
                   <span className="mt-3 flex items-start justify-between gap-3 text-lg font-semibold leading-snug">
                     {x.name}
-                    <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center border border-paper/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-chartreuse group-hover:bg-chartreuse group-hover:text-ink motion-reduce:transition-none">→</span>
+                    <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center border border-paper/25 transition-all duration-500 group-hover:-rotate-45 group-hover:border-paper group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none">→</span>
                   </span>
                   <span className="mt-2 block text-sm leading-relaxed text-paper/70">{x.summary}</span>
                 </Link>

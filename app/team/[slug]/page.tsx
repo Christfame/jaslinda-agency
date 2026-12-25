@@ -59,7 +59,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
                 {m.photo ? (
                   <img src={asset(m.photo)} alt={`Portrait of ${m.name}, ${m.role} at Jaslinda Agency`} width={900} height={1200} decoding="async" className="h-full w-full object-cover" />
                 ) : (
-                  <span aria-hidden className="display grid h-full w-full place-items-center text-[7rem] leading-none text-chartreuse">
+                  <span aria-hidden className="display grid h-full w-full place-items-center text-[7rem] leading-none text-paper">
                     {m.name.charAt(0)}
                   </span>
                 )}
@@ -67,8 +67,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
               <figcaption className="mono flex items-center gap-2 px-3 py-3 text-stone">
                 <span
                   aria-hidden
-                  className="h-2 w-2 shrink-0 ring-1 ring-ink/15"
-                  style={{ background: d ? d.theme.accent : "#F2471B" }}
+                  className="h-2 w-2 shrink-0 bg-ink"
                 />
                 {m.role}{d ? ` · ${d.shortName}` : ""}
               </figcaption>
@@ -79,37 +78,37 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
             <Link href="/team" className="mono ulink mb-8 w-fit text-ink/70">← Team</Link>
             {d && (
               <p className="eyebrow">
-                <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: d.theme.accent }} />
+                <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
                 {d.number} — {d.name}
               </p>
             )}
             <h1 className="display mt-5 text-[clamp(2.8rem,6.5vw,6rem)] leading-[0.98]">{m.name}</h1>
-            <p className="mt-4 text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold leading-snug tracking-tight text-vermilion">{m.role}</p>
+            <p className="mt-4 text-[clamp(1.4rem,2.6vw,2.1rem)] font-semibold leading-snug tracking-tight text-stone">{m.role}</p>
             <p className="lede mt-8 max-w-xl text-ink/80">{m.bio}</p>
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
               <div className="card p-6">
-                <p className="mono mb-4 flex items-center gap-2 text-vermilion">
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+                <p className="mono mb-4 flex items-center gap-2 text-stone">
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-stone" />
                   Specialisations
                 </p>
                 <ul className="space-y-2 text-ink">
                   {m.specializations.map((s) => (
                     <li key={s} className="flex gap-2.5 leading-relaxed">
-                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                      <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-ink" />
                       {s}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="card p-6">
-                <p className="mono mb-4 flex items-center gap-2 text-vermilion">
-                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-vermilion" />
+                <p className="mono mb-4 flex items-center gap-2 text-stone">
+                  <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                   Skills
                 </p>
                 <ul className="flex flex-wrap gap-2">
                   {m.skills.map((s) => (
                     <li key={s} className="mono inline-flex items-center gap-1.5 border border-ink/15 bg-paper px-3 py-1.5 text-[0.62rem] text-ink">
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0" style={{ background: d ? d.theme.accent : "#F2471B" }} />
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                       {s}
                     </li>
                   ))}
@@ -119,7 +118,7 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
             {m.links.some((l) => l.url) && (
               <div className="mt-8 flex flex-wrap gap-4">
                 {m.links.filter((l) => l.url).map((l) => (
-                  <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="mono ulink text-vermilion">{l.label} ↗</a>
+                  <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="mono ulink text-ink">{l.label} ↗</a>
                 ))}
               </div>
             )}

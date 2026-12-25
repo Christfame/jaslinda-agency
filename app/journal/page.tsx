@@ -32,7 +32,7 @@ export default function JournalPage() {
                 Notes from the studio
               </p>
               <h1 className="display mt-5 text-[clamp(3.4rem,9vw,8rem)] leading-[0.98]">
-                Journal<span aria-hidden className="text-vermilion">.</span>
+                Journal<span aria-hidden className="text-stone">.</span>
               </h1>
             </div>
             <p className="mono max-w-xs text-right leading-relaxed text-stone">
@@ -45,21 +45,21 @@ export default function JournalPage() {
               <Link
                 key={a.slug}
                 href={`/journal/${a.slug}`}
-                className="card group block p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(23,18,14,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="card group block p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:shadow-[0_28px_56px_-24px_rgba(0,0,0,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 data-cursor="Read"
               >
-                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: a.cover.bg }}>
-                  <Motif motif={a.cover.motif} accent={a.cover.accent} fg={a.cover.fg} className="absolute inset-[10%] transition-transform duration-[1.2s] group-hover:scale-110 motion-reduce:transition-none" />
-                  <span className="mono absolute left-4 top-4 bg-chartreuse px-3 py-1.5 text-[0.6rem] text-ink ring-1 ring-ink/15">
+                <div className="relative aspect-[16/10] overflow-hidden" style={{ background: i % 2 ? "#e5e5e5" : "#111111" }}>
+                  <Motif motif={a.cover.motif} accent={i % 2 ? "#111111" : "#a3a3a3"} fg={i % 2 ? "#737373" : "#ffffff"} className="absolute inset-[10%] transition-transform duration-[1.2s] group-hover:scale-110 motion-reduce:transition-none" />
+                  <span className="mono absolute left-4 top-4 bg-paper px-3 py-1.5 text-[0.6rem] text-ink ring-1 ring-ink/15">
                     {i === 0 ? "Featured" : "Editor's pick"}
                   </span>
                 </div>
                 <div className="px-4 pb-4 pt-5">
                   <p className="mono flex items-center gap-2 text-stone">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 ring-1 ring-ink/15" style={{ background: a.cover.accent }} />
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                     {a.category} · {a.readingMinutes} min read
                   </p>
-                  <h2 className="display mt-3 text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.04] text-ink transition-colors group-hover:text-vermilion">{a.title}</h2>
+                  <h2 className="display mt-3 text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.04] text-ink transition-colors group-hover:text-stone">{a.title}</h2>
                   <p className="mt-3 max-w-xl leading-relaxed text-stone">{a.excerpt}</p>
                 </div>
               </Link>
@@ -76,7 +76,7 @@ export default function JournalPage() {
           <h2 className="display mb-4 mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.0]">
             All <span className="accent-word">articles</span>
           </h2>
-          <JournalList articles={articles.map((a) => ({ slug: a.slug, title: a.title, excerpt: a.excerpt, category: a.category, date: a.date, readingMinutes: a.readingMinutes, author: a.author, text: a.html.replace(/<[^>]+>/g, " "), accent: a.cover.accent, bg: a.cover.bg }))} />
+          <JournalList articles={articles.map((a) => ({ slug: a.slug, title: a.title, excerpt: a.excerpt, category: a.category, date: a.date, readingMinutes: a.readingMinutes, author: a.author, text: a.html.replace(/<[^>]+>/g, " "), accent: "#111111", bg: "#f5f5f5" }))} />
         </div>
       </section>
     </>

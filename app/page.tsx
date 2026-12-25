@@ -26,9 +26,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
 
-/** Department spectrum — Jaslinda's colour coding, used as ticks and rules. */
-const SPECTRUM = ["#F2471B", "#FF8A3D", "#F4C06A", "#7CF2C4", "#1F6B4A", "#2F6FED", "#E23B6B", "#9C2B1E"];
-
 export default function Home() {
   const site = getSite();
   const departments = getDepartments();
@@ -60,7 +57,7 @@ export default function Home() {
   };
   const heroServices = Object.keys(chipLabels)
     .filter((slug) => departments.some((d) => d.slug === slug))
-    .map((slug) => ({ label: chipLabels[slug], href: `/services/${slug}`, accent: departments.find((d) => d.slug === slug)!.theme.accent }));
+    .map((slug) => ({ label: chipLabels[slug], href: `/services/${slug}` }));
   const team = getTeam();
   const bySlug = (s: string) => departments.find((d) => d.slug === s)!;
   const [d1, d2, d3] = [bySlug("web-design-technology"), bySlug("creative-design-branding"), bySlug("publishing-writing")];
@@ -107,16 +104,16 @@ export default function Home() {
               {[d1, d2, d3].map((d, i) => (
                 <figure
                   key={d.slug}
-                  className="overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 shadow-[0_30px_60px_-40px_rgba(23,18,14,.45)]"
+                  className="overflow-hidden rounded-[14px] border border-ink/10 bg-paper-2 shadow-[0_30px_60px_-40px_rgba(10,10,10,.45)]"
                 >
-                  <span aria-hidden className="block h-1.5" style={{ background: d.theme.accent }} />
+                  <span aria-hidden className="block h-1 bg-ink" />
                   <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                     <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
                       <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" decoding="async" width={900} height={1100} className="h-full w-full object-cover" />
                     </div>
                   </div>
                   <figcaption className="mono flex items-center gap-2 px-3 py-3 text-ink/70">
-                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: d.theme.accent }} />
+                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-[2px] bg-ink" />
                     {["Developers", "Designers", "Writers"][i]} · {d.shortName}
                   </figcaption>
                 </figure>
@@ -130,7 +127,7 @@ export default function Home() {
                   <li key={l} className="rounded-[14px] border border-ink/10 bg-sand p-5">
                     <span className="display flex items-baseline gap-2 text-4xl leading-none">
                       {n}
-                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: SPECTRUM[i % SPECTRUM.length] }} />
+                      <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-[2px] ${["bg-ink", "bg-ink/60", "bg-ink/35", "bg-ink/20"][i % 4]}`} />
                     </span>
                     <span className="mt-2 block text-sm leading-snug text-ink/60">{l}</span>
                   </li>
@@ -148,7 +145,7 @@ export default function Home() {
                 {categories.map((c, i) => (
                   <span key={c.slug + k} className="display flex items-center pr-8 text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none">
                     {c.label}
-                    <span aria-hidden className="ml-8 inline-block h-3 w-3 shrink-0 rounded-[2px]" style={{ background: SPECTRUM[i % SPECTRUM.length] }} />
+                    <span aria-hidden className="ml-8 inline-block h-3 w-3 shrink-0 rounded-[2px] bg-ink" />
                   </span>
                 ))}
               </span>
@@ -172,12 +169,12 @@ export default function Home() {
             </p>
           </div>
           <DepartmentIndex
-            departments={departments.map((d) => ({ slug: d.slug, number: d.number, name: d.name, shortName: d.shortName, tagline: d.tagline, theme: d.theme, motif: d.motif, count: d.services.length, top: d.services.slice(0, 4).map((s) => s.name) }))}
+            departments={departments.map((d) => ({ slug: d.slug, number: d.number, name: d.name, shortName: d.shortName, tagline: d.tagline, count: d.services.length, top: d.services.slice(0, 4).map((s) => s.name) }))}
           />
         </div>
       </section>
 
-      {/* Featured projects — warm ink */}
+      {/* Featured projects — black */}
       <section className="env-ink ruled relative overflow-hidden section-pad">
         <HorizontalWork
           projects={featured.map((p) => ({
@@ -195,21 +192,20 @@ export default function Home() {
               slug: d.slug,
               shortName: d.shortName,
               label: chipLabels[d.slug] ?? d.shortName,
-              accent: d.theme.accent,
               count: d.services.length,
             }))}
           />
         </div>
       </section>
 
-      {/* AI & innovation — warm ink */}
+      {/* AI & innovation — black */}
       <section className="env-ink ruled relative overflow-hidden section-pad">
         <div className="wrap relative grid grid-cols-12 items-center gap-y-10">
           <div className="relative col-span-12 md:col-span-6">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[14px] border border-paper/10 bg-ink-2 lg:aspect-square">
               <Orb className="absolute inset-0" />
               <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 text-paper/80">
-                <span aria-hidden className="h-2 w-2 rounded-[2px] bg-mint" />
+                <span aria-hidden className="h-2 w-2 rounded-[2px] bg-paper" />
                 Move your pointer — it listens.
               </span>
             </div>
@@ -227,10 +223,10 @@ export default function Home() {
                 <li key={d.k} className="border-b border-paper/15">
                   <Link href={d.href} className="group flex items-center justify-between gap-4 py-4">
                     <span className="flex min-w-0 items-baseline gap-4">
-                      <span className="mono w-28 shrink-0 text-gold">{d.k}</span>
+                      <span className="mono w-28 shrink-0 text-paper/60">{d.k}</span>
                       <span className="text-lg leading-snug">{d.t}</span>
                     </span>
-                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] border border-paper/25 transition-all duration-500 group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-paper motion-reduce:transition-none">→</span>
+                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[8px] border border-paper/25 transition-all duration-500 group-hover:border-paper group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none">→</span>
                   </Link>
                 </li>
               ))}

@@ -29,7 +29,7 @@ export default function HeroSamplesPage() {
         <div className="wrap grid items-end gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="mono flex items-center gap-3 text-paper/75">
-              <span aria-hidden className="h-2 w-2 bg-vermilion" />
+              <span aria-hidden className="h-2 w-2 bg-paper" />
               Homepage hero · three directions
             </p>
             <h1 className="display mt-6 max-w-[12ch] text-[clamp(2.7rem,5.4vw,5rem)] leading-[0.98] tracking-[-0.04em]">
@@ -49,7 +49,7 @@ export default function HeroSamplesPage() {
                 <li key={letter}>
                   <Link href={href} className="group flex items-baseline justify-between gap-6 py-4">
                     <span className="flex items-baseline gap-4">
-                      <span className="mono text-vermilion">Sample {letter}</span>
+                      <span className="mono text-paper/60">Sample {letter}</span>
                       <span className="font-semibold">{name}</span>
                     </span>
                     <span aria-hidden className="transition-transform duration-500 group-hover:translate-y-1">↓</span>
@@ -71,7 +71,7 @@ export default function HeroSamplesPage() {
       <section className="env-paper pb-32 pt-16 md:pt-20" aria-labelledby="choose-hero">
         <div className="wrap grid items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="mono text-vermilion">Your choice</p>
+            <p className="mono text-stone">Your choice</p>
             <h2 id="choose-hero" className="display mt-5 max-w-[14ch] text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1.02]">
               Which one feels like <span className="accent-word font-normal">Jaslinda?</span>
             </h2>

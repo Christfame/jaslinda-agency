@@ -1,22 +1,22 @@
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
 
-/** Department needs, each carrying its spectrum colour as a chip tick. */
+/** Department needs, offered as black-and-white outline chips. */
 const NEEDS = [
-  ["Websites", "#F2471B"],
-  ["AI agents & automation", "#7CF2C4"],
-  ["Video", "#FF8A3D"],
-  ["Branding", "#E23B6B"],
-  ["Social & marketing", "#F4C06A"],
-  ["E-commerce", "#1F6B4A"],
-  ["Publishing & editing", "#9C2B1E"],
-  ["SEO & strategy", "#2F6FED"],
-  ["Virtual assistance", "#FF8A3D"],
-  ["Travel & hospitality", "#7CF2C4"],
+  "Websites",
+  "AI agents & automation",
+  "Video",
+  "Branding",
+  "Social & marketing",
+  "E-commerce",
+  "Publishing & editing",
+  "SEO & strategy",
+  "Virtual assistance",
+  "Travel & hospitality",
 ] as const;
 
-/** Spectrum columns — the studio's colour coding as a quiet backdrop motif. */
-const COLUMNS = ["#F2471B", "#FF8A3D", "#F4C06A", "#7CF2C4", "#1F6B4A", "#2F6FED", "#E23B6B", "#9C2B1E"];
+/** Quiet grey columns as a backdrop motif on the black card. */
+const COLUMNS = [5, 9, 7, 12, 8, 13, 6, 10] as const;
 
 const TRUST = [
   "Real client work shown first",
@@ -31,10 +31,10 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
     <section className="surface-paper section-pad-sm relative overflow-hidden">
       <div className="wrap relative">
         <div className="card-ink relative overflow-hidden rounded-[14px]">
-          <span aria-hidden className="spectrum-bar block h-2 w-full" />
+          <span aria-hidden className="block h-1.5 w-full bg-paper" />
           <div aria-hidden className="pointer-events-none absolute bottom-0 right-10 hidden items-end gap-2.5 lg:flex">
-            {COLUMNS.map((c, i) => (
-              <span key={c + i} className="w-5 rounded-t-[4px] opacity-90" style={{ background: c, height: `${5 + ((i * 37) % 9)}rem` }} />
+            {COLUMNS.map((h, i) => (
+              <span key={i} className="w-5 rounded-t-[4px] bg-paper/10" style={{ height: `${h}rem` }} />
             ))}
           </div>
           <div className="relative max-w-3xl p-7 md:p-12 lg:max-w-[42rem]">
@@ -48,12 +48,11 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
               <div className="mt-8">
                 <p className="mono mb-4 text-paper/60">What do you need?</p>
                 <ul className="flex max-w-2xl flex-wrap gap-2.5">
-                  {NEEDS.map(([label, tick]) => (
+                  {NEEDS.map((label) => (
                     <li key={label}>
                       <Link
                         href={`/contact?service=${encodeURIComponent(`${label} (general)`)}`}
-                        className="chip border-paper/25 bg-ink-2 text-paper hover:border-vermilion"
-                        style={{ ["--chip" as string]: tick }}
+                        className="chip border-paper/30 bg-ink-2 text-paper hover:border-paper hover:bg-paper hover:text-ink"
                       >
                         <span aria-hidden className="chip-dot h-2 w-2 rounded-[2px]" />
                         {label}
@@ -65,9 +64,9 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
             )}
 
             <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-sm text-paper/70">
-              {TRUST.map((t, i) => (
+              {TRUST.map((t) => (
                 <li key={t} className="flex items-center gap-2.5">
-                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px]" style={{ background: COLUMNS[i * 3] }} />
+                  <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-paper" />
                   {t}
                 </li>
               ))}
@@ -84,7 +83,7 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
                 <Link
                   href={href}
                   aria-label={`${button} — go to the contact page`}
-                  className="group grid h-14 w-14 place-items-center rounded-[10px] border border-paper/25 bg-vermilion text-xl text-paper shadow-[0_16px_32px_-18px_rgba(23,18,14,.5)] transition-colors duration-300 hover:bg-paper-2 hover:text-ink"
+                  className="group grid h-14 w-14 place-items-center rounded-[10px] border border-paper bg-paper text-xl text-ink shadow-[0_16px_32px_-18px_rgba(0,0,0,.5)] transition-colors duration-300 hover:bg-ink-2 hover:text-paper motion-reduce:transition-none"
                 >
                   <span aria-hidden className="transition-transform duration-500 group-hover:rotate-45">↗</span>
                 </Link>

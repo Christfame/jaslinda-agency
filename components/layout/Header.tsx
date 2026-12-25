@@ -9,10 +9,7 @@ import Magnetic from "@/components/motion/Magnetic";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { registerGsap, prefersReducedMotion } from "@/lib/motion";
 
-type DeptLink = { slug: string; number: string; shortName: string; accent: string };
-
-/* One spectrum square per main link, in department-spectrum order. */
-const NAV_SQUARES = ["#F2471B", "#FF8A3D", "#E9A93D", "#B7D92E", "#7CF2C4", "#2F6FED", "#E23B6B", "#9C2B1E"];
+type DeptLink = { slug: string; number: string; shortName: string };
 
 export default function Header({ departments, socials, email }: { departments: DeptLink[]; socials: { label: string; url: string }[]; email: string }) {
   const [open, setOpen] = useState(false);
@@ -65,7 +62,7 @@ export default function Header({ departments, socials, email }: { departments: D
       <header
         className={`fixed inset-x-0 top-0 z-[80] border-b border-ink/10 bg-paper/85 backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <div aria-hidden className="spectrum-bar absolute inset-x-0 top-0 h-[3px]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-ink" />
         <div className="wrap flex h-[var(--header-h)] items-center justify-between text-ink">
           <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-[10px] py-2 pr-2"><Logo /></Link>
           <div className="flex items-center gap-3">
@@ -81,7 +78,7 @@ export default function Header({ departments, socials, email }: { departments: D
                 aria-expanded={open}
                 aria-controls="site-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="group grid h-12 w-12 place-items-center rounded-[10px] border border-ink/25 bg-paper-2/80 text-ink shadow-[0_10px_24px_-14px_rgba(23,18,14,.45)] backdrop-blur-md transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
+                className="group grid h-12 w-12 place-items-center rounded-[10px] border border-ink/25 bg-paper-2/80 text-ink shadow-[0_10px_24px_-14px_rgba(10,10,10,.45)] backdrop-blur-md transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <span className="relative block h-3 w-5" aria-hidden>
                   <span className={`absolute left-0 h-[2px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 rotate-45" : "top-0.5"}`} />
@@ -118,12 +115,12 @@ export default function Header({ departments, socials, email }: { departments: D
                         aria-current={active ? "page" : undefined}
                         className={`group flex items-center gap-4 py-2 transition-opacity duration-500 ${hovered !== null && hovered !== i ? "opacity-55" : ""}`}
                       >
-                        <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125" style={{ background: NAV_SQUARES[i % NAV_SQUARES.length] }} />
-                        <span className={`display text-[clamp(1.85rem,3.8vw,3rem)] leading-[1.02] transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-3 group-hover:text-gold group-focus-visible:text-gold ${active ? "text-gold" : "text-paper"}`}>
+                        <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125 ${active ? "bg-paper" : "bg-paper/35"}`} />
+                        <span className={`display text-[clamp(1.85rem,3.8vw,3rem)] leading-[1.02] transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-3 group-hover:text-paper group-focus-visible:text-paper ${active ? "text-paper underline decoration-2 underline-offset-8" : "text-paper/85"}`}>
                           {item.label}
                         </span>
                         {active && (
-                          <span className="mono ml-auto shrink-0 rounded-[6px] border border-gold/50 px-2 py-1 text-gold">
+                          <span className="mono ml-auto shrink-0 rounded-[6px] border border-paper/50 px-2 py-1 text-paper">
                             Current
                           </span>
                         )}
@@ -145,7 +142,7 @@ export default function Header({ departments, socials, email }: { departments: D
                 {departments.map((d) => (
                   <li key={d.slug}>
                     <Link href={`/services/${d.slug}`} className="group inline-flex items-center gap-2 text-paper">
-                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] transition-transform duration-300 group-hover:scale-125" style={{ background: d.accent }} />
+                      <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-paper/40 transition-all duration-300 group-hover:scale-125 group-hover:bg-paper" />
                       <span className="mono text-paper/45">{d.number}</span>
                       <span className="ulink">{d.shortName}</span>
                     </Link>
@@ -153,7 +150,7 @@ export default function Header({ departments, socials, email }: { departments: D
                 ))}
               </ul>
             </div>
-            <div data-mf className="mt-auto flex flex-col gap-3 rounded-[14px] bg-paper p-6 text-sm text-ink">
+            <div data-mf className="env-paper mt-auto flex flex-col gap-3 rounded-[14px] p-6 text-sm">
               <p className="eyebrow">Start a project</p>
               <p className="display text-2xl leading-tight">Tell us what you are building.</p>
               {email && <a href={`mailto:${email}`} className="ulink w-fit break-all text-base font-medium text-ink">{email}</a>}

@@ -348,14 +348,14 @@ export default function VoiceGuide() {
 
       {/* Panel */}
       <div role="dialog" aria-label="Jas, the AI assistant" aria-hidden={!open} data-no-translate
-        className={`fixed bottom-4 right-4 z-[80] flex max-h-[min(680px,calc(100svh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[14px] border border-paper/10 border-t-4 border-t-vermilion bg-[#17120E]/97 text-paper shadow-[0_40px_100px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
+        className={`fixed bottom-4 right-4 z-[80] flex max-h-[min(680px,calc(100svh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[14px] border border-paper/15 border-t-4 border-t-paper bg-[#0A0A0A]/97 text-paper shadow-[0_40px_100px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
         <div className="relative flex items-center gap-3 overflow-hidden px-5 pb-3 pt-5">
-          <div aria-hidden className="pointer-events-none absolute -left-10 -top-16 h-48 w-48 rounded-full bg-[#F2471B]/20 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -left-10 -top-16 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
           <Avatar size={84} level={level} speaking={speaking || listening} />
           <div className="relative min-w-0 flex-1">
             <p className="text-lg font-semibold leading-tight">Jas</p>
-            <p className="mono text-[0.58rem] text-[#E9A93D]">{listening ? "Listening…" : thinking ? "Thinking…" : speaking ? "Speaking…" : AI ? "AI assistant · any language" : "AI guide · Jaslinda Agency"}</p>
-            <button type="button" onClick={() => setShowLangs((s) => !s)} className="mono mt-1.5 rounded-[7px] border border-paper/15 px-2.5 py-1 text-[0.55rem] hover:border-[#E9A93D]" aria-expanded={showLangs}>🌐 {langLabel(lang)} ▾</button>
+            <p className="mono text-[0.58rem] text-paper/70">{listening ? "Listening…" : thinking ? "Thinking…" : speaking ? "Speaking…" : AI ? "AI assistant · any language" : "AI guide · Jaslinda Agency"}</p>
+            <button type="button" onClick={() => setShowLangs((s) => !s)} className="mono mt-1.5 rounded-[7px] border border-paper/15 px-2.5 py-1 text-[0.55rem] hover:border-paper" aria-expanded={showLangs}>🌐 {langLabel(lang)} ▾</button>
           </div>
           <div className="relative flex flex-col gap-1.5">
             <button type="button" onClick={close} className="grid h-8 w-8 place-items-center rounded-[8px] border border-paper/15" aria-label="Close Jas">✕</button>
@@ -369,7 +369,7 @@ export default function VoiceGuide() {
           <div className="mx-4 mb-2 max-h-48 overflow-y-auto rounded-[10px] border border-paper/10 bg-white/[.04] p-2">
             <p className="px-2 pb-1.5 text-[0.65rem] text-paper/55">Language I listen and reply in. The page is translated too.</p>
             <div className="flex flex-wrap gap-1">
-              {LANGS.map((l) => <button key={l.code} type="button" onClick={() => chooseLang(l.code)} className={`rounded-[7px] px-2.5 py-1 text-[0.72rem] ${l.code === lang ? "bg-vermilion text-paper" : "border border-white/15 hover:border-[#E9A93D]"}`}>{l.label}</button>)}
+              {LANGS.map((l) => <button key={l.code} type="button" onClick={() => chooseLang(l.code)} className={`rounded-[7px] px-2.5 py-1 text-[0.72rem] ${l.code === lang ? "bg-paper font-semibold text-ink" : "border border-white/15 hover:border-paper"}`}>{l.label}</button>)}
             </div>
           </div>
         )}
@@ -378,12 +378,12 @@ export default function VoiceGuide() {
           {msgs.map((m, i) => (
             m.who === "note"
               ? <p key={i} className="self-center rounded-xl bg-white/[.04] px-3 py-1.5 text-center text-[0.7rem] leading-snug text-paper/60">{m.text}</p>
-              : <p key={i} className={`max-w-[88%] whitespace-pre-line rounded-[10px] px-3.5 py-2.5 text-[0.9rem] leading-snug ${m.who === "jas" ? "self-start rounded-tl-[3px] bg-white/[.08]" : "self-end rounded-tr-[3px] bg-vermilion text-paper"}`}>{m.text}</p>
+              : <p key={i} className={`max-w-[88%] whitespace-pre-line rounded-[10px] px-3.5 py-2.5 text-[0.9rem] leading-snug ${m.who === "jas" ? "self-start rounded-tl-[3px] bg-white/[.08]" : "self-end rounded-tr-[3px] bg-paper font-medium text-ink"}`}>{m.text}</p>
           ))}
-          {interim && <p className="max-w-[88%] self-end rounded-2xl rounded-tr-[3px] border border-dashed border-[#E9A93D]/60 px-3.5 py-2.5 text-[0.9rem] italic text-paper/80">{interim}</p>}
+          {interim && <p className="max-w-[88%] self-end rounded-2xl rounded-tr-[3px] border border-dashed border-paper/50 px-3.5 py-2.5 text-[0.9rem] italic text-paper/80">{interim}</p>}
           {thinking && <p className="self-start rounded-2xl rounded-tl-[3px] bg-white/[.08] px-4 py-2.5 tracking-[.3em] text-paper/60"><span className="animate-pulse">•••</span></p>}
           {blocked && voiceOn && (
-            <button type="button" onClick={() => { setBlocked(false); void say(msgs[0]?.text ?? HELLO, "en-US", AI ? "hello-ai" : "hello"); }} className="self-start rounded-[8px] border border-[#E9A93D]/60 px-3 py-1.5 text-xs text-[#E9A93D]">🔊 Tap to hear Jas</button>
+            <button type="button" onClick={() => { setBlocked(false); void say(msgs[0]?.text ?? HELLO, "en-US", AI ? "hello-ai" : "hello"); }} className="self-start rounded-[8px] border border-paper/50 px-3 py-1.5 text-xs text-paper">🔊 Tap to hear Jas</button>
           )}
         </div>
 
@@ -392,23 +392,23 @@ export default function VoiceGuide() {
             <div className="mb-3 flex flex-wrap gap-1.5">
               {chips.map((c) => (
                 <button key={c} type="button" onClick={() => tap(c)} disabled={thinking}
-                  className={`rounded-[8px] border px-3 py-1.5 text-left text-[0.78rem] transition-colors hover:border-[#E9A93D] hover:text-[#E9A93D] disabled:opacity-40 ${/quote|start a project/i.test(c) ? "border-vermilion bg-vermilion text-paper hover:bg-transparent" : "border-white/20"}`}>{c}</button>
+                  className={`rounded-[8px] border px-3 py-1.5 text-left text-[0.78rem] transition-colors hover:border-paper hover:text-paper disabled:opacity-40 ${/quote|start a project/i.test(c) ? "border-paper bg-paper font-semibold text-ink hover:bg-transparent hover:text-paper" : "border-white/20"}`}>{c}</button>
               ))}
             </div>
           )}
           <form onSubmit={(e) => { e.preventDefault(); const t = text.trim(); if (!t || thinking) return; setText(""); void send(t); }} className="flex gap-2">
             <input value={text} onChange={(e) => setText(e.target.value)} placeholder={AI ? "Type in any language…" : "Tell Jas what you need…"} aria-label="Message Jas"
-              className="min-w-0 flex-1 rounded-[9px] border border-paper/15 bg-white/5 px-4 py-2.5 text-sm text-paper placeholder:text-paper/40 focus:border-[#E9A93D] focus:outline-none" />
+              className="min-w-0 flex-1 rounded-[9px] border border-paper/15 bg-white/5 px-4 py-2.5 text-sm text-paper placeholder:text-paper/40 focus:border-paper focus:outline-none" />
             {micOK && (
               <button type="button" onClick={listen} aria-label={listening ? "Stop listening" : `Speak to Jas (${langLabel(lang)})`} title={`Speak (${langLabel(lang)})`}
-                className={`grid h-10 w-10 shrink-0 place-items-center rounded-[9px] ${listening ? "animate-pulse bg-vermilion" : "border border-white/20"}`}>
+                className={`grid h-10 w-10 shrink-0 place-items-center rounded-[9px] ${listening ? "animate-pulse bg-paper text-ink" : "border border-white/20"}`}>
                 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5" /><path d="M3 7.5a5 5 0 0010 0M8 12.5v2.5" /></svg>
               </button>
             )}
-            <button type="submit" disabled={thinking} className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] bg-[#E9A93D] font-bold text-ink disabled:opacity-40" aria-label="Send">↑</button>
+            <button type="submit" disabled={thinking} className="grid h-10 w-10 shrink-0 place-items-center rounded-[9px] bg-paper font-bold text-ink disabled:opacity-40" aria-label="Send">↑</button>
           </form>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.62rem] text-paper/45">
-            {micOK && AI && <label className="flex cursor-pointer items-center gap-1.5"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} className="accent-[#E9A93D]" /> Hands-free conversation</label>}
+            {micOK && AI && <label className="flex cursor-pointer items-center gap-1.5"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} className="accent-white" /> Hands-free conversation</label>}
             <button type="button" onClick={reset} className="underline">New conversation</button>
           </div>
           <p className="mt-1.5 text-[0.6rem] leading-snug text-paper/40">
@@ -432,15 +432,15 @@ function Avatar({ size, level, speaking }: { size: number; level: number; speaki
   const mouth = 1.2 + level * 7;
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} aria-hidden>
-      <span className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg,#E9A93D,#E23B6B,#F2471B,#E9A93D,#E9A93D)", animation: `jasSpin ${speaking ? 2.2 : 6}s linear infinite`, filter: `blur(${speaking ? 6 : 3}px)`, opacity: speaking ? 0.95 : 0.7, transform: `scale(${1 + level * 0.08})` }} />
-      <span className="absolute rounded-full" style={{ inset: size * 0.06, background: "conic-gradient(from 90deg,#E9A93D,#E23B6B,#F2471B,#E9A93D,#E9A93D)", animation: `jasSpin ${speaking ? 3 : 9}s linear infinite reverse` }} />
-      <svg viewBox="0 0 120 120" className="relative rounded-full" style={{ width: size * 0.84, height: size * 0.84, background: "radial-gradient(circle at 50% 35%,#2A2018,#17120E)" }}>
+      <span className="absolute inset-0 rounded-full" style={{ background: "conic-gradient(from 0deg,#FFFFFF,#737373,#262626,#FFFFFF,#FFFFFF)", animation: `jasSpin ${speaking ? 2.2 : 6}s linear infinite`, filter: `blur(${speaking ? 6 : 3}px)`, opacity: speaking ? 0.95 : 0.7, transform: `scale(${1 + level * 0.08})` }} />
+      <span className="absolute rounded-full" style={{ inset: size * 0.06, background: "conic-gradient(from 90deg,#FFFFFF,#737373,#262626,#FFFFFF,#FFFFFF)", animation: `jasSpin ${speaking ? 3 : 9}s linear infinite reverse` }} />
+      <svg viewBox="0 0 120 120" className="relative rounded-full" style={{ width: size * 0.84, height: size * 0.84, background: "radial-gradient(circle at 50% 35%,#262626,#0A0A0A)" }}>
         <defs>
           <linearGradient id="jasSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B9775A" /><stop offset="1" stopColor="#9A5E45" /></linearGradient>
           <clipPath id="jasClip"><circle cx="60" cy="60" r="60" /></clipPath>
         </defs>
         <g clipPath="url(#jasClip)">
-          <path d="M18 120c4-24 20-34 42-34s38 10 42 34z" fill="#F2471B" />
+          <path d="M18 120c4-24 20-34 42-34s38 10 42 34z" fill="#171717" />
           <path d="M48 86h24l-2 10c-3 3-17 3-20 0z" fill="#8E553E" />
           <path d="M30 62c-4-30 10-46 30-46s35 14 31 44c-2 12-1 22 4 30-12 2-20-4-22-10H46c-2 6-10 12-22 10 5-8 7-18 6-28z" fill="#2A1A14" />
           <ellipse cx="60" cy="58" rx="21" ry="25" fill="url(#jasSkin)" />

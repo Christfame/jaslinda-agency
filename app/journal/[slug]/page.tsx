@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <Breadcrumbs crumbs={[{ name: "Journal", path: "/journal" }, { name: a.title, path: `/journal/${a.slug}` }]} className="mb-8" />
           <Link href="/journal" className="mono ulink text-ink/70">← Journal</Link>
           <p className="eyebrow mt-10">
-            <span aria-hidden className="h-2 w-2 shrink-0" style={{ background: a.cover.accent }} />
+            <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
             {a.category}
           </p>
           <h1 className="display mt-5 max-w-5xl text-[clamp(2.6rem,6.4vw,6.2rem)] leading-[1.0]">{a.title}</h1>
@@ -67,26 +67,26 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <time dateTime={a.date} className="mono border border-ink/15 bg-paper-2 px-3.5 py-2 text-stone">
               {new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             </time>
-            <span className="mono inline-flex items-center gap-1.5 bg-chartreuse px-3.5 py-2 text-ink ring-1 ring-ink/15">
-              <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
+            <span className="mono inline-flex items-center gap-1.5 bg-ink px-3.5 py-2 text-paper">
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-paper" />
               {a.readingMinutes} min read
             </span>
           </div>
         </div>
       </header>
 
-      {/* Body — paper-2 band, paper author card, vermilion prose accents */}
+      {/* Body — light grey band, white author card, monochrome prose */}
       <div className="bg-paper-2 py-[10vh] text-ink">
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10">
           <aside className="col-span-12 md:col-span-3">
             <div className="bg-paper p-6 md:sticky md:top-28">
-              <p className="mono flex items-center gap-2 text-vermilion">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+              <p className="mono flex items-center gap-2 text-stone">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-ink" />
                 Written by
               </p>
               <p className="display mt-3 text-2xl leading-tight">{a.author}</p>
               <p className="mt-6 text-sm leading-relaxed text-stone">Have a question about this topic?</p>
-              <Link href="/contact" className="ulink mt-1.5 inline-block text-sm font-semibold text-vermilion">Ask the team →</Link>
+              <Link href="/contact" className="ulink mt-1.5 inline-block text-sm font-semibold text-ink">Ask the team →</Link>
             </div>
           </aside>
           <div className="prose-j col-span-12 max-w-[68ch] text-ink/90 md:col-span-8" dangerouslySetInnerHTML={{ __html: a.html }} />
@@ -103,22 +103,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             Related <span className="accent-word">articles</span>
           </h2>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {related.map((r) => (
+            {related.map((r, i) => (
               <li key={r.slug}>
                 <Link
                   href={`/journal/${r.slug}`}
-                  className="group block h-full border border-paper/10 bg-ink-2 p-2 transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-chartreuse/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group block h-full border border-paper/10 bg-ink-2 p-2 transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 hover:border-paper/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                   data-cursor="Read"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden" style={{ background: r.cover.bg }}>
-                    <Motif motif={r.cover.motif} accent={r.cover.accent} fg={r.cover.fg} className="absolute inset-[12%] transition-transform duration-700 group-hover:scale-110 motion-reduce:transition-none" />
+                  <div className="relative aspect-[4/3] overflow-hidden" style={{ background: i % 2 ? "#d4d4d4" : "#f5f5f5" }}>
+                    <Motif motif={r.cover.motif} accent={i % 2 ? "#404040" : "#111111"} fg="#737373" className="absolute inset-[12%] transition-transform duration-700 group-hover:scale-110 motion-reduce:transition-none" />
                   </div>
                   <div className="px-4 pb-4 pt-5">
                     <p className="mono flex items-center gap-2 text-paper/65">
-                      <span aria-hidden className="h-1.5 w-1.5 shrink-0" style={{ background: r.cover.accent }} />
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-paper" />
                       {r.category} · {r.readingMinutes} min
                     </p>
-                    <p className="display mt-3 text-[1.7rem] leading-[1.08] transition-colors group-hover:text-chartreuse">{r.title}</p>
+                    <p className="display mt-3 text-[1.7rem] leading-[1.08] transition-colors group-hover:text-paper/70">{r.title}</p>
                   </div>
                 </Link>
               </li>

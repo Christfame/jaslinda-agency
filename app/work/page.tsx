@@ -31,14 +31,14 @@ export default function WorkPage() {
               Portfolio
             </p>
             <h1 className="display mt-6 text-[clamp(3.4rem,9vw,8rem)] leading-[0.98]">
-              Our <span className="accent-word">work</span><span aria-hidden className="text-vermilion">.</span>
+              Our <span className="accent-word">work</span><span aria-hidden className="text-stone">.</span>
             </h1>
             <p className="lede mt-7 max-w-2xl text-ink/75">Real client work first — then the concepts.</p>
-            <div aria-hidden className="spectrum-bar mt-10 max-w-xl" />
+            <div aria-hidden className="mt-10 h-[3px] max-w-xl bg-ink" />
           </div>
           <div className="card col-span-12 p-6 text-sm leading-relaxed text-ink/80 md:col-span-4">
-            <p className="mono mb-3 flex items-center gap-2 text-vermilion">
-              <span aria-hidden className="h-2 w-2 shrink-0 bg-chartreuse ring-1 ring-ink/20" />
+            <p className="mono mb-3 flex items-center gap-2 text-stone">
+              <span aria-hidden className="h-2 w-2 shrink-0 bg-ink" />
               A note on honesty
             </p>
             {clientCount

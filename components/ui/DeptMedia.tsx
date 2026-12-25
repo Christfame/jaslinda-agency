@@ -102,7 +102,7 @@ function DeptVideo({ slug, poster, className }: { slug: string; poster: string; 
     <div
       ref={wrapEl}
       aria-hidden
-      className={`${positioned ? "" : "relative"} overflow-hidden bg-ink ${className}`}
+      className={`${positioned ? "" : "relative"} overflow-hidden bg-black ${className}`}
     >
       {posterOk && (
         <img
