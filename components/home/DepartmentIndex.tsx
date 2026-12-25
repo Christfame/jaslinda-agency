@@ -10,21 +10,21 @@ type D = Pick<Department, "slug" | "number" | "name" | "shortName" | "tagline" |
  */
 export default function DepartmentIndex({ departments }: { departments: D[] }) {
   return (
-    <ul className="grid gap-5 md:grid-cols-2 lg:gap-6 lg:pb-12" data-stagger>
+    <ul className="grid items-start gap-5 md:grid-cols-2 lg:gap-x-6 lg:gap-y-10 lg:pb-6" data-stagger>
       {departments.map((dep, i) => {
         const navy = i % 5 === 4;
         return (
-          <li key={dep.slug} className={i % 2 === 1 ? "lg:translate-y-12" : ""}>
+          <li key={dep.slug} className={i % 2 === 1 ? "lg:translate-y-6" : ""}>
             <article
-              className={`flex h-full flex-col rounded-[24px] border p-6 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[var(--dept)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8 ${
+              className={`flex flex-col rounded-[24px] border p-6 transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 hover:border-[var(--dept)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                 navy
                   ? "blueprint border-mist/10 bg-navy text-mist shadow-[0_30px_60px_-32px_rgba(10,28,56,.6)]"
                   : "border-navy/10 bg-white text-navy shadow-[0_24px_48px_-32px_rgba(10,28,56,.35)] hover:shadow-[0_36px_64px_-36px_rgba(10,28,56,.45)]"
-              }`}
+              } sm:p-7`}
               style={{ ["--dept" as string]: dep.theme.accent }}
             >
-              <div className="flex items-center justify-between gap-4">
-                <p className={`mono flex items-center gap-2.5 ${navy ? "text-mist/70" : "text-navy/60"}`}>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <p className={`mono flex min-w-0 items-center gap-2.5 leading-relaxed ${navy ? "text-mist/70" : "text-navy/60"}`}>
                   <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: dep.theme.accent, boxShadow: `0 0 0 4px ${dep.theme.accent}26` }} />
                   {dep.number} · {dep.name}
                 </p>
@@ -33,10 +33,10 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
                 </span>
               </div>
 
-              <h3 className="display-serif mt-6 text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.02]">{dep.shortName}</h3>
-              <p className={`mt-3 max-w-md leading-relaxed ${navy ? "text-mist/75" : "text-navy/65"}`}>{dep.tagline}</p>
+              <h3 className="display-serif mt-5 text-[clamp(1.8rem,2.6vw,2.35rem)] leading-[1.02]">{dep.shortName}</h3>
+              <p className={`mt-2 max-w-md leading-relaxed ${navy ? "text-mist/75" : "text-navy/65"}`}>{dep.tagline}</p>
 
-              <ul className={`mt-6 grid gap-x-6 gap-y-2.5 border-t pt-6 text-[15px] sm:grid-cols-2 ${navy ? "border-mist/15" : "border-navy/10"}`}>
+              <ul className={`mt-5 grid gap-x-6 gap-y-2 border-t pt-5 text-[15px] sm:grid-cols-2 ${navy ? "border-mist/15" : "border-navy/10"}`}>
                 {dep.top.map((s) => (
                   <li key={s} className="flex items-start gap-2.5">
                     <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${navy ? "bg-white/10 text-lime" : "bg-mist text-blue"}`}>
@@ -49,7 +49,7 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
                 ))}
               </ul>
 
-              <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/services/${dep.slug}`}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-300 motion-reduce:transition-none ${

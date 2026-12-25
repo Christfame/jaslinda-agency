@@ -26,6 +26,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : {};
 }
 
+/* Legacy project accents remapped onto the current palette (dot use only). */
+const accentOf = (a: string) =>
+  a.toUpperCase() === "#F2471B" ? "#2451E6" : a.toUpperCase() === "#C6F432" ? "#C8E64A" : a;
+
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getProject((await params).slug);
   if (!p) notFound();
@@ -59,130 +63,244 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ...(p.url ? { sameAs: [p.url] } : {}),
         },
       ]} />
-      <header className="pb-[6vh] pt-[calc(var(--header-h)+10vh)]" style={{ background: a.bg, color: a.fg }}>
-        <div className="wrap">
-          <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }, { name: p.title, path: `/work/${p.slug}` }]} className="mb-6" />
-          <div className="mb-10 flex flex-wrap items-center gap-3">
-            <Link href="/work" className="mono ulink opacity-70">← All work</Link>
+
+      {/* Header — mist; the project's own colours survive only as a dot */}
+      <header className="blueprint-light relative overflow-hidden pb-[7vh] pt-[calc(var(--header-h)+10vh)]">
+        <div aria-hidden className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-lime/25 blur-3xl" />
+        <div className="wrap relative">
+          <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }, { name: p.title, path: `/work/${p.slug}` }]} className="mb-8" />
+          <div className="mb-9 flex flex-wrap items-center gap-3">
+            <Link href="/work" className="mono ulink text-navy/70">← All work</Link>
             <TypeBadge type={p.type} />
-            {p.categories.map((c) => <span key={c} className="mono opacity-60">{categories.find((x) => x.slug === c)?.label}</span>)}
+            {p.categories.map((c) => (
+              <span key={c} className="mono inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[0.6rem] text-slate">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full ring-1 ring-navy/15" style={{ background: accentOf(a.accent) }} />
+                {categories.find((x) => x.slug === c)?.label}
+              </span>
+            ))}
           </div>
-          <h1 data-split="load" className="display fs-xxl">{p.title}</h1>
-          <p data-split="load" data-delay="0.3" className="serif-i fs-m mt-4 opacity-85">{p.subtitle}</p>
+          <h1 className="display-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.98]">{p.title}</h1>
+          <p className="serif-i mt-5 max-w-3xl text-[clamp(1.4rem,2.6vw,2.2rem)] leading-snug text-navy/80">{p.subtitle}</p>
           {p.url && (
-            <div className="mt-8">
-              <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid inline-flex">{liveLinkLabel(p.url)} <span className="arrow">↗</span></a>
-              <p className="mono mt-3 text-xs opacity-70">{displayHost(p.url)}</p>
-              {liveLinkNote(p.url) && <p className="mt-2 max-w-xl text-sm opacity-75">{liveLinkNote(p.url)}</p>}
+            <div className="mt-9">
+              <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid inline-flex">
+                <span aria-hidden className="btn-dot" />
+                {liveLinkLabel(p.url)} <span className="arrow">↗</span>
+              </a>
+              <p className="mono mt-4 text-slate">{displayHost(p.url)}</p>
+              {liveLinkNote(p.url) && <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate">{liveLinkNote(p.url)}</p>}
             </div>
           )}
         </div>
       </header>
 
-      <div style={{ background: a.bg }}>
-        <div className="wrap pb-[6vh]">
-          <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[16/9]">
-            <ProjectMedia p={p} alt={`${p.title} — ${p.subtitle}`} top />
-          </div>
+      {/* Hero media — white frame on mist, no text over the imagery */}
+      <div className="bg-mist">
+        <div className="wrap pb-[8vh]">
+          <figure className="card m-0 p-2">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-navy md:aspect-[16/9]">
+              <ProjectMedia p={p} alt={`${p.title} — ${p.subtitle}`} top />
+            </div>
+            <figcaption className="mono flex flex-wrap items-center gap-2 px-3 py-3 text-slate">
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full ring-1 ring-navy/15" style={{ background: accentOf(a.accent) }} />
+              {p.title} · {typeLabelMap[p.type]}{p.type === "client" ? "" : " · not client work"}
+            </figcaption>
+          </figure>
         </div>
       </div>
 
-      <section className="env-paper py-[10vh]" style={{ ["--accent" as string]: a.accent }}>
+      {/* Meta + summary + objective — white band */}
+      <section className="bg-white py-[10vh] text-navy">
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12">
-          <dl className="col-span-12 grid grid-cols-2 gap-6 text-sm md:col-span-4 md:grid-cols-1">
-            <div><dt className="mono mb-2 opacity-50">Type</dt><dd>{p.type === "client" ? "Client project" : p.type === "concept" ? "Concept project — not client work" : p.type === "demonstration" ? "Demonstration — not client work" : "Sample work — not client work"}</dd></div>
-            <div><dt className="mono mb-2 opacity-50">Departments</dt><dd className="flex flex-col">{p.departments.map((d) => { const x = depts.find((y) => y.slug === d); return x && <Link key={d} href={`/services/${d}`} className="ulink w-fit">{x.name}</Link>; })}</dd></div>
-            <div><dt className="mono mb-2 opacity-50">Services</dt><dd className="flex flex-col">{svc.map((s) => <Link key={s.href} href={s.href} className="ulink w-fit">{s.name}</Link>)}</dd></div>
-            <div><dt className="mono mb-2 opacity-50">Tools & platforms</dt><dd>{p.tools.join(", ")}</dd></div>
+          <dl className="col-span-12 grid grid-cols-2 gap-5 text-sm md:col-span-4 md:grid-cols-1">
+            <div className="rounded-[20px] bg-mist p-5">
+              <dt className="mono mb-2 text-blue">Type</dt>
+              <dd className="leading-relaxed">{p.type === "client" ? "Client project" : p.type === "concept" ? "Concept project — not client work" : p.type === "demonstration" ? "Demonstration — not client work" : "Sample work — not client work"}</dd>
+            </div>
+            <div className="rounded-[20px] bg-mist p-5">
+              <dt className="mono mb-2 text-blue">Departments</dt>
+              <dd className="flex flex-col gap-1">
+                {p.departments.map((d) => {
+                  const x = depts.find((y) => y.slug === d);
+                  return x && (
+                    <Link key={d} href={`/services/${d}`} className="ulink w-fit">
+                      <span className="mono mr-2 text-blue">{x.number}</span>
+                      {x.name}
+                    </Link>
+                  );
+                })}
+              </dd>
+            </div>
+            <div className="rounded-[20px] bg-mist p-5">
+              <dt className="mono mb-2 text-blue">Services</dt>
+              <dd className="flex flex-col gap-1">{svc.map((s) => <Link key={s.href} href={s.href} className="ulink w-fit">{s.name}</Link>)}</dd>
+            </div>
+            <div className="rounded-[20px] bg-mist p-5">
+              <dt className="mono mb-2 text-blue">Tools &amp; platforms</dt>
+              <dd className="leading-relaxed">{p.tools.join(", ")}</dd>
+            </div>
             {p.url && (
-              <div>
-                <dt className="mono mb-2 opacity-50">{liveLinkNote(p.url) ? "Staging site" : "Live site"}</dt>
-                <dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink">{displayHost(p.url)} ↗</a></dd>
-                {liveLinkNote(p.url) && <dd className="mt-2 opacity-70">{liveLinkNote(p.url)}</dd>}
+              <div className="rounded-[20px] bg-mist p-5">
+                <dt className="mono mb-2 text-blue">{liveLinkNote(p.url) ? "Staging site" : "Live site"}</dt>
+                <dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink font-semibold text-blue">{displayHost(p.url)} ↗</a></dd>
+                {liveLinkNote(p.url) && <dd className="mt-2 leading-relaxed text-slate">{liveLinkNote(p.url)}</dd>}
               </div>
             )}
           </dl>
           <div className="col-span-12 md:col-span-8">
-            <p data-reveal="fade" className="serif text-[clamp(1.6rem,2.8vw,2.8rem)] leading-[1.12]">{p.summary}</p>
-            <h2 className="mono mt-14 mb-4" style={{ color: a.accent === "#C6F432" ? "#5d7a00" : a.accent }}>The objective — what it needed to do</h2>
-            <p className="lede">{p.objective}</p>
+            <p className="eyebrow">
+              <span aria-hidden className="dot" />
+              <span className="num">01</span> Case study
+            </p>
+            <p className="display-serif mt-6 text-[clamp(1.7rem,3vw,2.9rem)] leading-[1.14]">{p.summary}</p>
+            <h2 className="display-serif mt-14 text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1.05]">
+              The objective — <span className="accent-word">what it needed to do</span>
+            </h2>
+            <p className="lede mt-5 text-navy/80">{p.objective}</p>
           </div>
         </div>
       </section>
 
-      <section className="py-[10vh]" style={{ background: a.bg, color: a.fg }}>
-        <div className="wrap">
-          <p className="mono mb-4 opacity-70">What was built</p>
-          <h2 data-split className="display fs-l mb-12">Key decisions</h2>
-          <ol className="grid gap-px overflow-hidden rounded-[20px] md:grid-cols-2" style={{ background: `color-mix(in oklab, ${a.fg} 15%, transparent)` }} data-stagger>
+      {/* Key decisions — navy band */}
+      <section className="blueprint relative overflow-hidden py-[10vh]">
+        <div className="wrap relative">
+          <p className="eyebrow">
+            <span aria-hidden className="dot" />
+            <span className="num">02</span> What was built
+          </p>
+          <h2 className="display-serif mb-12 mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.0]">
+            Key <span className="accent-word">decisions</span>
+          </h2>
+          <ol className="grid gap-5 md:grid-cols-2" data-stagger>
             {p.decisions.map((d, i) => (
-              <li key={d} className="p-8" style={{ background: a.bg }}>
-                <span className="display text-5xl" style={{ color: a.accent }}>0{i + 1}</span>
-                <p className="mt-5 text-lg">{d}</p>
+              <li key={d} className="rounded-[24px] border border-mist/10 bg-navy-2 p-8">
+                <span className="display-serif flex items-baseline gap-2.5 text-5xl leading-none">
+                  0{i + 1}
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: i % 2 ? "#C8E64A" : accentOf(a.accent) }} />
+                </span>
+                <p className="mt-5 text-lg leading-relaxed text-mist/90">{d}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
+      {/* Gallery — mist band, framed media, deferred video */}
       {(p.images.length > 1 || p.video) && (
-        <section className="env-ink py-[10vh]">
-          <div className="wrap grid gap-6 md:grid-cols-12">
-            {p.video && <video className="rounded-2xl md:col-span-12" src={asset(p.video)} controls playsInline preload="none" poster={p.images[0] ? asset(p.images[0]) : undefined} />}
-            {p.images.slice(1).map((src, i) => {
-              const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : p.title;
-              if (/-mobile\.(jpe?g|png|webp)$/.test(src)) return (
-                <figure key={src} className="flex flex-col items-center md:col-span-4">
-                  <div className="w-full max-w-[300px] rounded-[38px] bg-black p-[10px] shadow-2xl">
-                    <div className="overflow-hidden rounded-[30px] bg-white"><img src={asset(src)} alt={`${p.title} website on a phone`} loading="lazy" decoding="async" width={780} height={1688} className="block h-auto w-full" /></div>
-                  </div>
-                  <figcaption className="mono mt-4 text-xs opacity-60">Mobile view</figcaption>
-                </figure>
-              );
-              if (/-full\.(jpe?g|png|webp)$/.test(src)) return (
-                <figure key={src} className="md:col-span-8">
-                  <div className="overflow-hidden rounded-2xl bg-white shadow-2xl">
-                    <div className="flex items-center gap-3 bg-[#ECEAE6] px-4 py-2.5"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span><span className="mono flex-1 truncate rounded-md bg-white px-3 py-1 text-[11px] text-ink/60">{host}</span></div>
-                    <div className="max-h-[78vh] overflow-y-auto overscroll-contain" data-lenis-prevent tabIndex={0} aria-label="Full page screenshot, scrollable"><img src={asset(src)} alt={`${p.title} — full-page website screenshot`} loading="lazy" decoding="async" className="block w-full" /></div>
-                  </div>
-                  <figcaption className="mono mt-4 text-xs opacity-60">Full page — scroll inside the window</figcaption>
-                </figure>
-              );
-              return (
-                <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
-                  <img src={asset(src)} alt={`${p.title} — ${p.subtitle}, view ${i + 2}`} loading="lazy" decoding="async" className="w-full rounded-2xl" />
-                </figure>
-              );
-            })}
+        <section className="bg-mist py-[10vh] text-navy">
+          <div className="wrap">
+            <p className="eyebrow mb-10">
+              <span aria-hidden className="dot" />
+              <span className="num">03</span> Gallery
+            </p>
+            <div className="grid gap-6 md:grid-cols-12">
+              {p.video && (
+                <div className="rounded-[24px] bg-navy p-2 shadow-[0_30px_60px_-36px_rgba(10,28,56,.6)] md:col-span-12">
+                  <video className="block w-full rounded-[18px] bg-navy" src={asset(p.video)} controls playsInline preload="none" poster={p.images[0] ? asset(p.images[0]) : undefined} />
+                </div>
+              )}
+              {p.images.slice(1).map((src, i) => {
+                const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : p.title;
+                if (/-mobile\.(jpe?g|png|webp)$/.test(src)) return (
+                  <figure key={src} className="m-0 flex flex-col items-center md:col-span-4">
+                    <div className="w-full max-w-[300px] rounded-[38px] bg-navy p-[10px] shadow-[0_30px_60px_-30px_rgba(10,28,56,.65)]">
+                      <div className="overflow-hidden rounded-[30px] bg-white"><img src={asset(src)} alt={`${p.title} website on a phone`} loading="lazy" decoding="async" width={780} height={1688} className="block h-auto w-full" /></div>
+                    </div>
+                    <figcaption className="mono mt-4 text-slate">Mobile view</figcaption>
+                  </figure>
+                );
+                if (/-full\.(jpe?g|png|webp)$/.test(src)) return (
+                  <figure key={src} className="m-0 md:col-span-8">
+                    <div className="card overflow-hidden p-2">
+                      <div className="overflow-hidden rounded-[18px] border border-navy/10">
+                        <div className="flex items-center gap-3 bg-mist px-4 py-2.5">
+                          <span className="flex gap-1.5" aria-hidden>
+                            <i className="h-2.5 w-2.5 rounded-full bg-blue" />
+                            <i className="h-2.5 w-2.5 rounded-full bg-lime ring-1 ring-navy/20" />
+                            <i className="h-2.5 w-2.5 rounded-full bg-navy" />
+                          </span>
+                          <span className="mono flex-1 truncate rounded-full bg-white px-3 py-1 text-[11px] text-slate">{host}</span>
+                        </div>
+                        <div className="max-h-[78vh] overflow-y-auto overscroll-contain bg-white" data-lenis-prevent tabIndex={0} aria-label="Full page screenshot, scrollable">
+                          <img src={asset(src)} alt={`${p.title} — full-page website screenshot`} loading="lazy" decoding="async" className="block w-full" />
+                        </div>
+                      </div>
+                    </div>
+                    <figcaption className="mono mt-4 text-slate">Full page — scroll inside the window</figcaption>
+                  </figure>
+                );
+                return (
+                  <figure key={src} className={`card m-0 p-2 ${i === 0 ? "md:col-span-4" : "md:col-span-8"}`}>
+                    <img src={asset(src)} alt={`${p.title} — ${p.subtitle}, view ${i + 2}`} loading="lazy" decoding="async" className="block w-full rounded-[18px]" />
+                  </figure>
+                );
+              })}
+            </div>
           </div>
         </section>
       )}
 
-      <section className="env-paper py-[10vh]">
-        <div className="wrap grid grid-cols-12 gap-6">
+      {/* Deliverables + results / honest label — white band */}
+      <section className="bg-white py-[10vh] text-navy">
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12">
           <div className="col-span-12 md:col-span-6">
-            <h2 className="display fs-l mb-8">Deliverables &amp; features</h2>
-            <ul className="space-y-3" data-stagger>{p.deliverables.map((d) => <li key={d} className="flex gap-3 border-t border-ink/15 pt-3 text-lg"><span aria-hidden className="bullet-diamond text-blue" />{d}</li>)}</ul>
+            <p className="eyebrow">
+              <span aria-hidden className="dot" />
+              <span className="num">04</span> Scope
+            </p>
+            <h2 className="display-serif mb-8 mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.0]">
+              Deliverables <span className="accent-word">&amp; features</span>
+            </h2>
+            <ul data-stagger>
+              {p.deliverables.map((d) => (
+                <li key={d} className="flex gap-3 border-t border-navy/10 py-4 text-lg leading-relaxed">
+                  <span aria-hidden className="bullet-diamond text-blue" />
+                  {d}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8">
             {p.type === "client" && p.results.length > 0 ? (
               <>
-                <h2 className="display fs-l mb-8">Results</h2>
-                <ul className="space-y-3">{p.results.map((r) => <li key={r} className="border-t border-ink/15 pt-3 text-lg">{r}</li>)}</ul>
+                <p className="eyebrow">
+                  <span aria-hidden className="dot" />
+                  <span className="num">05</span> Outcome
+                </p>
+                <h2 className="display-serif mb-8 mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.0]">
+                  <span className="accent-word">Results</span>
+                </h2>
+                <ul>
+                  {p.results.map((r) => (
+                    <li key={r} className="flex gap-3 border-t border-navy/10 py-4 text-lg leading-relaxed">
+                      <span aria-hidden className="bullet-diamond text-blue" />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
               </>
             ) : p.type !== "client" ? (
-              <div className="rounded-2xl border border-ink/20 p-8">
-                <p className="mono mb-3 text-vermilion">About this {p.type === "concept" ? "concept" : p.type === "demonstration" ? "demonstration" : "sample"}</p>
-                <p>This piece was created by Jaslinda Agency to show our approach and craft. The brand and scenario are fictional. It is not client work and implies no client relationship, testimonial or business result.</p>
+              <div className="rounded-[24px] bg-mist p-8">
+                <p className="mono mb-4 flex items-center gap-2 text-blue">
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
+                  About this {p.type === "concept" ? "concept" : p.type === "demonstration" ? "demonstration" : "sample"}
+                </p>
+                <p className="leading-relaxed text-navy/85">This piece was created by Jaslinda Agency to show our approach and craft. The brand and scenario are fictional. It is not client work and implies no client relationship, testimonial or business result.</p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-ink/20 p-8">
-                <p className="mono mb-3 text-vermilion">See it for yourself</p>
-                <p>This case study describes what was built and why. We don&apos;t publish performance figures or testimonials we can&apos;t verify — the live work is the evidence.</p>
+              <div className="rounded-[24px] bg-mist p-8">
+                <p className="mono mb-4 flex items-center gap-2 text-blue">
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
+                  See it for yourself
+                </p>
+                <p className="leading-relaxed text-navy/85">This case study describes what was built and why. We don&apos;t publish performance figures or testimonials we can&apos;t verify — the live work is the evidence.</p>
                 {p.url && (
                   <>
-                    <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid mt-6 inline-flex">{liveLinkLabel(p.url)} <span className="arrow">↗</span></a>
-                    {liveLinkNote(p.url) && <p className="mt-3 text-sm opacity-70">{liveLinkNote(p.url)}</p>}
+                    <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid mt-6 inline-flex">
+                      <span aria-hidden className="btn-dot" />
+                      {liveLinkLabel(p.url)} <span className="arrow">↗</span>
+                    </a>
+                    {liveLinkNote(p.url) && <p className="mt-3 text-sm leading-relaxed text-slate">{liveLinkNote(p.url)}</p>}
                   </>
                 )}
               </div>
@@ -191,10 +309,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <Link href={`/work/${next.slug}`} className="group block overflow-hidden py-[12vh]" style={{ background: next.art.bg, color: next.art.fg }} data-cursor="Next">
-        <div className="wrap">
-          <p className="mono mb-4 opacity-70">Next project · {typeLabelMap[next.type]}{next.type === "client" ? "" : " — not client work"}</p>
-          <p className="display fs-xxl transition-transform duration-700 group-hover:translate-x-4">{next.title} <span style={{ color: next.art.accent }}>→</span></p>
+      {/* Next project — navy band */}
+      <Link href={`/work/${next.slug}`} className="blueprint group relative block overflow-hidden py-[12vh]" data-cursor="Next">
+        <div className="wrap relative">
+          <p className="eyebrow">
+            <span aria-hidden className="dot" style={{ background: accentOf(next.art.accent) }} />
+            Next project · {typeLabelMap[next.type]}{next.type === "client" ? "" : " — not client work"}
+          </p>
+          <p className="display-serif mt-5 text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.98] transition-transform duration-700 group-hover:translate-x-4 motion-reduce:transition-none">
+            {next.title} <span aria-hidden className="serif-i text-lime">→</span>
+          </p>
+          <p className="serif-i mt-4 text-xl text-mist/75">{next.subtitle}</p>
         </div>
       </Link>
       <FinalCTA />

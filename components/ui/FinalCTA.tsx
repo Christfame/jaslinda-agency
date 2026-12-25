@@ -25,13 +25,13 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
   const [q, rest] = headline.includes("?") ? [headline.split("?")[0] + "?", headline.split("?").slice(1).join("?").trim()] : ["", headline];
   const href = service ? `/contact?service=${encodeURIComponent(service)}` : "/contact";
   return (
-    <section className="blueprint-light relative overflow-hidden py-[12vh]">
+    <section className="blueprint-light section-pad-sm relative overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-blue/10 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-lime/25 blur-3xl" />
       <div className="wrap relative">
-        <div className="card relative overflow-hidden rounded-[28px] p-8 md:p-14">
-          <JBlock className="pointer-events-none absolute -bottom-14 -right-4 hidden h-72 w-auto rotate-3 opacity-95 md:block lg:h-80" />
-          <div className="relative max-w-3xl">
+        <div className="card relative overflow-hidden rounded-[28px] p-7 md:p-12">
+          <JBlock className="pointer-events-none absolute bottom-0 right-6 hidden h-56 w-auto rotate-3 opacity-95 lg:block xl:h-64" />
+          <div className="relative max-w-3xl lg:max-w-[42rem]">
             <p className="eyebrow"><span aria-hidden className="dot" />{service ? "Enquire" : "Start a project"}</p>
             <h2 className="mt-6">
               {q && <span data-split className="serif-i block text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.05] text-blue">{q}</span>}
@@ -39,7 +39,7 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
             </h2>
 
             {!service && (
-              <div className="mt-10">
+              <div className="mt-8">
                 <p className="mono mb-4 text-slate">What do you need?</p>
                 <ul className="flex max-w-2xl flex-wrap gap-2.5">
                   {NEEDS.map((label) => (
@@ -54,7 +54,7 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
               </div>
             )}
 
-            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-2.5 text-sm text-slate">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-sm text-slate">
               {TRUST.map((t) => (
                 <li key={t} className="flex items-center gap-2.5">
                   <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
@@ -63,7 +63,7 @@ export default function FinalCTA({ headline = "Have an idea? Let's make somethin
               ))}
             </ul>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Magnetic strength={0.4}>
                 <Link href={href} data-cursor="Let's go" className="btn btn-solid !px-8 !py-4 text-base">
                   <span aria-hidden className="btn-dot" />

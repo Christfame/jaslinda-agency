@@ -32,27 +32,27 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
     : "/contact";
 
   return (
-    <div className="rounded-[28px] border border-navy/10 bg-white p-6 shadow-[0_36px_72px_-44px_rgba(10,28,56,.45)] sm:p-10 lg:p-12">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+    <div className="rounded-[28px] border border-navy/10 bg-white p-6 shadow-[0_36px_72px_-44px_rgba(10,28,56,.45)] sm:p-8 lg:p-10">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="flex items-start justify-between gap-6">
             <p className="eyebrow flex items-center gap-2.5 text-navy/70">
               <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
               04 / 08 · Build yours
             </p>
-            <div aria-hidden className="h-16 w-16 shrink-0 -rotate-6 lg:h-20 lg:w-20">
+            <div aria-hidden className="h-14 w-14 shrink-0 -rotate-6 lg:h-16 lg:w-16">
               <JBlock className="h-full w-full" />
             </div>
           </div>
-          <h2 data-split className="display-serif mt-6 text-[clamp(2.4rem,4.4vw,3.75rem)] leading-[1.0]">
+          <h2 data-split className="display-serif mt-5 text-[clamp(2.4rem,4.4vw,3.75rem)] leading-[1.0]">
             Build yours, <span className="accent-word">part by part.</span>
           </h2>
           <p data-reveal="fade" className="mt-5 max-w-md leading-relaxed text-navy/65">
             Most projects need more than one discipline. Tap the parts yours needs — a website here, automation there, content to fill it — and we will open your enquiry with those departments already attached to one brief.
           </p>
 
-          <p aria-live="polite" className="mt-8 flex items-baseline gap-3">
-            <span className="display-serif text-6xl leading-none text-blue">{chosen.length}</span>
+          <p aria-live="polite" className="mt-6 flex items-baseline gap-3">
+            <span className="display-serif text-5xl leading-none text-blue">{chosen.length}</span>
             <span className="max-w-[16ch] text-sm font-medium leading-snug text-navy/70">
               {chosen.length === 1 ? "part wired to one studio" : "parts wired to one studio"}
             </span>
@@ -63,7 +63,7 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
               : "Nothing selected yet — pick the parts you need, or just start a project and tell us in your own words."}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link href={href} className="btn btn-solid">
               <span aria-hidden className="btn-dot" />
               {chosen.length ? "Send this brief" : "Start a project"} <span className="arrow">→</span>
@@ -114,7 +114,7 @@ export default function BuildYours({ departments }: { departments: BuildYoursDep
             })}
           </ul>
 
-          <div className="mt-8 rounded-[20px] bg-mist p-5 sm:p-6">
+          <div className="mt-6 rounded-[20px] bg-mist p-5 sm:p-6">
             <p className="eyebrow text-navy/60">How it works</p>
             <ol className="mt-4 grid gap-4 text-[15px] leading-relaxed text-navy/75 sm:grid-cols-3">
               <li><span className="display-serif mr-2 text-xl text-blue">1</span>Pick the parts — one department or all ten.</li>

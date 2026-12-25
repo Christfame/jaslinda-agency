@@ -20,7 +20,8 @@ export default function JBlock({ className = "", title }: { className?: string; 
   return (
     <svg
       viewBox="42 -2 200 288"
-      className={className}
+      preserveAspectRatio="xMidYMid meet"
+      className={`block ${className}`}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}

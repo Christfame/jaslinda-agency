@@ -70,10 +70,14 @@
   --accent: var(--color-blue);
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header-h: 4.5rem;
+  /* Shared vertical rhythm: premium air without dead bands. Inner pages
+     should use .section-pad / .section-pad-sm instead of ad-hoc vh padding. */
+  --section-y: clamp(4rem, 8vw, 6.5rem);
+  --section-y-sm: clamp(3rem, 6vw, 4.5rem);
   color-scheme: light;
 }
 
-html { background: var(--color-mist); color: var(--color-navy); -webkit-text-size-adjust: 100%; }
+html { background: var(--color-mist); color: var(--color-navy); -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 1rem); }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -283,11 +287,13 @@ body {
 .env-ink .eyebrow .dot, .env-ink .eyebrow-dot { background: var(--color-lime); }
 
 /* Split text reveal ----------------------------------------------------- */
-html.js [data-split]:not(.is-split) { visibility: hidden; }
+html.js [data-split]:not(.is-split) { visibility: hidden; animation: split-failsafe 0.01s linear 2.8s forwards; }
+@keyframes split-failsafe { to { visibility: visible; } }
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.1em 0; margin: 0 -0.1em -0.1em 0; } /* right/bottom room so italic serif trailing letters + descenders are never clipped by the split mask */
 .wi { display: inline-block; will-change: transform; }
 
-html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; }
+html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; animation: reveal-failsafe 0.01s linear 3.2s forwards; }
+@keyframes reveal-failsafe { to { opacity: 1; } }
 
 /* Links ----------------------------------------------------------------- */
 .ulink {
@@ -343,6 +349,28 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; }
 .icon-btn:hover, .icon-btn:focus-visible {
   background: var(--fg); color: var(--bg); border-color: var(--fg);
 }
+
+/* Shared section rhythm + surfaces (inner-page support) ----------------- */
+.section-pad { padding-block: var(--section-y); }
+.section-pad-sm { padding-block: var(--section-y-sm); }
+.surface-mist { background: var(--color-mist); color: var(--color-navy); --bg: var(--color-mist); --fg: var(--color-navy); --accent: var(--color-blue); }
+.surface-white { background: #ffffff; color: var(--color-navy); --bg: #ffffff; --fg: var(--color-navy); --accent: var(--color-blue); }
+.surface-navy { background: var(--color-navy); color: var(--color-mist); --bg: var(--color-navy); --fg: var(--color-mist); --accent: var(--color-lime); color-scheme: dark; }
+.surface-navy .eyebrow { color: color-mix(in oklab, var(--color-mist) 72%, transparent); }
+.surface-navy .eyebrow .num, .surface-navy .accent-word { color: var(--color-lime); }
+.surface-navy .eyebrow .dot, .surface-navy .eyebrow-dot { background: var(--color-lime); }
+.card-pad { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.btn-sm { padding: 0.65rem 1.15rem; font-size: 0.85rem; }
+.chip-dot { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 999px; background: var(--chip, var(--color-blue)); }
+
+/* Heading fail-safes: visible by default, balanced, never clipped by a
+   fixed height. Pair with data-split only where the motion layer runs;
+   the split/reveal animations above restore visibility if it never does. */
+.h-display, .h-section, .h-card { visibility: visible; opacity: 1; text-wrap: balance; overflow-wrap: break-word; }
+.h-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.0; font-size: clamp(2.75rem, 5.6vw, 5rem); }
+.h-section { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+.h-card { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+:where(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; }
 
 } /* end @layer components */
 

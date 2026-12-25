@@ -93,7 +93,7 @@ export default function Home() {
       />
 
       {/* 01 · Introduction */}
-      <section id="intro" className="relative overflow-hidden bg-white pb-[8vh] pt-[12vh] text-navy">
+      <section id="intro" className="section-pad relative overflow-hidden bg-white text-navy">
         <div className="wrap relative">
           <div className="grid grid-cols-12 gap-x-6 gap-y-8">
             <div className="col-span-12 md:col-span-3">
@@ -104,12 +104,12 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-12">
-            <div className="grid gap-5 sm:grid-cols-3 lg:col-span-7 lg:pb-12" data-stagger>
+          <div className="mt-12 grid gap-10 lg:grid-cols-12">
+            <div className="grid items-start gap-5 sm:grid-cols-3 lg:col-span-7 lg:pb-8" data-stagger>
               {[d1, d2, d3].map((d, i) => (
                 <figure
                   key={d.slug}
-                  className={`rounded-[24px] border border-navy/10 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(10,28,56,.45)] ${i === 1 ? "lg:translate-y-12" : ""} ${i === 2 ? "lg:translate-y-6" : ""}`}
+                  className={`rounded-[24px] border border-navy/10 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(10,28,56,.45)] ${i === 1 ? "lg:translate-y-8" : ""} ${i === 2 ? "lg:translate-y-4" : ""}`}
                 >
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
                     <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
@@ -142,7 +142,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div aria-hidden className="mt-[12vh] overflow-hidden border-y border-navy/10 py-5">
+        <div aria-hidden className="mt-14 overflow-hidden border-y border-navy/10 py-5">
           <div className="marquee" style={{ ["--dur" as string]: "70s" }}>
             {Array.from({ length: 2 }, (_, k) => (
               <span key={k} className="flex shrink-0 items-center">
@@ -159,9 +159,9 @@ export default function Home() {
       </section>
 
       {/* 02 · What we do */}
-      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy">
+      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy">
         <div className="wrap relative">
-          <div className="mb-14 grid grid-cols-12 items-end gap-6">
+          <div className="mb-10 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-8">
               <Eyebrow>02 / 08 · What we do</Eyebrow>
               <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
@@ -179,7 +179,7 @@ export default function Home() {
       </section>
 
       {/* 03 · Featured projects */}
-      <section className="blueprint relative overflow-hidden bg-navy py-[14vh] text-mist">
+      <section className="blueprint relative overflow-hidden bg-navy section-pad text-mist">
         <HorizontalWork
           projects={featured.map((p) => ({
             slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, url: p.url, images: p.images, video: p.video, videoVertical: p.videoVertical,
@@ -189,7 +189,7 @@ export default function Home() {
       </section>
 
       {/* 04 · Build yours */}
-      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy" aria-label="Build your project">
+      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy" aria-label="Build your project">
         <div className="wrap relative">
           <BuildYours
             departments={departments.map((d) => ({
@@ -204,10 +204,10 @@ export default function Home() {
       </section>
 
       {/* 05 · AI & innovation */}
-      <section className="blueprint relative overflow-hidden bg-navy py-[14vh] text-mist">
-        <div className="wrap relative grid grid-cols-12 items-center gap-y-12">
+      <section className="blueprint relative overflow-hidden bg-navy section-pad text-mist">
+        <div className="wrap relative grid grid-cols-12 items-center gap-y-10">
           <div className="relative col-span-12 md:col-span-6">
-            <div className="relative aspect-square overflow-hidden rounded-[28px] border border-mist/10 bg-navy-2">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] border border-mist/10 bg-navy-2 lg:aspect-square">
               <Orb className="absolute inset-0" />
               <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 text-mist/80">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />
@@ -246,14 +246,14 @@ export default function Home() {
       </section>
 
       {/* 06 · Approach */}
-      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy">
+      <section className="blueprint-light relative overflow-hidden bg-mist section-pad text-navy">
         <div className="wrap relative"><Approach steps={site.approach} /></div>
       </section>
 
       {/* 07 · Team */}
-      <section className="relative overflow-hidden bg-white py-[14vh] text-navy">
+      <section className="relative overflow-hidden bg-white section-pad text-navy">
         <div className="wrap relative">
-          <div className="mb-14 grid grid-cols-12 items-end gap-6">
+          <div className="mb-10 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-7">
               <Eyebrow>07 / 08 · The people</Eyebrow>
               <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">

@@ -76,15 +76,17 @@ export function FaqSection({
     <section
       id={id}
       aria-label={title}
-      className={`relative overflow-hidden py-[12vh] ${dark ? "blueprint bg-navy text-mist" : "bg-white text-navy"}`}
+      className={`section-pad relative overflow-hidden ${dark ? "blueprint bg-navy text-mist" : "bg-white text-navy"}`}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      <div className="wrap relative">
-        <SectionHeading eyebrow={eyebrow} title={title} dark={dark} />
+      <div className="wrap relative grid gap-x-10 gap-y-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <SectionHeading eyebrow={eyebrow} title={title} dark={dark} />
+        </div>
 
         <div
-          className={`mt-14 rounded-[24px] border px-5 sm:px-8 lg:ml-[16.666%] lg:max-w-[66.666%] ${
+          className={`rounded-[24px] border px-5 sm:px-8 lg:col-span-8 ${
             dark
               ? "border-mist/10 bg-navy-2 shadow-[0_36px_72px_-44px_rgba(0,0,0,.8)]"
               : "border-navy/10 bg-white shadow-[0_30px_60px_-40px_rgba(10,28,56,.4)]"
@@ -155,18 +157,16 @@ export function AnswerCards({
     <section
       id={id}
       aria-label={title}
-      className={`relative overflow-hidden py-[12vh] ${dark ? "blueprint bg-navy text-mist" : "blueprint-light bg-mist text-navy"}`}
+      className={`section-pad relative overflow-hidden ${dark ? "blueprint bg-navy text-mist" : "blueprint-light bg-mist text-navy"}`}
     >
       <div className="wrap relative">
         <SectionHeading eyebrow={eyebrow} title={title} dark={dark} />
 
-        <ul className={`mt-14 grid gap-5 sm:grid-cols-2 ${items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`} data-stagger>
+        <ul className={`mt-10 grid items-start gap-5 sm:grid-cols-2 ${items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`} data-stagger>
           {items.map((item, i) => (
             <li
               key={item.question}
-              className={`flex flex-col rounded-[24px] border p-7 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
-                i % 2 === 1 ? "lg:translate-y-8 lg:hover:translate-y-7" : ""
-              } ${
+              className={`flex flex-col rounded-[24px] border p-6 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
                 dark
                   ? "border-mist/10 bg-navy-2 shadow-[0_30px_60px_-40px_rgba(0,0,0,.8)]"
                   : "border-navy/10 bg-white shadow-[0_24px_48px_-36px_rgba(10,28,56,.4)]"

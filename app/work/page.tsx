@@ -23,20 +23,36 @@ export default function WorkPage() {
         webPageSchema({ path: "/work", name: "Jaslinda Agency portfolio", description: "7 real client projects first, then 15 labelled concepts, demonstrations and samples.", type: "CollectionPage" }),
         itemListSchema("Jaslinda Agency portfolio", projects.map((p) => ({ name: `${p.title} — ${p.type === "client" ? "client project" : `${p.type}, not client work`}`, path: `/work/${p.slug}`, description: p.summary }))),
       ]} />
-      <section className="env-ink pb-[8vh] pt-[calc(var(--header-h)+14vh)]">
-        <div className="wrap grid grid-cols-12 items-end gap-6">
+      <section className="blueprint-light relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+10vh)]">
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-blue/10 blur-3xl" />
+        <div className="wrap relative grid grid-cols-12 items-end gap-6">
           <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }]} className="col-span-12" />
-          <h1 data-split="load" className="display fs-mega col-span-12">Our work<span className="text-vermilion">.</span></h1>
-          <p data-split="load" data-delay="0.35" className="serif-i fs-m col-span-12 max-w-3xl text-paper/80 md:col-span-8">Real client work first — then the concepts.</p>
-          <div data-reveal="fade" className="col-span-12 rounded-2xl border border-paper/15 p-5 text-sm text-paper/70 md:col-span-4">
-            <p className="mono mb-2 text-vermilion">A note on honesty</p>
+          <div className="col-span-12 md:col-span-8">
+            <p className="eyebrow">
+              <span aria-hidden className="dot" />
+              <span className="num">01</span> Portfolio
+            </p>
+            <h1 className="display-serif mt-6 text-[clamp(3.4rem,9vw,8rem)] leading-[0.98]">
+              Our <span className="accent-word">work</span><span aria-hidden className="text-blue">.</span>
+            </h1>
+            <p className="lede mt-7 max-w-2xl text-navy/75">Real client work first — then the concepts.</p>
+          </div>
+          <div className="card col-span-12 p-6 text-sm leading-relaxed text-navy/80 md:col-span-4">
+            <p className="mono mb-3 flex items-center gap-2 text-blue">
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
+              A note on honesty
+            </p>
             {clientCount
               ? <p>{clientCount} real client projects lead this page, each labelled “Client project” and linked to its live site. Below them, {otherCount} concept projects, demonstrations and samples are kept separate and labelled as not client work.</p>
               : <p>Live client websites are being added to this portfolio. Until then, what you see here are original concept projects, demonstrations and samples — each one clearly labelled. None represents a client relationship or claimed result.</p>}
           </div>
         </div>
       </section>
-      <section className="env-ink pb-[14vh]"><div className="wrap"><WorkGrid projects={projects} categories={categories} /></div></section>
+      <section className="bg-white pb-[14vh] pt-[6vh] text-navy">
+        <div className="wrap">
+          <WorkGrid projects={projects} categories={categories} />
+        </div>
+      </section>
       <FinalCTA />
     </>
   );

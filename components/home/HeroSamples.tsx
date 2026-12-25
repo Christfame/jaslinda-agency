@@ -82,6 +82,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   // only a hint; deferring src/poster guarantees no download.
   const [near, setNear] = useState(false);
   const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px)").matches && video.srcMobile) setSrc(video.srcMobile);
   }, [video.srcMobile]);
@@ -107,6 +108,10 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   }, []);
 
   const play = () => {
+    // Codec-less browsers (open-source Chromium) paint native
+    // "Unable to play media" UI; keep the poster + honest note instead.
+    const probe = document.createElement("video");
+    if (!probe.canPlayType('video/mp4; codecs="avc1.64001F"')) { setFailed(true); return; }
     setPlaying(true);
     if (started) {
       // Replay after the film ended: src is already set, play directly.
@@ -137,6 +142,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
           preload="none"
           controls={playing}
           onEnded={() => setPlaying(false)}
+          onError={() => { setFailed(true); setPlaying(false); }}
           aria-label="Jaslinda Agency welcome film"
         />
         {!playing && (
@@ -159,7 +165,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
         )}
       </div>
       <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm text-navy/65">
-        <span>{caption}</span>
+        <span>{caption} Illustrative film — stock footage and AI voice-over, not footage of our studio or team.{failed ? " This browser can’t play the film; the poster above is a still from it." : ""}</span>
         <span className="mono text-blue">Jaslinda Agency</span>
       </figcaption>
     </figure>
@@ -177,7 +183,7 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
           <span className="h-2 w-2 rounded-full bg-blue" />
           <span className="h-2 w-2 rounded-full bg-lime" />
         </span>
-        <span className="min-w-0 flex-1 truncate rounded-full bg-mist px-3 py-1 text-[11px] font-medium text-navy/60">
+        <span title={`${project.title} · ${project.sector}`} className="min-w-0 flex-1 truncate rounded-full bg-mist px-3 py-1 text-[11px] font-medium text-navy/60">
           {project.title} · {project.sector}
         </span>
       </span>
@@ -193,10 +199,10 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </span>
-      <span className="flex items-center justify-between gap-3 px-4 py-3.5">
-        <span className="min-w-0">
-          <strong className="block truncate text-[0.95rem] font-semibold">{project.title}</strong>
-          <span className="mt-0.5 block truncate text-sm text-navy/60">{project.sector}</span>
+      <span className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5">
+        <span className="min-w-0 flex-1 basis-40">
+          <strong className="block break-words text-[0.95rem] font-semibold leading-snug">{project.title}</strong>
+          <span className="mt-0.5 block break-words text-sm leading-snug text-navy/60">{project.sector}</span>
         </span>
         <span className="mono shrink-0 rounded-full bg-lime px-2.5 py-1 text-navy">Client work</span>
         <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-navy/15 text-sm transition-all duration-500 group-hover:bg-navy group-hover:text-lime motion-reduce:transition-none">→</span>
@@ -222,17 +228,22 @@ function EditorialCards({ projects, priority = false }: { projects: HeroProject[
   const [lead, second, third] = [projects[5] ?? projects[0], projects[1] ?? projects[0], projects[2] ?? projects[0]];
   if (!lead) return null;
   return (
-    <div className="relative lg:min-h-[640px]" aria-label="Real client portfolio">
-      <div className="relative grid gap-5 sm:grid-cols-2 lg:block">
-        <ProjectCard project={lead} className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:z-[1] lg:w-[80%]" eager={priority} />
-        {second && <ProjectCard project={second} className="lg:absolute lg:bottom-12 lg:left-0 lg:z-[2] lg:w-[56%]" />}
-        {third && <ProjectCard project={third} className="lg:absolute lg:bottom-0 lg:right-0 lg:z-[3] lg:w-[44%]" />}
+    <div className="relative" aria-label="Real client portfolio">
+      {/* Lead card is inset from the left so the J block sits in the empty
+          column beside it — inside the hero, clear of the fixed header and
+          never over card text. Everything is in normal flow, so no card can
+          be clipped by the header or by a fixed-height container. */}
+      <div className="relative">
+        <ProjectCard project={lead} className="relative z-[1] ml-auto sm:w-[86%] lg:w-[82%]" eager={priority} />
+        <div aria-hidden className="pointer-events-none absolute left-0 top-3 z-[2] hidden h-20 w-20 -rotate-6 sm:block lg:h-[4.5rem] lg:w-[4.5rem] xl:h-24 xl:w-24">
+          <JBlock className="h-full w-full" />
+        </div>
       </div>
-      {/* The J block sits in the negative space the stagger leaves open. */}
-      <div aria-hidden className="pointer-events-none absolute -top-10 left-0 z-[4] hidden h-28 w-28 -rotate-6 lg:block xl:h-32 xl:w-32">
-        <JBlock className="h-full w-full" />
+      <div className="mt-5 grid items-start gap-5 sm:grid-cols-2">
+        {second && <ProjectCard project={second} />}
+        {third && <ProjectCard project={third} className="sm:mt-8" />}
       </div>
-      <p className="eyebrow mt-6 text-navy/55 lg:absolute lg:-bottom-2 lg:left-0 lg:mt-0">Real client websites · no invented results</p>
+      <p className="eyebrow mt-5 text-navy/55">Real client websites · no invented results</p>
     </div>
   );
 }
@@ -263,16 +274,20 @@ export function HomepageHero({
 }) {
   return (
     <>
-      <section className="blueprint-light relative overflow-hidden bg-mist pb-20 pt-[calc(var(--header-h)+2.5rem)] text-navy md:pb-28 md:pt-[calc(var(--header-h)+4rem)]" aria-label="Jaslinda Agency">
-        <div className="wrap relative grid items-center gap-14 lg:grid-cols-12">
+      <section className="blueprint-light relative overflow-hidden bg-mist pb-16 pt-[calc(var(--header-h)+2.5rem)] text-navy md:pb-20 md:pt-[calc(var(--header-h)+3.5rem)]" aria-label="Jaslinda Agency">
+        <div className="wrap relative grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Eyebrow>{eyebrow}</Eyebrow>
             <h1 className="display-serif mt-7 max-w-[11ch] text-[clamp(3rem,6vw,5.25rem)] leading-[0.98]">
               Built to be <span className="accent-word">chosen.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy/70">{statement}</p>
-            <div className="mt-9"><Ctas /></div>
-            <ul className="mt-9 flex max-w-xl flex-wrap gap-2" aria-label="What we do">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy/70">{statement}</p>
+            <p className="mt-5 flex max-w-xl items-start gap-2.5 text-[15px] font-medium leading-relaxed text-navy/80">
+              <span aria-hidden className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
+              For service businesses and growing brands that need more than one digital discipline done well.
+            </p>
+            <div className="mt-7"><Ctas /></div>
+            <ul className="mt-7 flex max-w-xl flex-wrap gap-2" aria-label="What we do">
               {services.map((s) => (
                 <li key={s.href}>
                   <Link
@@ -286,7 +301,7 @@ export function HomepageHero({
                 </li>
               ))}
             </ul>
-            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
+            <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
               {[
                 [String(clientCount), "real client projects"],
                 [String(sampleCount), "labelled samples & concepts"],
@@ -310,8 +325,8 @@ export function HomepageHero({
       </section>
 
       {/* Welcome film — proof a visitor can choose to watch, never a gate. */}
-      <section className="blueprint relative overflow-hidden bg-navy py-16 text-mist md:py-24" aria-label="Welcome film">
-        <div className="wrap relative grid items-center gap-10 lg:grid-cols-12">
+      <section className="blueprint relative overflow-hidden bg-navy py-14 text-mist md:py-20" aria-label="Welcome film">
+        <div className="wrap relative grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow dark>The welcome film</Eyebrow>
             <h2 className="display-serif mt-6 max-w-[12ch] text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.02]">
@@ -403,7 +418,7 @@ export function HeroSampleB({ projects }: SampleProps) {
               A beautiful website is only the beginning. Jaslinda pairs premium design with the systems behind it — clear services, simple booking and enquiry routes, and thoughtful automation that replies and follows up — so a service business does not just look established online, it turns attention into real conversations and booked work.
             </p>
             <div className="mt-9"><Ctas /></div>
-            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
+            <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
               {[["7", "real client projects"], ["15", "labelled samples"], ["1", "shared brief"]].map(([n, label]) => (
                 <div key={label} className="rounded-[20px] border border-navy/10 bg-white p-4 shadow-[0_18px_36px_-24px_rgba(10,28,56,.35)] sm:p-5">
                   <dt className="sr-only">{label}</dt>
@@ -475,8 +490,8 @@ export function HeroSampleC({ projects, video }: SampleProps) {
                         className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
                       />
                     </span>
-                    <span className="mt-2.5 block truncate text-sm font-semibold text-mist/85">{project.title}</span>
-                    <span className="block truncate text-xs text-mist/55">{project.sector}</span>
+                    <span className="mt-2.5 block break-words text-sm font-semibold leading-snug text-mist/85">{project.title}</span>
+                    <span className="block break-words text-xs leading-snug text-mist/55">{project.sector}</span>
                   </Link>
                 </li>
               ))}

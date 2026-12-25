@@ -13,12 +13,12 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
   const { contact } = site;
   const socials = site.socials.filter((s) => s.url);
   return (
-    <footer className="blueprint relative overflow-hidden pt-24">
+    <footer className="blueprint relative overflow-hidden pt-16 md:pt-20">
       <div aria-hidden className="contour pointer-events-none absolute inset-0" />
       <div aria-hidden className="accent-rule absolute inset-x-0 top-0 h-[3px]" />
       <div aria-hidden className="pointer-events-none absolute -right-32 top-10 h-72 w-72 rounded-full bg-blue/25 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-24 bottom-32 h-64 w-64 rounded-full bg-lime/10 blur-3xl" />
-      <div className="wrap relative grid grid-cols-12 gap-y-14 gap-x-6">
+      <div className="wrap relative grid grid-cols-12 gap-y-10 gap-x-6">
         <div className="col-span-12 lg:col-span-5">
           <p className="eyebrow mb-6"><span aria-hidden className="dot" />Jaslinda Agency</p>
           <p className="display-serif fs-l leading-[1.02]">
@@ -65,15 +65,18 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
           )}
         </div>
       </div>
-      <div className="wrap relative mt-24 flex flex-wrap items-end justify-between gap-4 border-t border-mist/12 py-6 text-sm text-mist/60">
+      <div className="wrap relative mt-14 flex flex-wrap items-end justify-between gap-4 border-t border-mist/12 py-6 text-sm text-mist/60">
         <span>© {new Date().getFullYear()} Jaslinda Agency. All rights reserved.</span>
         <span className="mono">Concept and sample work is labelled as such throughout this site.</span>
       </div>
-      <div aria-hidden className="pointer-events-none relative mt-6 h-[clamp(7.5rem,19vw,16rem)] select-none overflow-hidden">
-        <p className="display-serif absolute inset-x-0 bottom-[-0.22em] whitespace-nowrap text-center text-[20vw] leading-none text-mist/10">
+      {/* Designed crop: the wordmark sits on a baseline rule and fades out
+          at the foot of the page; the J stands fully on the baseline. */}
+      <div aria-hidden className="pointer-events-none relative mt-4 h-[clamp(6rem,14vw,12rem)] select-none overflow-hidden">
+        <div className="accent-rule absolute inset-x-0 bottom-0 h-[3px] opacity-70" />
+        <p className="display-serif absolute inset-x-0 bottom-[-0.14em] whitespace-nowrap text-center text-[clamp(4.5rem,16.5vw,15rem)] leading-[0.82] tracking-[-0.01em] text-mist/10 [mask-image:linear-gradient(to_bottom,black_72%,transparent_98%)]">
           Jaslinda<span className="text-blue/50">.</span>
         </p>
-        <JBlock className="absolute bottom-[-42%] left-[3%] h-[165%] w-auto opacity-95" />
+        <JBlock className="absolute bottom-[6%] left-[4%] h-[82%] w-auto opacity-95" />
       </div>
     </footer>
   );

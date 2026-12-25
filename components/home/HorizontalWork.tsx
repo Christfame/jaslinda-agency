@@ -15,7 +15,7 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
   const clientCount = projects.filter((p) => p.type === "client").length;
   return (
     <div className="wrap relative">
-      <div className="mb-14 grid items-end gap-8 md:grid-cols-12">
+      <div className="mb-10 grid items-end gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
           <p className="eyebrow flex items-center gap-2.5 text-mist/80">
             <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
@@ -35,28 +35,28 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:gap-8 lg:pb-12" data-stagger>
+      <div className="grid items-start gap-5 md:grid-cols-2 lg:gap-x-6 lg:gap-y-10 lg:pb-6" data-stagger>
         {projects.map((p, i) => {
           const lead = i === 0;
           const client = p.type === "client";
           return (
             <article
               key={p.slug}
-              className={`group ${lead ? "md:col-span-2" : ""} ${!lead && i % 2 === 0 ? "lg:translate-y-12" : ""}`}
+              className={`group ${lead ? "md:col-span-2" : ""} ${!lead && i % 2 === 0 ? "lg:translate-y-6" : ""}`}
             >
               <div className="overflow-hidden rounded-[24px] border border-mist/10 bg-white text-navy shadow-[0_36px_72px_-40px_rgba(0,0,0,.7)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
                 {/* Browser chrome */}
-                <div className="flex items-center gap-2 border-b border-navy/10 px-4 py-3">
+                <div className="flex flex-wrap items-center gap-2 border-b border-navy/10 px-4 py-3">
                   <span aria-hidden className="flex shrink-0 gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-navy/25" />
                     <span className="h-2 w-2 rounded-full bg-blue" />
                     <span className="h-2 w-2 rounded-full bg-lime" />
                   </span>
-                  <span className="min-w-0 flex-1 truncate rounded-full bg-mist px-3.5 py-1 text-xs font-medium text-navy/60">
+                  <span title={p.url ? displayHost(p.url) : `${p.title} · ${p.subtitle}`} className="min-w-0 flex-1 basis-40 truncate rounded-full bg-mist px-3.5 py-1 text-xs font-medium text-navy/60">
                     {p.url ? displayHost(p.url) : `${p.title} · ${p.subtitle}`}
                   </span>
                   <span
-                    className={`mono shrink-0 rounded-full px-2.5 py-1 ${
+                    className={`mono shrink-0 rounded-full px-2.5 py-1 text-center leading-snug ${
                       client ? "bg-lime text-navy" : "border border-navy/25 text-navy/70"
                     }`}
                   >
@@ -76,19 +76,19 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
                   </div>
                 </Link>
 
-                <div className="flex items-start justify-between gap-5 p-6 sm:p-7">
+                <div className="flex items-start justify-between gap-5 p-5 sm:p-6">
                   <div className="min-w-0">
-                    <p className="mono text-navy/55">
+                    <p className="mono break-words leading-relaxed text-navy/55">
                       {String(i + 1).padStart(2, "0")} · {p.category} · {p.subtitle}
                     </p>
-                    <h3 className="display-serif mt-3 text-[clamp(1.7rem,3vw,2.5rem)] leading-[1.05]">
+                    <h3 className="display-serif mt-2 break-words text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[1.05]">
                       <Link href={`/work/${p.slug}`} className="underline-offset-4 hover:underline">
                         {p.title}
                       </Link>
                     </h3>
-                    <p className="mt-2.5 max-w-xl leading-relaxed text-navy/65">{p.summary}</p>
+                    <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-navy/65">{p.summary}</p>
                     {/* Separate from the case-study links above — never nested. */}
-                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
                       <Link href={`/work/${p.slug}`} className="mono text-blue underline-offset-4 hover:underline">
                         Read the case study →
                       </Link>

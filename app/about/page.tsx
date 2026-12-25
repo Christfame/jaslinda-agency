@@ -16,6 +16,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
+/* Legacy department accents remapped onto the current palette (dot use only). */
+const accentOf = (a: string) =>
+  a.toUpperCase() === "#F2471B" ? "#2451E6" : a.toUpperCase() === "#C6F432" ? "#C8E64A" : a;
+
 export default function AboutPage() {
   const site = getSite();
   const departments = getDepartments();
@@ -28,64 +32,116 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={webPageSchema({ path: "/about", name: "About Jaslinda Agency", description: site.description, type: "AboutPage" })} />
-      <section className="env-ink relative overflow-hidden pb-[10vh] pt-[calc(var(--header-h)+14vh)]">
-        <div className="wrap">
+
+      {/* Hero — mist, serif headline, framed department strip */}
+      <section className="blueprint-light relative overflow-hidden pb-[10vh] pt-[calc(var(--header-h)+10vh)]">
+        <div aria-hidden className="pointer-events-none absolute -right-24 top-10 h-80 w-80 rounded-full bg-lime/25 blur-3xl" />
+        <div className="wrap relative">
           <Breadcrumbs crumbs={[{ name: "About", path: "/about" }]} className="mb-8" />
-          <p className="mono mb-8 text-vermilion">About Jaslinda Agency</p>
-          <h1 className="fs-xxl">
-            <span data-split="load" className="display block">Many disciplines.</span>
-            <span data-split="load" data-delay="0.25" className="serif-i block">One way of working.</span>
+          <p className="eyebrow">
+            <span aria-hidden className="dot" />
+            <span className="num">01</span> About Jaslinda Agency
+          </p>
+          <h1 className="display-serif mt-6 text-[clamp(3rem,8vw,7.5rem)] leading-[0.98]">
+            Many disciplines.
+            <span className="accent-word block">One way of working.</span>
           </h1>
         </div>
-        <div aria-hidden className="mt-[10vh] flex gap-3 overflow-hidden px-[var(--gutter)]">
+        <div aria-hidden className="relative mt-[9vh] flex gap-4 overflow-hidden px-[var(--gutter)] pb-6">
           {departments.map((d, i) => (
-            <div key={d.slug} className="relative aspect-[3/4] w-[22vw] min-w-[160px] shrink-0 overflow-hidden rounded-2xl" style={{ background: d.theme.bg, transform: `translateY(${(i % 3) * 18}px)` }}>
-              <div data-parallax={6 + (i % 4) * 3} className="absolute inset-0"><DeptMedia slug={d.slug} still className="absolute inset-0 h-full w-full" /></div>
+            <div
+              key={d.slug}
+              className="card relative aspect-[3/4] w-[22vw] min-w-[160px] shrink-0 p-1.5"
+              style={{ transform: `translateY(${(i % 3) * 18}px)` }}
+            >
+              <div className="relative h-full overflow-hidden rounded-[18px] bg-navy">
+                <div data-parallax={6 + (i % 4) * 3} className="absolute -inset-[6%]">
+                  <DeptMedia slug={d.slug} still className="absolute inset-0 h-full w-full" />
+                </div>
+              </div>
+              <span
+                className="absolute bottom-4 left-4 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                style={{ background: accentOf(d.theme.accent) }}
+              />
             </div>
           ))}
         </div>
       </section>
 
-      <section className="env-paper py-[14vh]">
+      {/* Who we are — white band */}
+      <section className="bg-white py-[12vh] text-navy">
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10">
-          <p className="mono col-span-12 text-vermilion md:col-span-3">Who we are</p>
+          <p className="eyebrow col-span-12 self-start md:col-span-3">
+            <span aria-hidden className="dot" />
+            <span className="num">02</span> Who we are
+          </p>
           <div className="col-span-12 space-y-8 md:col-span-8">
-            <p data-split className="serif text-[clamp(1.8rem,3.4vw,3.4rem)] leading-[1.06]">Jaslinda Agency is a multidisciplinary digital agency: creative professionals, digital specialists, technologists and problem-solvers working as one team.</p>
-            <p data-reveal="fade" className="lede">We design and build websites and online stores. We create brands, videos and content. We set up marketing that can be measured, automations that save real hours, and AI systems that are useful rather than novel. We write and edit books, optimise listings, support operations and research markets.</p>
-            <p data-reveal="fade" className="lede">That breadth is deliberate. Most digital problems don&apos;t respect department boundaries — a slow-selling product might need better photography, clearer copy, a faster product page and an email flow. We can see all of that, and fix it in one coordinated effort.</p>
+            <p className="display-serif text-[clamp(1.9rem,3.6vw,3.6rem)] leading-[1.08]">
+              Jaslinda Agency is a multidisciplinary digital agency: creative professionals, digital
+              specialists, technologists and problem-solvers <span className="accent-word">working as one team.</span>
+            </p>
+            <p className="lede text-navy/80">We design and build websites and online stores. We create brands, videos and content. We set up marketing that can be measured, automations that save real hours, and AI systems that are useful rather than novel. We write and edit books, optimise listings, support operations and research markets.</p>
+            <p className="lede text-navy/80">That breadth is deliberate. Most digital problems don&apos;t respect department boundaries — a slow-selling product might need better photography, clearer copy, a faster product page and an email flow. We can see all of that, and fix it in one coordinated effort.</p>
           </div>
         </div>
       </section>
 
-      <section className="env-ink py-[14vh]">
-        <div className="wrap">
-          <p className="mono mb-6 text-vermilion">Why we exist</p>
-          <h2 data-split className="display fs-xl max-w-5xl">Because good businesses deserve digital work that fits together.</h2>
-          <ol className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-paper/10 bg-paper/10 md:grid-cols-2" data-stagger>
+      {/* Why we exist — navy band */}
+      <section className="blueprint relative overflow-hidden py-[12vh]">
+        <div className="wrap relative">
+          <p className="eyebrow">
+            <span aria-hidden className="dot" />
+            <span className="num">03</span> Why we exist
+          </p>
+          <h2 className="display-serif mt-6 max-w-5xl text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.02]">
+            Because good businesses deserve digital work that <span className="accent-word">fits together.</span>
+          </h2>
+          <ol className="mt-14 grid gap-5 md:grid-cols-2" data-stagger>
             {beliefs.map((b, i) => (
-              <li key={b.t} className="bg-ink p-8 md:p-12">
-                <span className="display text-6xl text-vermilion">0{i + 1}</span>
+              <li key={b.t} className="rounded-[24px] border border-mist/10 bg-navy-2 p-8 md:p-10">
+                <span className="display-serif flex items-baseline gap-2.5 text-6xl leading-none">
+                  0{i + 1}
+                  <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-full ${i % 2 ? "bg-blue" : "bg-lime"}`} />
+                </span>
                 <h3 className="mt-6 text-3xl font-semibold tracking-tight">{b.t}</h3>
-                <p className="mt-4 max-w-lg text-paper/70">{b.b}</p>
+                <p className="mt-4 max-w-lg leading-relaxed text-mist/75">{b.b}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="env-paper py-[14vh]">
-        <div className="wrap grid grid-cols-12 gap-6">
+      {/* Structure — mist band, white department cards */}
+      <section className="bg-mist py-[12vh] text-navy">
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-10">
           <div className="col-span-12 md:col-span-5">
-            <p className="mono mb-6 text-vermilion">How the team is structured</p>
-            <h2 data-split className="display fs-l">Ten departments. Shared standards.</h2>
-            <p data-reveal="fade" className="mt-6 opacity-75">Each department is led by specialists in that field. On a project, a single point of contact brings in the disciplines your brief needs — and they all work from the same plan, design language and quality checklist.</p>
+            <p className="eyebrow">
+              <span aria-hidden className="dot" />
+              <span className="num">04</span> How the team is structured
+            </p>
+            <h2 className="display-serif mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.02]">
+              Ten departments. <span className="accent-word">Shared standards.</span>
+            </h2>
+            <p className="mt-6 leading-relaxed text-slate">Each department is led by specialists in that field. On a project, a single point of contact brings in the disciplines your brief needs — and they all work from the same plan, design language and quality checklist.</p>
           </div>
-          <ul className="col-span-12 grid grid-cols-2 gap-2 md:col-span-6 md:col-start-7" data-stagger>
+          <ul className="col-span-12 grid grid-cols-1 gap-3 sm:grid-cols-2 md:col-span-6 md:col-start-7" data-stagger>
             {departments.map((d) => (
               <li key={d.slug}>
-                <Link href={`/services/${d.slug}`} className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-ink/5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg" style={{ background: d.theme.bg }}><Motif motif={d.motif} accent={d.theme.accent} fg={d.theme.fg} className="h-8 w-8" /></span>
-                  <span className="text-sm font-semibold">{d.name}</span>
+                <Link
+                  href={`/services/${d.slug}`}
+                  className="card group flex h-full items-center gap-4 p-4 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgba(10,28,56,.32)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mist">
+                    <Motif motif={d.motif} accent={accentOf(d.theme.accent)} fg="#0A1C38" className="h-9 w-9" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="mono flex items-center gap-1.5 text-slate">
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full ring-1 ring-navy/15" style={{ background: accentOf(d.theme.accent) }} />
+                      <span className="text-blue">{d.number}</span>
+                    </span>
+                    <span className="mt-0.5 block text-sm font-semibold leading-snug text-navy group-hover:text-blue">{d.name}</span>
+                  </span>
+                  <span aria-hidden className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full border border-navy/15 text-navy transition-all duration-500 group-hover:-rotate-45 group-hover:border-lime group-hover:bg-lime motion-reduce:transition-none">→</span>
                 </Link>
               </li>
             ))}
@@ -93,25 +149,43 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="env-ink py-[14vh]">
+      {/* How we work — white band, mist step cards */}
+      <section className="bg-white py-[12vh] text-navy">
         <div className="wrap">
-          <p className="mono mb-6 text-vermilion">How we work</p>
-          <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+          <p className="eyebrow">
+            <span aria-hidden className="dot" />
+            <span className="num">05</span> How we work
+          </p>
+          <h2 className="display-serif mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.02]">
+            One brief, <span className="accent-word">six stages.</span>
+          </h2>
+          <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
             {site.approach.map((s, i) => (
-              <li key={s.title} className="border-t border-paper/15 pt-6">
-                <span className="mono text-vermilion">0{i + 1}</span>
-                <h3 className="display mt-3 text-4xl">{s.title}</h3>
-                <p className="mt-3 text-paper/70">{s.body}</p>
+              <li key={s.title} className="rounded-[24px] bg-mist p-7">
+                <span className="display-serif flex items-baseline gap-2.5 text-4xl leading-none">
+                  0{i + 1}
+                  <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${i % 2 ? "bg-blue" : "bg-lime ring-1 ring-navy/20"}`} />
+                </span>
+                <h3 className="display-serif mt-4 text-3xl leading-tight">{s.title}</h3>
+                <p className="mt-3 leading-relaxed text-slate">{s.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="env-paper py-[14vh]">
-        <div className="wrap grid grid-cols-12 gap-6">
-          <p className="mono col-span-12 text-vermilion md:col-span-3">Where we&apos;re going</p>
-          <p data-split className="serif col-span-12 text-[clamp(1.8rem,3.4vw,3.4rem)] leading-[1.06] md:col-span-9">We want to be the studio businesses call when they need more than one thing done well — a partner that grows with them, adopts new technology thoughtfully, and keeps raising the standard of what digital work can be.</p>
+      {/* Where we're going — navy band */}
+      <section className="blueprint relative overflow-hidden py-[12vh]">
+        <div className="wrap relative grid grid-cols-12 gap-6">
+          <p className="eyebrow col-span-12 self-start md:col-span-3">
+            <span aria-hidden className="dot" />
+            <span className="num">06</span> Where we&apos;re going
+          </p>
+          <p className="display-serif col-span-12 text-[clamp(1.9rem,3.6vw,3.6rem)] leading-[1.1] md:col-span-9">
+            We want to be the studio businesses call when they need more than one thing done well — a partner
+            that grows with them, adopts new technology thoughtfully, and keeps{" "}
+            <span className="accent-word">raising the standard</span> of what digital work can be.
+          </p>
         </div>
       </section>
       <AnswerCards

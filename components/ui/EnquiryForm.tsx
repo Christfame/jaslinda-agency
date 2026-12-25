@@ -6,7 +6,20 @@ import { BASE_PATH, IS_STATIC } from "@/lib/base";
 
 type Dept = { slug: string; number: string; shortName: string; accent: string; services: string[] };
 type Errors = Partial<Record<"name" | "email" | "services" | "description" | "file", string>>;
+type Snapshot = { name: string; email: string; company: string; description: string };
 
+/**
+ * Project enquiry form (mist/navy/blue/lime system, Instrument Serif
+ * headings, Archivo body).
+ *
+ * Honesty contract, unchanged: on static hosting with no form service
+ * configured, online sending is NOT connected — the form never pretends to
+ * send. It prepares a clean summary the visitor copies, downloads, or opens
+ * in their email app (step 3, labelled as such). Prefill params
+ * (?department=, ?service=, plus Jas hand-over fields) keep working, budget
+ * bands come from content, and no contact details are invented: the email
+ * app button only appears when a real fallback email is configured.
+ */
 export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, endpoint = "", responseNote = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; endpoint?: string; responseNote?: string }) {
   const params = useSearchParams();
   const [selected, setSelected] = useState<string[]>([]);
@@ -19,6 +32,7 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
   const [state, setState] = useState<"idle" | "sending" | "sent" | "prepared" | "error">("idle");
   const [summary, setSummary] = useState("");
   const [copied, setCopied] = useState(false);
+  const [snapshot, setSnapshot] = useState<Snapshot>({ name: "", email: "", company: "", description: "" });
   const connected = Boolean(endpoint) || !IS_STATIC;
   const [message, setMessage] = useState("");
   const [viaMail, setViaMail] = useState(false);
@@ -63,6 +77,14 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
       form.current?.querySelector<HTMLElement>(`[name="${Object.keys(e)[0]}"], #svc-search`)?.focus();
       return;
     }
+    // Keep the typed answers so "Edit enquiry" returns to a filled form,
+    // not a blank one.
+    setSnapshot({
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      company: String(fd.get("company") ?? ""),
+      description: String(fd.get("description") ?? ""),
+    });
     fd.delete("services"); selected.forEach((s) => fd.append("services", s));
     fd.set("budget", budget); fd.set("timeline", timeline); fd.set("source", window.location.href);
     if (file) fd.set("file", file); else fd.delete("file");
@@ -108,87 +130,106 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
       ? `mailto:${fallbackEmail}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(summary)}`
       : "";
     return (
-      <div className="rounded-[24px] border border-paper/20 bg-paper/[0.04] p-6 md:p-10" role="status">
-        <p className="mono text-vermilion">Not sent yet</p>
-        <h2 id="enquiry-prepared" tabIndex={-1} className="display fs-l mt-5 outline-none">Your enquiry summary is ready.</h2>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/75">
-          Online sending is not connected on this site yet, so nothing has been sent or stored. Copy or download this summary and send it through your usual email or messaging app{fallbackEmail ? ", or open it in your email app below" : ""}. {responseNote}
+      <div className="card p-6 md:p-10" role="status">
+        <p className="eyebrow">
+          <span aria-hidden className="dot" />
+          <span><span className="num">Step 3</span> · Not sent yet</span>
         </p>
+        <h2 id="enquiry-prepared" tabIndex={-1} className="display-serif mt-5 text-[clamp(2rem,4vw,3.4rem)] leading-[1.02] text-navy outline-none">
+          Your enquiry summary is <span className="accent-word">ready.</span>
+        </h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy/75">
+          Online sending is not connected on this site yet, so nothing has been sent or stored. Send this summary yourself — pick whichever is easiest: {responseNote}
+        </p>
+        <ol className="mt-7 grid gap-3 text-sm sm:grid-cols-3">
+          <li className="rounded-2xl bg-mist p-4"><span className="mono text-blue">Option A</span><span className="mt-1 block leading-relaxed text-navy/75">Copy the summary and paste it into your email or messaging app.</span></li>
+          <li className="rounded-2xl bg-mist p-4"><span className="mono text-blue">Option B</span><span className="mt-1 block leading-relaxed text-navy/75">Download it as a text file and attach or paste it wherever you write to us.</span></li>
+          <li className="rounded-2xl bg-mist p-4"><span className="mono text-blue">Option C</span><span className="mt-1 block leading-relaxed text-navy/75">{mailto ? "Open it in your email app, already filled in, and press send there." : "Paste it into a new message in the app you already use — that is the whole job."}</span></li>
+        </ol>
         <label className="mt-8 block">
-          <span className="mono mb-3 block text-paper/60">Enquiry summary</span>
-          <textarea id="enquiry-summary" readOnly value={summary} rows={14} className="w-full rounded-2xl border border-paper/20 bg-ink p-4 text-sm leading-relaxed text-paper outline-none focus:border-vermilion" />
+          <span className="mono mb-3 block text-navy/60">Enquiry summary</span>
+          <textarea id="enquiry-summary" readOnly value={summary} rows={14} className="w-full rounded-2xl border border-navy/15 bg-mist/60 p-4 text-sm leading-relaxed text-navy outline-none focus:border-blue" />
         </label>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           <button type="button" className="btn btn-solid" onClick={async () => {
             try { await navigator.clipboard.writeText(summary); setCopied(true); }
             catch { document.querySelector<HTMLTextAreaElement>("#enquiry-summary")?.select(); }
           }}>{copied ? "Copied ✓" : "Copy summary"}</button>
-          <button type="button" className="btn btn-ghost" onClick={() => {
+          <button type="button" className="btn btn-ghost text-navy" onClick={() => {
             const url = URL.createObjectURL(new Blob([summary], { type: "text/plain;charset=utf-8" }));
             const a = document.createElement("a"); a.href = url; a.download = "jaslinda-enquiry.txt"; a.click();
             window.setTimeout(() => URL.revokeObjectURL(url), 1000);
           }}>Download .txt</button>
-          {mailto && <a className="btn btn-ghost" href={mailto}>Open in email app</a>}
-          <button type="button" className="ulink px-2 py-3 font-semibold" onClick={() => setState("idle")}>Edit enquiry</button>
+          {mailto && <a className="btn btn-ghost text-navy" href={mailto}>Open in email app</a>}
+          <button type="button" className="ulink px-2 py-3 font-semibold text-navy" onClick={() => setState("idle")}>Edit enquiry</button>
         </div>
+        {file && <p className="mt-5 text-sm text-navy/65">Remember to attach <strong className="font-semibold text-navy">{file.name}</strong> when you send — the summary mentions it, but the file itself stays with you.</p>}
       </div>
     );
   }
 
   if (state === "sent") {
     return (
-      <div className="rounded-[24px] bg-vermilion p-10 text-ink md:p-14" role="status">
+      <div className="rounded-[24px] bg-lime p-10 text-navy md:p-14" role="status">
         <p className="mono">{viaMail ? "Almost done" : "Enquiry received"}</p>
-        <p className="display fs-l mt-6">{viaMail ? "Your email is ready to send." : <>Thank you. We&apos;ll be in touch.</>}</p>
-        <p className="mt-6 max-w-lg text-lg">{viaMail
+        <p className="display-serif mt-6 text-[clamp(2rem,4vw,3.6rem)] leading-[1.02]">{viaMail ? "Your email is ready to send." : <>Thank you. We&apos;ll be in touch.</>}</p>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed">{viaMail
           ? <>We&apos;ve opened your email app with your brief filled in. Press send there to reach us{file ? ", and attach your file" : ""}. If nothing opened, write to <a className="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</>
           : <>A member of the team will read your brief personally and reply by email. If it&apos;s urgent, mention that in a follow-up and we&apos;ll prioritise it.</>}</p>
-        <button onClick={() => { setViaMail(false); setState("idle"); form.current?.reset(); setSelected([]); setFile(null); }} className="mono mt-10 underline">Send another enquiry</button>
+        <button onClick={() => { setViaMail(false); setState("idle"); setSnapshot({ name: "", email: "", company: "", description: "" }); setSelected([]); setFile(null); setBudget(""); setTimeline(""); }} className="mono mt-10 underline">Send another enquiry</button>
       </div>
     );
   }
 
-  const field = "w-full border-b border-paper/25 bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-paper/30 focus:border-vermilion aria-[invalid=true]:border-vermilion";
-  const Err = ({ k }: { k: keyof Errors }) => errors[k] ? <p id={`${k}-err`} className="mt-2 text-sm text-vermilion">{errors[k]}</p> : null;
+  const field = "w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-lg text-navy outline-none transition-colors placeholder:text-navy/35 focus:border-blue focus:ring-2 focus:ring-blue/25 aria-[invalid=true]:border-red-600";
+  const label = "mono mb-2 block text-navy/60";
+  const Err = ({ k }: { k: keyof Errors }) => errors[k] ? <p id={`${k}-err`} className="mt-2 text-sm font-medium text-red-700">{errors[k]}</p> : null;
+  const Legend = ({ n, children }: { n: string; children: React.ReactNode }) => (
+    <legend className="mb-7 flex items-center gap-3">
+      <span aria-hidden className="mono shrink-0 text-blue">{n}</span>
+      <span className="mono text-navy/70">{children}</span>
+    </legend>
+  );
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className="space-y-16" encType="multipart/form-data">
+    <form ref={form} onSubmit={submit} noValidate className="card space-y-14 p-6 md:p-10" encType="multipart/form-data">
       {!connected && (
-        <div className="rounded-2xl border border-vermilion/50 bg-vermilion/10 p-5 text-sm leading-relaxed" role="note">
-          <strong>Online sending is not connected yet.</strong> Fill this in and we will prepare a clean enquiry summary for you to copy, download, or open in your email app. Nothing is sent or stored by this page. {responseNote}
+        <div className="rounded-2xl border border-blue/30 bg-blue/5 p-5 text-sm leading-relaxed text-navy" role="note">
+          <strong className="font-semibold">Online sending is not connected yet — here is the short way round it.</strong>{" "}
+          Step 1: fill this in. Step 2 (the button below) prepares a clean enquiry summary for you to copy, download, or open in your email app (step 3). Nothing is sent or stored by this page. {responseNote}
         </div>
       )}
       <fieldset>
-        <legend className="mono mb-8 flex items-center gap-3 text-paper/60"><span className="text-vermilion">01</span> About you</legend>
-        <div className="grid gap-8 md:grid-cols-2">
-          <label className="block"><span className="sr-only">Name</span><input name="name" autoComplete="name" placeholder="Your name *" className={field} aria-invalid={!!errors.name} aria-describedby="name-err" /><Err k="name" /></label>
-          <label className="block"><span className="sr-only">Email</span><input name="email" type="email" autoComplete="email" placeholder="Email address *" className={field} aria-invalid={!!errors.email} aria-describedby="email-err" /><Err k="email" /></label>
-          <label className="block md:col-span-2"><span className="sr-only">Company or brand</span><input name="company" autoComplete="organization" placeholder="Company or brand" className={field} /></label>
+        <Legend n="01">About you</Legend>
+        <div className="grid gap-6 md:grid-cols-2">
+          <label className="block"><span className={label}>Your name *</span><input name="name" autoComplete="name" defaultValue={snapshot.name} placeholder="Your name" className={field} aria-invalid={!!errors.name} aria-describedby="name-err" /><Err k="name" /></label>
+          <label className="block"><span className={label}>Email address *</span><input name="email" type="email" autoComplete="email" defaultValue={snapshot.email} placeholder="Email address" className={field} aria-invalid={!!errors.email} aria-describedby="email-err" /><Err k="email" /></label>
+          <label className="block md:col-span-2"><span className={label}>Company or brand <span className="normal-case tracking-normal text-navy/45">(optional)</span></span><input name="company" autoComplete="organization" defaultValue={snapshot.company} placeholder="Company or brand" className={field} /></label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend className="mono mb-3 flex items-center gap-3 text-paper/60"><span className="text-vermilion">02</span> What do you need? <span className="normal-case tracking-normal text-paper/40">— choose as many as apply</span></legend>
+        <Legend n="02">What do you need? <span className="normal-case tracking-normal text-navy/45">— choose as many as apply</span></Legend>
         {selected.length > 0 && (
-          <ul className="mb-5 mt-5 flex flex-wrap gap-2" aria-label="Selected services">
-            {selected.map((s) => <li key={s}><button type="button" onClick={() => toggle(s)} className="flex items-center gap-2 rounded-full bg-vermilion px-3.5 py-1.5 text-sm text-ink" aria-label={`Remove ${s}`}>{s} <span aria-hidden>×</span></button></li>)}
+          <ul className="mb-5 flex flex-wrap gap-2" aria-label="Selected services">
+            {selected.map((s) => <li key={s}><button type="button" onClick={() => toggle(s)} className="flex items-center gap-2 rounded-full bg-navy px-3.5 py-1.5 text-sm text-mist" aria-label={`Remove ${s}`}><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />{s} <span aria-hidden>×</span></button></li>)}
           </ul>
         )}
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Departments">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Departments">
           {departments.map((d) => {
             const v = `${d.shortName} (general)`;
             const on = selected.includes(v);
-            return <button type="button" key={d.slug} onClick={() => toggle(v)} aria-pressed={on} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-paper bg-paper text-ink" : "border-paper/25 hover:border-paper"}`}><span className="mono mr-1.5 text-[0.6rem]" style={{ color: on ? undefined : d.accent }}>{d.number}</span>{d.shortName}</button>;
+            return <button type="button" key={d.slug} onClick={() => toggle(v)} aria-pressed={on} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${on ? "border-navy bg-navy text-mist" : "border-navy/20 bg-white text-navy hover:border-blue"}`}><span className="mono mr-1.5 text-[0.6rem]" style={{ color: on ? "#C8E64A" : d.accent }}>{d.number}</span>{d.shortName}</button>;
           })}
         </div>
         <div className="relative mt-6">
-          <label htmlFor="svc-search" className="sr-only">Search specific services</label>
-          <input id="svc-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Or search specific services — e.g. “Klaviyo”, “KDP formatting”, “n8n”" className={field} aria-invalid={!!errors.services} aria-describedby="services-err" autoComplete="off" />
+          <label htmlFor="svc-search" className={label}>Or search specific services</label>
+          <input id="svc-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. “Klaviyo”, “KDP formatting”, “n8n”" className={field} aria-invalid={!!errors.services} aria-describedby="services-err" autoComplete="off" />
           {matches.length > 0 && (
             <ul className="mt-3 grid gap-1 sm:grid-cols-2">
               {matches.map(({ s, d }) => {
                 const on = selected.includes(s);
-                return <li key={d.slug + s}><button type="button" onClick={() => toggle(s)} aria-pressed={on} className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${on ? "bg-paper text-ink" : "bg-paper/5 hover:bg-paper/10"}`}><span>{s}</span><span className="mono text-[0.6rem] opacity-60">{on ? "Added ✓" : d.shortName}</span></button></li>;
+                return <li key={d.slug + s}><button type="button" onClick={() => toggle(s)} aria-pressed={on} className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors ${on ? "bg-navy text-mist" : "bg-mist text-navy hover:bg-blue/10"}`}><span>{s}</span><span className="mono text-[0.6rem] opacity-70">{on ? "Added ✓" : d.shortName}</span></button></li>;
               })}
             </ul>
           )}
@@ -197,47 +238,48 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
       </fieldset>
 
       <fieldset>
-        <legend className="mono mb-8 flex items-center gap-3 text-paper/60"><span className="text-vermilion">03</span> Your project</legend>
-        <label className="block"><span className="sr-only">Project description</span>
-          <textarea name="description" rows={6} placeholder="Tell us about the project — goals, audience, what exists today, any links… *" className={`${field} resize-y`} aria-invalid={!!errors.description} aria-describedby="description-err" />
+        <Legend n="03">Your project</Legend>
+        <label className="block"><span className={label}>Project description *</span>
+          <textarea name="description" rows={6} defaultValue={snapshot.description} placeholder="Tell us about the project — goals, audience, what exists today, any links…" className={`${field} resize-y`} aria-invalid={!!errors.description} aria-describedby="description-err" />
           <Err k="description" />
         </label>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div role="radiogroup" aria-label="Estimated budget">
-            <p className="mono mb-4 text-paper/50">Estimated budget</p>
-            <div className="flex flex-wrap gap-2">{budgets.map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} onClick={() => setBudget(budget === b ? "" : b)} className={`rounded-full border px-3.5 py-2 text-sm ${budget === b ? "border-vermilion bg-vermilion text-ink" : "border-paper/25 hover:border-paper"}`}>{b}</button>)}</div>
+            <p className="mono mb-4 text-navy/60">Estimated budget</p>
+            <div className="flex flex-wrap gap-2">{budgets.map((b) => <button type="button" key={b} role="radio" aria-checked={budget === b} onClick={() => setBudget(budget === b ? "" : b)} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${budget === b ? "border-navy bg-navy text-mist" : "border-navy/20 bg-white text-navy hover:border-blue"}`}>{b}</button>)}</div>
           </div>
           <div role="radiogroup" aria-label="Timeline">
-            <p className="mono mb-4 text-paper/50">Timeline</p>
-            <div className="flex flex-wrap gap-2">{timelines.map((t) => <button type="button" key={t} role="radio" aria-checked={timeline === t} onClick={() => setTimeline(timeline === t ? "" : t)} className={`rounded-full border px-3.5 py-2 text-sm ${timeline === t ? "border-vermilion bg-vermilion text-ink" : "border-paper/25 hover:border-paper"}`}>{t}</button>)}</div>
+            <p className="mono mb-4 text-navy/60">Timeline</p>
+            <div className="flex flex-wrap gap-2">{timelines.map((t) => <button type="button" key={t} role="radio" aria-checked={timeline === t} onClick={() => setTimeline(timeline === t ? "" : t)} className={`rounded-full border px-3.5 py-2 text-sm transition-colors ${timeline === t ? "border-navy bg-navy text-mist" : "border-navy/20 bg-white text-navy hover:border-blue"}`}>{t}</button>)}</div>
           </div>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend className="mono mb-8 flex items-center gap-3 text-paper/60"><span className="text-vermilion">04</span> Attachment <span className="normal-case tracking-normal text-paper/40">— optional · PDF, image, DOC, TXT or ZIP · max 5 MB</span></legend>
+        <Legend n="04">Attachment <span className="normal-case tracking-normal text-navy/45">— optional · PDF, image, DOC, TXT or ZIP · max 5 MB</span></Legend>
         <label
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) setFile(f); }}
-          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed p-10 text-center transition-colors ${drag ? "border-vermilion bg-vermilion/10" : "border-paper/25 hover:border-paper/60"}`}
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed p-10 text-center text-navy transition-colors ${drag ? "border-blue bg-blue/5" : "border-navy/25 bg-mist/60 hover:border-blue"}`}
         >
           <input type="file" name="file" className="sr-only" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.txt,.zip" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-          {file ? <><span className="font-semibold">{file.name}</span><span className="mono text-paper/50">{(file.size / 1024 / 1024).toFixed(2)} MB · click to replace</span></> : <><span>Drop a brief, sketch or reference here</span><span className="mono text-paper/50">or click to browse</span></>}
+          {file ? <><span className="font-semibold">{file.name}</span><span className="mono text-navy/55">{(file.size / 1024 / 1024).toFixed(2)} MB · click to replace</span></> : <><span>Drop a brief, sketch or reference here</span><span className="mono text-navy/55">or click to browse</span></>}
         </label>
         <Err k="file" />
+        {!connected && file && <p className="mt-3 text-sm text-navy/65">Since sending is not connected, this file stays on your device — attach it yourself when you send the summary.</p>}
       </fieldset>
 
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-      <div className="flex flex-col gap-4 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-md text-sm text-paper/50">{connected ? "By sending, you agree we may store your details to reply to this enquiry. We never share them." : "Your details stay in your browser until you copy, download, or email the prepared summary yourself."}</p>
+      <div className="flex flex-col gap-4 border-t border-navy/10 pt-8 md:flex-row md:items-center md:justify-between">
+        <p className="max-w-md text-sm leading-relaxed text-navy/60">{connected ? "By sending, you agree we may store your details to reply to this enquiry. We never share them." : "Your details stay in your browser until you copy, download, or email the prepared summary yourself."}</p>
         <button disabled={state === "sending"} className="btn btn-solid justify-center !px-10 !py-5 text-base disabled:opacity-60">
-          {state === "sending" ? "Sending…" : connected ? <>Send enquiry <span className="arrow">→</span></> : <>Prepare my enquiry summary <span className="arrow">→</span></>}
+          {state === "sending" ? "Sending…" : connected ? <>Send enquiry <span className="arrow">→</span></> : <>Step 2 · Prepare my enquiry summary <span className="arrow">→</span></>}
         </button>
       </div>
       <div role="alert" aria-live="assertive">
         {state === "error" && message && (
-          <p className="rounded-xl border border-vermilion/50 bg-vermilion/10 p-4 text-sm">
+          <p className="rounded-xl border border-red-600/40 bg-red-50 p-4 text-sm text-red-800">
             {message}
             {fallbackEmail && <> You can also email <a className="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</>}
           </p>

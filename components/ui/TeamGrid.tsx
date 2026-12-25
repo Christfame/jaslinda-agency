@@ -36,7 +36,7 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
                     <span aria-hidden className="serif-i grid h-full w-full place-items-center text-7xl text-mist/85">{m.name.charAt(0)}</span>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <p className="text-lg font-semibold leading-tight text-navy">{m.name}</p>
                   <p className="mt-1 text-sm text-slate">{m.role}</p>
                   {d && (
@@ -67,11 +67,11 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
                 data-cursor={d.shortName}
               >
                 <span aria-hidden className="h-1 shrink-0" style={{ background: `linear-gradient(90deg, ${accent}, transparent 85%)` }} />
-                <div className="relative aspect-[4/3] overflow-hidden bg-navy">
+                <div className="relative aspect-[16/10] overflow-hidden bg-navy">
                   <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/45 to-transparent" />
                 </div>
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <p className="mono flex items-center gap-2 text-[0.65rem] text-slate">
                     <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: accent, boxShadow: `0 0 0 3px ${accent}30` }} />
                     {d.number}
