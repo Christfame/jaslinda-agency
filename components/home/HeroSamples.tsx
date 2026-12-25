@@ -61,10 +61,10 @@ function Ctas({ dark = true, secondary = "See real client work" }: { dark?: bool
   );
 }
 
-function Eyebrow({ children, dark = true }: { children: React.ReactNode; dark?: boolean }) {
+function Eyebrow({ children, dark = true, dot = "#F2471B" }: { children: React.ReactNode; dark?: boolean; dot?: string }) {
   return (
     <p className={`mono flex items-center gap-3 ${dark ? "text-paper/80" : "text-ink/70"}`}>
-      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-vermilion" />
+      <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: dot, boxShadow: `0 0 0 4px ${dot}2e` }} />
       {children}
     </p>
   );
@@ -84,7 +84,7 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   };
 
   return (
-    <figure className="overflow-hidden rounded-[20px] border border-paper/20 bg-ink-2 shadow-[0_50px_100px_-50px_rgba(0,0,0,.9)]">
+    <figure className="overflow-hidden rounded-[20px] border border-[#7CF2C4]/25 bg-ink-2 shadow-[0_50px_100px_-50px_rgba(0,0,0,.9),0_24px_60px_-40px_rgba(124,242,196,.45)]">
       <div className={`relative w-full ${tall ? "aspect-[16/10]" : "aspect-video"}`}>
         <video
           ref={videoEl}
@@ -125,8 +125,9 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   );
 }
 
-function ProjectCard({ project, className = "", eager = false, decorative = false }: { project: HeroProject; className?: string; eager?: boolean; decorative?: boolean }) {
-  const cardClass = `group block overflow-hidden rounded-[18px] border border-paper/15 bg-ink-2 text-paper shadow-[0_35px_70px_-35px_rgba(0,0,0,.85)] ${className}`;
+function ProjectCard({ project, className = "", eager = false, decorative = false, accent = "#F2471B" }: { project: HeroProject; className?: string; eager?: boolean; decorative?: boolean; accent?: string }) {
+  const cardClass = `group block overflow-hidden rounded-[18px] border bg-ink-2 text-paper ${className}`;
+  const cardStyle = { borderColor: `${accent}66`, boxShadow: `0 35px 70px -35px rgba(0,0,0,.85), 0 18px 44px -28px ${accent}` };
   const inner = (
     <>
       <span className="relative block aspect-[16/10] overflow-hidden">
@@ -137,21 +138,22 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
           decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
         />
-        <span className="mono absolute left-3 top-3 rounded-full bg-ink/75 px-3 py-1.5 text-paper backdrop-blur">Client work</span>
+        <span className="mono absolute left-3 top-3 rounded-full px-3 py-1.5 text-ink shadow-lg" style={{ background: accent }}>Client work</span>
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-1" style={{ background: `linear-gradient(90deg, ${accent}, transparent 78%)` }} />
       </span>
       <span className="flex items-baseline justify-between gap-4 px-4 py-3.5">
         <span className="min-w-0">
           <strong className="block truncate text-[0.95rem]">{project.title}</strong>
           <span className="mt-0.5 block truncate text-sm text-paper/60">{project.sector}</span>
         </span>
-        <span aria-hidden className="shrink-0 text-vermilion transition-transform duration-500 group-hover:translate-x-1">→</span>
+        <span aria-hidden className="shrink-0 transition-transform duration-500 group-hover:translate-x-1" style={{ color: accent }}>→</span>
       </span>
     </>
   );
   return decorative ? (
-    <div className={cardClass} aria-hidden>{inner}</div>
+    <div className={cardClass} style={cardStyle} aria-hidden>{inner}</div>
   ) : (
-    <Link href={`/work/${project.slug}`} className={cardClass} aria-label={`${project.title} — real client project case study`}>
+    <Link href={`/work/${project.slug}`} className={cardClass} style={cardStyle} aria-label={`${project.title} — real client project case study`}>
       {inner}
     </Link>
   );
@@ -163,17 +165,19 @@ function EditorialCards({ projects }: { projects: HeroProject[] }) {
   if (!lead) return null;
   return (
     <div className="relative lg:min-h-[620px]" aria-label="Real client portfolio">
-      <div className="grid gap-5 sm:grid-cols-2 lg:block">
-        <ProjectCard project={lead} className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
-        {second && <ProjectCard project={second} className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />}
-        {third && <ProjectCard project={third} className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />}
+      <div aria-hidden className="pointer-events-none absolute -right-10 top-6 h-72 w-72 rounded-full bg-[#2F6FED]/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -left-6 bottom-10 h-64 w-64 rounded-full bg-[#E23B6B]/15 blur-3xl" />
+      <div className="relative grid gap-5 sm:grid-cols-2 lg:block">
+        <ProjectCard project={lead} accent="#F4C06A" className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
+        {second && <ProjectCard project={second} accent="#7CF2C4" className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />}
+        {third && <ProjectCard project={third} accent="#F2471B" className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />}
       </div>
       <p className="mono mt-6 text-ink/55 lg:absolute lg:-bottom-10 lg:left-2 lg:mt-0">Real client websites · no invented results</p>
     </div>
   );
 }
 
-export type HeroServiceChip = { label: string; href: string };
+export type HeroServiceChip = { label: string; href: string; accent?: string };
 
 /**
  * Homepage hero — the chosen Sample B editorial split, adapted to cover every
@@ -200,23 +204,30 @@ export function HomepageHero({
 }) {
   return (
     <>
-      <section className="env-paper grain relative overflow-hidden pb-20 pt-[calc(var(--header-h)+2.5rem)] md:pb-28 md:pt-[calc(var(--header-h)+4rem)]" aria-label="Jaslinda Agency">
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-vermilion/10 blur-3xl" />
+      <section className="env-paper grain relative overflow-hidden pb-20 pt-[calc(var(--header-h)+2.5rem)] md:pb-28 md:pt-[calc(var(--header-h)+4rem)]" aria-label="Jaslinda Agency" style={{ background: "linear-gradient(155deg, #F3ECDD 0%, #EFE9DF 42%, #E9EDE4 78%, #E6E8EC 100%)" }}>
+        {/* Ambient department-colour glows — low opacity, behind everything. */}
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-1/4 h-[28rem] w-[28rem] rounded-full bg-vermilion/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute right-[-6rem] top-[-4rem] h-[24rem] w-[24rem] rounded-full bg-[#2F6FED]/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute bottom-[-8rem] left-1/3 h-[22rem] w-[22rem] rounded-full bg-[#7CF2C4]/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute bottom-10 right-1/4 h-56 w-56 rounded-full bg-[#E23B6B]/10 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute left-[42%] top-10 h-40 w-40 rounded-full bg-[#F4C06A]/25 blur-3xl" />
         <div className="wrap relative z-[3] grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Eyebrow dark={false}>{eyebrow}</Eyebrow>
             <h1 className="mt-8 max-w-[12ch] text-[clamp(2.7rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-              Built to be <span className="serif-i font-normal">chosen.</span>
+              Built to be <span className="serif-i text-gradient-brand font-normal">chosen.</span>
             </h1>
-            <div aria-hidden className="mt-9 h-px w-24 bg-vermilion" />
+            <div aria-hidden className="accent-rule mt-9 h-1 w-28 rounded-full" />
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">{statement}</p>
             <ul className="mt-8 flex max-w-xl flex-wrap gap-2" aria-label="What we do">
               {services.map((s) => (
                 <li key={s.href}>
                   <Link
                     href={s.href}
-                    className="mono inline-block rounded-full border border-ink/20 px-3.5 py-2 text-ink/75 transition-colors duration-300 hover:border-vermilion hover:text-vermilion"
+                    className="chip-accent mono inline-flex items-center gap-2 rounded-full px-3.5 py-2"
+                    style={{ ["--chip" as string]: s.accent ?? "#F2471B" }}
                   >
+                    <span aria-hidden className="chip-dot h-1.5 w-1.5 shrink-0 rounded-full" />
                     {s.label}
                   </Link>
                 </li>
@@ -225,14 +236,14 @@ export function HomepageHero({
             <div className="mt-9"><Ctas dark={false} /></div>
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-ink/15 pt-6">
               {[
-                [String(clientCount), "real client projects"],
-                [String(sampleCount), "labelled samples & concepts"],
-                ["10", "departments, one studio"],
-              ].map(([n, label]) => (
-                <div key={label}>
+                [String(clientCount), "real client projects", "#C9330D"],
+                [String(sampleCount), "labelled samples & concepts", "#1F6B4A"],
+                ["10", "departments, one studio", "#2F4BD7"],
+              ].map(([n, label, colour]) => (
+                <div key={label} className="border-t-2 pt-3" style={{ borderColor: colour }}>
                   <dt className="sr-only">{label}</dt>
-                  <dd className="display text-4xl tracking-[-0.04em]">{n}</dd>
-                  <dd className="mt-1 text-sm leading-snug text-ink/60">{label}</dd>
+                  <dd className="display text-4xl tracking-[-0.04em]" style={{ color: colour }}>{n}</dd>
+                  <dd className="mt-1 text-sm leading-snug text-ink/65">{label}</dd>
                 </div>
               ))}
             </dl>
@@ -244,13 +255,16 @@ export function HomepageHero({
       </section>
 
       {/* Welcome film — proof a visitor can choose to watch, never a gate. */}
-      <section className="env-ink relative overflow-hidden py-16 md:py-20" aria-label="Welcome film">
-        <div aria-hidden className="pointer-events-none absolute -right-48 -top-56 h-[32rem] w-[32rem] rounded-full bg-vermilion/15 blur-3xl" />
+      <section className="relative overflow-hidden py-16 text-paper md:py-20" aria-label="Welcome film" style={{ background: "linear-gradient(135deg, #0D0C0A 0%, #0A0F1C 48%, #0E2A2B 100%)" }}>
+        <div aria-hidden className="pointer-events-none absolute -right-48 -top-56 h-[32rem] w-[32rem] rounded-full bg-vermilion/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -left-32 bottom-[-10rem] h-[26rem] w-[26rem] rounded-full bg-[#7CF2C4]/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute left-1/3 top-[-6rem] h-64 w-64 rounded-full bg-[#F4C06A]/15 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute bottom-[-6rem] right-1/4 h-56 w-56 rounded-full bg-[#2F6FED]/20 blur-3xl" />
         <div className="wrap relative z-[3] grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Eyebrow>The welcome film</Eyebrow>
+            <Eyebrow dot="#7CF2C4">The welcome film</Eyebrow>
             <h2 className="mt-6 max-w-[12ch] text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.035em]">
-              See the studio <span className="serif-i font-normal">in motion.</span>
+              See the studio <span className="serif-i text-gradient-light font-normal">in motion.</span>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/75">
               Websites, video, branding, automation and publishing — one team, one brief, one standard. Watch the film when you want the showreel; the offer above is the short version.

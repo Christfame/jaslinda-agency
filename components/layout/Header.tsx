@@ -93,8 +93,8 @@ export default function Header({ departments, socials, email }: { departments: D
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className="fixed inset-0 z-[75] hidden flex-col bg-ink text-paper"
-        style={{ clipPath: "inset(0% 0% 100% 0%)" }}
+        className="fixed inset-0 z-[75] hidden flex-col text-paper"
+        style={{ clipPath: "inset(0% 0% 100% 0%)", background: "linear-gradient(150deg, #0D0C0A 0%, #10131F 55%, #0E2A2B 115%)" }}
         data-lenis-prevent
       >
         <div className="wrap grid flex-1 grid-cols-12 gap-6 overflow-y-auto pb-8 pt-[calc(var(--header-h)+2rem)]">
@@ -111,7 +111,7 @@ export default function Header({ departments, socials, email }: { departments: D
                         onFocus={() => setHovered(i)}
                         className={`group flex items-baseline gap-4 py-1.5 transition-[opacity,transform] duration-500 md:py-2 ${hovered !== null && hovered !== i ? "opacity-75" : ""}`}
                       >
-                        <span className="mono w-8 shrink-0 text-vermilion">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="mono w-8 shrink-0" style={{ color: ["#F2471B", "#7CF2C4", "#F4C06A", "#FF8FB4", "#8FB4FF", "#C6F432", "#FF8A3D"][i % 7] }}>{String(i + 1).padStart(2, "0")}</span>
                         <span className="display text-[clamp(2.2rem,6.4vw,5.6rem)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-4">
                           {item.label}
                         </span>
@@ -132,8 +132,9 @@ export default function Header({ departments, socials, email }: { departments: D
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 {departments.map((d) => (
                   <li key={d.slug}>
-                    <Link href={`/services/${d.slug}`} className="group inline-flex items-baseline gap-2">
-                      <span className="mono" style={{ color: d.accent }}>{d.number}</span>
+                    <Link href={`/services/${d.slug}`} className="group inline-flex items-center gap-2">
+                      <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-150" style={{ background: d.accent, boxShadow: `0 0 0 3px ${d.accent}2e` }} />
+                      <span className="mono" style={{ color: `color-mix(in oklab, ${d.accent} 72%, white)` }}>{d.number}</span>
                       <span className="ulink">{d.shortName}</span>
                     </Link>
                   </li>

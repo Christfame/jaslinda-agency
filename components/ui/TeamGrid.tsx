@@ -36,11 +36,12 @@ export default function TeamGrid({ members, departments, limit }: { members: Tea
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5" data-stagger>
         {seats.map((d) => (
           <li key={d.slug}>
-            <Link href={`/services/${d.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl p-4" style={{ background: d.theme.bg, color: d.theme.fg }} data-cursor={d.shortName}>
+            <Link href={`/services/${d.slug}`} className="group relative block aspect-[3/4] overflow-hidden rounded-2xl border p-4" style={{ background: d.theme.bg, color: d.theme.fg, borderColor: `${d.theme.accent}66`, boxShadow: `0 24px 50px -34px ${d.theme.accent}` }} data-cursor={d.shortName}>
               <DeptMedia slug={d.slug} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${d.theme.bg} 8%, ${d.theme.bg}cc 30%, transparent 62%)` }} />
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: `linear-gradient(90deg, ${d.theme.accent}, transparent 82%)` }} />
               <div className="absolute inset-x-4 bottom-4">
-                <p className="mono" style={{ color: d.theme.accent }}>{d.number}</p>
+                <p className="mono inline-flex items-center gap-2"><span aria-hidden className="h-2 w-2 rounded-full" style={{ background: d.theme.accent, boxShadow: `0 0 0 4px ${d.theme.accent}30` }} /><span style={{ color: `color-mix(in oklab, ${d.theme.accent} 68%, ${d.theme.fg})` }}>{d.number}</span></p>
                 <p className="mt-1 text-lg font-semibold leading-tight">{d.shortName} specialists</p>
                 <p className="mono mt-2 text-[0.6rem] opacity-60">Profiles coming soon</p>
               </div>

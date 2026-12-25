@@ -2,9 +2,11 @@
 
 /* ─────────────────────────────────────────────────────────────
    JASLINDA DESIGN SYSTEM
-   Ink + Paper as the two environments, Vermilion as the brand
-   signal, Cobalt as a rare "technology" accent. Each department
-   introduces its own sub-palette through CSS variables.
+   Ink + Paper as the two environments, Vermilion as the primary
+   brand signal, and a department colour palette (mint, pink,
+   gold, blue, lime, green, oxblood, orange) woven through the
+   site at tasteful strength — glows, chips, badges, section
+   identities — never as rainbow clutter or low-contrast text.
    ───────────────────────────────────────────────────────────── */
 
 @theme {
@@ -16,6 +18,20 @@
   --color-cobalt: #2b3bff;
   --color-stone: #8c857a;
   --color-mist: #c9c1b4;
+  /* Department accents (mirrors content/departments/*.json themes) */
+  --color-mint: #7cf2c4;
+  --color-tangerine: #ff8a3d;
+  --color-pink: #e23b6b;
+  --color-forest: #1f6b4a;
+  --color-oxblood: #9c2b1e;
+  --color-gold: #f4c06a;
+  --color-azure: #2f6fed;
+  --color-lime: #c6f432;
+  /* Darker, text-safe variants for use on paper/cream */
+  --color-vermilion-deep: #c9330d;
+  --color-pink-deep: #b81f52;
+  --color-azure-deep: #2f4bd7;
+  --color-gold-deep: #8a5a00;
 
   /* One matching type family across the whole site: Archivo.
      Serif/mono aliases point to it so every heading, label, button
@@ -51,7 +67,7 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: var(--accent); color: var(--color-ink); }
+::selection { background: #f4c06a; color: var(--color-ink); }
 
 /* Typography primitives ------------------------------------------------ */
 .display {
@@ -83,6 +99,46 @@ body {
 .wrap { padding-inline: var(--gutter); }
 .hairline { border-color: color-mix(in oklab, currentColor 18%, transparent); }
 
+/* Colour system ---------------------------------------------------------- */
+/* Refined multi-colour gradient text. Dark stops keep it readable on paper;
+   the -light variant is for ink/navy backgrounds. */
+.text-gradient-brand {
+  color: var(--color-vermilion-deep);
+  background: linear-gradient(92deg, #c9330d 0%, #b81f52 52%, #2f4bd7 105%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-light {
+  color: var(--color-mint);
+  background: linear-gradient(92deg, #7cf2c4 0%, #f4c06a 55%, #ff8a3d 105%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-warm {
+  color: var(--color-tangerine);
+  background: linear-gradient(92deg, #ff8a3d 0%, #e23b6b 60%, #f4c06a 110%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Thin multi-colour rule used under headings / above the footer. */
+.accent-rule {
+  background: linear-gradient(90deg, #f2471b, #e23b6b 34%, #2f6fed 68%, #7cf2c4);
+}
+/* Department service chips: tinted fill + accent dot/border at rest,
+   stronger tint on hover/focus. Text stays ink for contrast. */
+.chip-accent {
+  background: color-mix(in oklab, var(--chip) 13%, var(--color-paper));
+  border: 1px solid color-mix(in oklab, var(--chip) 48%, var(--color-ink) 12%);
+  color: color-mix(in oklab, var(--color-ink) 88%, var(--chip));
+  transition: background 0.35s var(--ease-out-expo), border-color 0.35s, transform 0.35s var(--ease-out-expo);
+}
+.chip-accent:hover, .chip-accent:focus-visible {
+  background: color-mix(in oklab, var(--chip) 30%, var(--color-paper));
+  border-color: color-mix(in oklab, var(--chip) 75%, var(--color-ink) 18%);
+  transform: translateY(-1px);
+}
+.chip-accent .chip-dot { background: var(--chip); box-shadow: 0 0 0 3px color-mix(in oklab, var(--chip) 22%, transparent); }
+
 /* Environments ----------------------------------------------------------- */
 .env-ink { background: var(--color-ink); color: var(--color-paper); }
 .env-paper { background: var(--color-paper); color: var(--color-ink); color-scheme: light; }
@@ -96,7 +152,7 @@ html.js [data-split]:not(.is-split) { visibility: hidden; }
 html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; }
 
 /* Links ----------------------------------------------------------------- */
-.ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: background-size 0.6s var(--ease-out-expo); }
+.ulink { background: linear-gradient(90deg, #f2471b, #e23b6b 55%, #2f6fed) 0 100% / 0% 2px no-repeat; transition: background-size 0.6s var(--ease-out-expo); }
 .ulink:hover, .ulink:focus-visible { background-size: 100% 1px; }
 
 /* Buttons --------------------------------------------------------------- */
@@ -112,7 +168,7 @@ html.js [data-reveal="fade"]:not(.is-in) { opacity: 0; }
   transition: transform 0.6s var(--ease-out-expo);
 }
 .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
-.btn-solid { background: var(--accent); color: var(--color-ink); --btn-fill: var(--fg); }
+.btn-solid { background: linear-gradient(115deg, #f2471b, #ff6a2b 58%, #ff8a3d); color: var(--color-ink); --btn-fill: var(--fg); box-shadow: 0 14px 30px -16px rgba(242, 71, 27, 0.65); }
 .btn-solid:hover { color: var(--bg); }
 .btn-ghost { border: 1px solid color-mix(in oklab, currentColor 35%, transparent); --btn-fill: var(--fg); }
 .btn-ghost:hover { color: var(--bg); border-color: var(--fg); }
