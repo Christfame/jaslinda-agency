@@ -122,6 +122,8 @@ export function organizationSchema(site: { description: string; motto: string; s
       name: `${SITE_NAME} services`,
       itemListElement: DEPARTMENT_NAMES.map((name) => ({ "@type": "OfferCatalog", name })),
     },
+    ...(site.contact.email ? { email: site.contact.email } : {}),
+    ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(site.contact.email || site.contact.phone
       ? {

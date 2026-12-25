@@ -58,7 +58,7 @@ export default function ContactPage() {
             {!connected && (
               <div className="mt-8 border border-ink/25 border-l-[3px] border-l-ink bg-paper-2 p-5 text-sm leading-relaxed text-ink" role="note">
                 <strong className="font-semibold">Online sending is not connected yet.</strong>{" "}
-                This page cannot send or store your enquiry, so it prepares a summary for you to copy, download, or open in your email app instead. Three short steps, below.
+                This page cannot send or store your enquiry, so it prepares a summary for you to copy, download, or open in your email app instead — or contact us directly by email, phone or WhatsApp below. Three short steps, below.
               </div>
             )}
 
@@ -80,7 +80,7 @@ export default function ContactPage() {
               <dl className="mt-10 space-y-6 text-sm">
                 {contact.email && <div><dt className="mono mb-1 text-ink/50">Email</dt><dd><a href={`mailto:${contact.email}`} className="ulink text-xl text-ink">{contact.email}</a></dd></div>}
                 {contact.phone && <div><dt className="mono mb-1 text-ink/50">Phone</dt><dd><a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="ulink text-xl text-ink">{contact.phone}</a></dd></div>}
-                {contact.whatsapp && <div><dt className="mono mb-1 text-ink/50">WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(contact.whatsappMessage)}`} target="_blank" rel="noreferrer" className="ulink text-xl text-ink">Message us ↗</a></dd></div>}
+                {contact.whatsapp && <div><dt className="mono mb-1 text-ink/50">WhatsApp</dt><dd><a href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(contact.whatsappMessage)}`} target="_blank" rel="noreferrer" className="ulink text-xl text-ink">{contact.whatsapp} ↗</a></dd></div>}
                 {contact.location && <div><dt className="mono mb-1 text-ink/50">Location</dt><dd className="text-xl text-ink">{contact.location}</dd></div>}
                 {contact.hours && <div><dt className="mono mb-1 text-ink/50">Hours</dt><dd className="text-ink/75">{contact.hours}</dd></div>}
                 {socials.length > 0 && <div><dt className="mono mb-2 text-ink/50">Elsewhere</dt><dd className="flex flex-wrap gap-4">{socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink text-ink">{s.label}</a>)}</dd></div>}

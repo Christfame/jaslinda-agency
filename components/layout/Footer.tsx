@@ -45,7 +45,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
           <ul className="space-y-2.5">
             {contact.email && <li><a className="ulink break-all text-paper/85 transition-colors hover:text-paper-2" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
             {contact.phone && <li><a className="ulink text-paper/85 transition-colors hover:text-paper-2" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>}
-            {contact.whatsapp && <li><a className="ulink text-paper/85 transition-colors hover:text-paper-2" href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`}>WhatsApp</a></li>}
+            {contact.whatsapp && <li><a className="ulink text-paper/85 transition-colors hover:text-paper-2" href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp: {contact.whatsapp}</a></li>}
             {contact.location && <li className="text-paper/60">{contact.location}</li>}
             <li><Link className="ulink font-semibold text-paper" href="/contact">Project enquiry →</Link></li>
           </ul>

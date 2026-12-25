@@ -61,6 +61,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             departments={departments.map((d) => ({ slug: d.slug, number: d.number, shortName: d.shortName }))}
             socials={site.socials}
             email={site.contact.email}
+            phone={site.contact.phone}
+            whatsapp={site.contact.whatsapp}
           />
           <main id="main">{children}</main>
           <Footer site={site} departments={departments} />

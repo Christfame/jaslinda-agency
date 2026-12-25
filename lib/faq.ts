@@ -8,10 +8,12 @@
  * - The visible FAQ (components/seo/FaqSection.tsx) renders these strings
  *   verbatim and emits matching FAQPage JSON-LD from the same objects, so
  *   structured data can never drift from what visitors actually read.
- * - The enquiry form on /contact/ currently prepares an enquiry summary for
- *   the visitor to copy, download or send from their own email app; online
- *   sending is not connected yet. The "how do I start" answer says so.
- *   Update it in the same commit that connects a real inbox/endpoint.
+ * - Public contact (owner-supplied 2026-12-25): jaslindap@gmail.com and
+ *   +234 902 447 3111 (phone and WhatsApp). The enquiry form on /contact/
+ *   prepares an enquiry summary for the visitor to copy, download or open
+ *   in their own email app addressed to that inbox; online sending from
+ *   the form itself is not connected yet. The "how do I start" answer
+ *   says so. Update it when a real form endpoint is connected.
  */
 
 export type FaqItem = {
@@ -38,7 +40,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "How do I start a project with Jaslinda Agency?",
     answer:
-      "Start on the contact page of this website (/contact/): the project form walks you through what you need and prepares a clean enquiry summary you can copy, download or open in your own email app — online sending from the form itself is not connected yet, so nothing is submitted or stored by the page until you send that summary yourself. You can also use Ask Jas, the assistant on this site, to talk through which service fits before you enquire. From there the process is: discover (goals, audience, constraints), strategize (scope and priorities agreed in writing), create, develop, refine, and deliver with handover and documentation.",
+      "Email jaslindap@gmail.com, call or WhatsApp +234 902 447 3111, or start on the contact page of this website (/contact/): the project form walks you through what you need and prepares a clean enquiry summary you can copy, download or open in your own email app addressed to us — online sending from the form itself is not connected yet, so nothing is submitted or stored by the page until you send that summary yourself. You can also use Ask Jas, the assistant on this site, to talk through which service fits before you enquire. From there the process is: discover (goals, audience, constraints), strategize (scope and priorities agreed in writing), create, develop, refine, and deliver with handover and documentation.",
   },
   {
     question: "Can I hire Jaslinda Agency for one service, or do I need several?",

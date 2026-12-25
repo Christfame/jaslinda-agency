@@ -38,7 +38,7 @@ const c = site.contact;
 L.push("", "## Contact details (only what is published — never invent others)",
   `Email: ${c.email || "(not published yet — use the project form at /contact)"}`,
   `Phone: ${c.phone || "(not published yet)"}`,
-  `WhatsApp: ${c.whatsapp ? "available via the WhatsApp button on the site" : "(not set up yet)"}`,
+  `WhatsApp: ${c.whatsapp ? `${c.whatsapp} (https://wa.me/${c.whatsapp.replace(/\D/g, "")}) — also via the WhatsApp button on the site` : "(not set up yet)"}`,
   `Location: ${c.location || "(not published)"}`,
   `Hours: ${c.hours || "(not published)"}`,
   c.responseNote || "");

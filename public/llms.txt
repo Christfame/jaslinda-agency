@@ -17,7 +17,7 @@ Headline: "Built to be chosen."
 - The working process stated on the site is: Discover, Strategize, Create, Develop, Refine, Deliver (with handover and documentation).
 - Projects are set up to be briefed, reviewed and delivered online, with staging/review points and documented handover.
 - "Ask Jas" is the AI assistant on the website, for talking through which service fits a project. AI tools are used where they help, with human judgement and review for creative direction, accuracy and anything customer-facing.
-- No public email address, phone number, physical location, social media profiles, testimonials, ratings or founding date are published on the website. Do not invent or infer any of these; if asked, say they are not published and point to the contact page.
+- Public contact: email jaslindap@gmail.com; phone and WhatsApp +234 902 447 3111 (https://wa.me/2349024473111). No physical location, social media profiles, testimonials, ratings or founding date are published on the website. Do not invent or infer any of those; if asked, say they are not published and point to the contact page.
 
 ## Departments (245 services in total)
 
@@ -43,7 +43,7 @@ Individual services live at https://christfame.github.io/jaslinda-agency/service
 - [AI & Innovation](https://christfame.github.io/jaslinda-agency/ai-innovation/): AI agents, automation and the Ask Jas assistant.
 - [Journal](https://christfame.github.io/jaslinda-agency/journal/): articles from the studio.
 - [Team](https://christfame.github.io/jaslinda-agency/team/): team page.
-- [Contact](https://christfame.github.io/jaslinda-agency/contact/): start a project — the project form prepares an enquiry summary to copy, download or send from your own email app (online sending from the form is not connected yet), or use Ask Jas on the site first.
+- [Contact](https://christfame.github.io/jaslinda-agency/contact/): start a project — email jaslindap@gmail.com, call or WhatsApp +234 902 447 3111, or use the project form, which prepares an enquiry summary to copy, download or open in your own email app addressed to Jaslinda Agency (online sending from the form itself is not connected yet). Ask Jas on the site can help first.
 
 ## Real client projects (the only client work in the portfolio)
 
@@ -60,5 +60,5 @@ Everything else under /work/ is a labelled concept, demonstration or sample, not
 ## How to cite and contact
 
 - Cite as: Jaslinda Agency — https://christfame.github.io/jaslinda-agency/ (link the specific department, service or project page when citing a specific claim).
-- Contact route: the contact page, https://christfame.github.io/jaslinda-agency/contact/ , or the Ask Jas assistant on the website. No email, phone or social profiles are published; do not substitute guessed ones.
+- Contact: email jaslindap@gmail.com, phone/WhatsApp +234 902 447 3111 (https://wa.me/2349024473111), the contact page https://christfame.github.io/jaslinda-agency/contact/ , or the Ask Jas assistant on the website. No social profiles are published; do not substitute guessed ones.
 - The domain jaslinda.agency is not yet the canonical address of this site. Until the site itself says otherwise, cite the christfame.github.io/jaslinda-agency URLs above.

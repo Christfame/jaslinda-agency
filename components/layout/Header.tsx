@@ -11,7 +11,7 @@ import { registerGsap, prefersReducedMotion } from "@/lib/motion";
 
 type DeptLink = { slug: string; number: string; shortName: string };
 
-export default function Header({ departments, socials, email }: { departments: DeptLink[]; socials: { label: string; url: string }[]; email: string }) {
+export default function Header({ departments, socials, email, phone, whatsapp }: { departments: DeptLink[]; socials: { label: string; url: string }[]; email: string; phone: string; whatsapp: string }) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [hidden, setHidden] = useState(false);
@@ -154,6 +154,8 @@ export default function Header({ departments, socials, email }: { departments: D
               <p className="eyebrow">Start a project</p>
               <p className="display text-2xl leading-tight">Tell us what you are building.</p>
               {email && <a href={`mailto:${email}`} className="ulink w-fit break-all text-base font-medium text-ink">{email}</a>}
+              {phone && <a href={`tel:${phone.replace(/\s/g, "")}`} className="ulink w-fit text-base font-medium text-ink">{phone}</a>}
+              {whatsapp && <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="ulink w-fit text-base font-medium text-ink">WhatsApp: {whatsapp} ↗</a>}
               <div className="flex flex-wrap gap-x-5 gap-y-2">
                 {socials.filter((s) => s.url).map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="ulink mono text-stone">{s.label}</a>)}
               </div>
