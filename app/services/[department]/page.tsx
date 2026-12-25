@@ -152,7 +152,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
           <div className="col-span-12 md:col-span-6">
             <p className="mono mb-8" style={{ color: d.theme.accent }}>What you typically receive</p>
             <ul className="space-y-3" data-stagger>
-              {d.deliverables.map((x) => <li key={x} className="flex items-baseline gap-4 text-xl md:text-2xl"><span style={{ color: d.theme.accent }}>✦</span>{x}</li>)}
+              {d.deliverables.map((x) => <li key={x} className="flex items-start gap-4 text-xl md:text-2xl"><span aria-hidden className="bullet-diamond" style={{ color: d.theme.accent }} />{x}</li>)}
             </ul>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8">

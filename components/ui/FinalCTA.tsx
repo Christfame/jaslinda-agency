@@ -1,35 +1,87 @@
 import Link from "next/link";
 import Magnetic from "@/components/motion/Magnetic";
+import JBlock from "@/components/ui/JBlock";
+
+const NEEDS = [
+  "Websites",
+  "AI agents & automation",
+  "Video",
+  "Branding",
+  "Social & marketing",
+  "E-commerce",
+  "Publishing & editing",
+  "SEO & strategy",
+  "Virtual assistance",
+  "Travel & hospitality",
+] as const;
+
+const TRUST = [
+  "Real client work shown first",
+  "Samples labelled honestly",
+  "One brief across every department",
+] as const;
 
 export default function FinalCTA({ headline = "Have an idea? Let's make something remarkable.", button = "Start a project", service }: { headline?: string; button?: string; service?: string }) {
   const [q, rest] = headline.includes("?") ? [headline.split("?")[0] + "?", headline.split("?").slice(1).join("?").trim()] : ["", headline];
+  const href = service ? `/contact?service=${encodeURIComponent(service)}` : "/contact";
   return (
-    <section className="relative overflow-hidden py-[18vh] text-ink" style={{ ["--accent" as string]: "#0D0C0A", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#F2471B", background: "linear-gradient(118deg, #F2471B 0%, #E23B6B 52%, #FF8A3D 100%)" }}>
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#F4C06A]/35 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#2B3BFF]/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.12]">
-        <div className="marquee whitespace-nowrap" style={{ ["--dur" as string]: "60s" }}>
-          {Array.from({ length: 2 }, (_, k) => <span key={k} className="display pr-12 text-[32vw] leading-none">remarkable · remarkable ·</span>)}
-        </div>
-      </div>
-      <div className="wrap relative grid grid-cols-12 items-end gap-10">
-        <h2 className="col-span-12 lg:col-span-9">
-          {q && <span data-split className="serif-i block text-[clamp(2.2rem,5vw,5rem)] leading-none">{q}</span>}
-          <span data-split className="display mt-2 block text-[clamp(3rem,9vw,9.5rem)]">{rest}</span>
-        </h2>
-        <div className="col-span-12 flex lg:col-span-3 lg:justify-end">
-          <Magnetic strength={0.5}>
-            <Link
-              href={service ? `/contact?service=${encodeURIComponent(service)}` : "/contact"}
-              data-cursor="Let's go"
-              className="group grid h-44 w-44 place-items-center rounded-full bg-ink text-center text-paper transition-transform duration-700 hover:scale-105 md:h-56 md:w-56"
-            >
-              <span className="flex flex-col items-center gap-2">
-                <span className="text-lg font-semibold">{button}</span>
-                <span className="transition-transform duration-500 group-hover:-rotate-45">→</span>
-              </span>
-            </Link>
-          </Magnetic>
+    <section className="blueprint-light relative overflow-hidden py-[12vh]">
+      <div aria-hidden className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-blue/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-lime/25 blur-3xl" />
+      <div className="wrap relative">
+        <div className="card relative overflow-hidden rounded-[28px] p-8 md:p-14">
+          <JBlock className="pointer-events-none absolute -bottom-14 -right-4 hidden h-72 w-auto rotate-3 opacity-95 md:block lg:h-80" />
+          <div className="relative max-w-3xl">
+            <p className="eyebrow"><span aria-hidden className="dot" />{service ? "Enquire" : "Start a project"}</p>
+            <h2 className="mt-6">
+              {q && <span data-split className="serif-i block text-[clamp(1.9rem,4vw,3.4rem)] leading-[1.05] text-blue">{q}</span>}
+              <span data-split className="display-serif mt-2 block text-[clamp(2.7rem,6.5vw,5.6rem)] text-navy">{rest}</span>
+            </h2>
+
+            {!service && (
+              <div className="mt-10">
+                <p className="mono mb-4 text-slate">What do you need?</p>
+                <ul className="flex max-w-2xl flex-wrap gap-2.5">
+                  {NEEDS.map((label) => (
+                    <li key={label}>
+                      <Link href={`/contact?service=${encodeURIComponent(`${label} (general)`)}`} className="chip bg-white text-navy">
+                        <span aria-hidden className="chip-dot" />
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-2.5 text-sm text-slate">
+              {TRUST.map((t) => (
+                <li key={t} className="flex items-center gap-2.5">
+                  <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-lime ring-1 ring-navy/20" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Magnetic strength={0.4}>
+                <Link href={href} data-cursor="Let's go" className="btn btn-solid !px-8 !py-4 text-base">
+                  <span aria-hidden className="btn-dot" />
+                  {button}
+                  <span className="arrow">→</span>
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.5}>
+                <Link
+                  href={href}
+                  aria-label={`${button} — go to the contact page`}
+                  className="group grid h-14 w-14 place-items-center rounded-full border border-navy/15 bg-lime text-xl text-navy shadow-[0_16px_32px_-18px_rgba(10,28,56,.5)] transition-colors duration-300 hover:bg-navy hover:text-mist"
+                >
+                  <span aria-hidden className="transition-transform duration-500 group-hover:rotate-45">↗</span>
+                </Link>
+              </Magnetic>
+            </div>
+          </div>
         </div>
       </div>
     </section>

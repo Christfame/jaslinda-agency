@@ -120,7 +120,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
             <div className="p-7" style={{ background: d.theme.bg }}>
               <h3 className="mono mb-3" style={{ color: d.theme.accent }}>What you receive</h3>
               <ul className="space-y-2 leading-relaxed opacity-85">
-                {creates.slice(0, 5).map((c) => <li key={c} className="flex gap-2"><span aria-hidden style={{ color: d.theme.accent }}>✦</span>{c}</li>)}
+                {creates.slice(0, 5).map((c) => <li key={c} className="flex gap-2"><span aria-hidden className="bullet-diamond" style={{ color: d.theme.accent }} />{c}</li>)}
               </ul>
             </div>
           </div>
@@ -155,7 +155,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
                 <ul className="mt-5 grid gap-3">
                   {((sample.receives as string[] | undefined) ?? creates).slice(0, 6).map((item) => (
                     <li key={item} className="flex gap-3 leading-relaxed">
-                      <span aria-hidden style={{ color: d.theme.accent }}>✦</span>
+                      <span aria-hidden className="bullet-diamond" style={{ color: d.theme.accent }} />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -196,7 +196,7 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
           <div className="col-span-12 md:col-span-6">
             <div className="rounded-[22px] p-8 md:p-10" style={{ background: d.theme.accent, color: d.theme.bg }}>
               <h2 className="display fs-l mb-8">What we create</h2>
-              <ul className="space-y-3" data-stagger>{creates.map((c) => <li key={c} className="flex items-baseline gap-3 text-lg"><span aria-hidden>✦</span>{c}</li>)}</ul>
+              <ul className="space-y-3" data-stagger>{creates.map((c) => <li key={c} className="flex items-start gap-3 text-lg"><span aria-hidden className="bullet-diamond" />{c}</li>)}</ul>
             </div>
           </div>
         </div>

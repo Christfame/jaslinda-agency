@@ -1,62 +1,90 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { registerGsap, prefersReducedMotion } from "@/lib/motion";
 
-/** Sticky six-step process. The big numeral and progress ring follow the step in view. */
+/**
+ * Numbered process: a sticky serif heading on the left, white step cards on
+ * the right. The card nearest the middle of the viewport is active (lime
+ * dot, full opacity); the rest sit back. IntersectionObserver only — no
+ * scroll-jacking, and nothing moves for reduced-motion visitors.
+ */
 export default function Approach({ steps }: { steps: { title: string; body: string }[] }) {
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const { gsap, ScrollTrigger } = registerGsap();
-    const items = root.current!.querySelectorAll<HTMLElement>("[data-step]");
-    const triggers = Array.from(items).map((el, i) =>
-      ScrollTrigger.create({ trigger: el, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setActive(i) }),
+    const items = root.current?.querySelectorAll<HTMLElement>("[data-step]");
+    if (!items || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step));
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
     );
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion()) return;
-      items.forEach((el) => {
-        gsap.fromTo(el.querySelector("[data-step-line]"), { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "top 40%", scrub: true } });
-      });
-    }, root);
-    return () => { triggers.forEach((t) => t.kill()); ctx.revert(); };
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
-  const pct = (active + 1) / steps.length;
-  const stepColours = ["#C9330D", "#2F4BD7", "#B81F52", "#1F6B4A", "#9C2B1E", "#8A5A00"];
-  const activeColour = stepColours[active % stepColours.length];
   return (
-    <div ref={root} className="grid grid-cols-12 gap-6">
+    <div ref={root} className="grid grid-cols-12 gap-x-6 gap-y-12">
       <div className="col-span-12 md:col-span-5">
-        <div className="md:sticky md:top-[18vh]">
-          <p className="mono mb-6" style={{ color: activeColour }}>Our approach</p>
-          <div className="relative flex items-end gap-6">
-            <div className="relative h-[clamp(9rem,20vw,17rem)] overflow-hidden">
-              <div className="display flex flex-col text-[clamp(9rem,20vw,17rem)] leading-[1] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]" style={{ transform: `translateY(-${active * (100 / steps.length)}%)` }}>
-                {steps.map((_, i) => <span key={i} className="block h-[clamp(9rem,20vw,17rem)]" style={{ color: stepColours[i % stepColours.length] }}>0{i + 1}</span>)}
-              </div>
-            </div>
-            <svg viewBox="0 0 40 40" className="mb-6 h-16 w-16 -rotate-90" aria-hidden>
-              <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeOpacity=".15" strokeWidth="2" />
-              <circle cx="20" cy="20" r="17" fill="none" stroke={activeColour} strokeWidth="2.5" strokeDasharray={`${pct * 106.8} 106.8`} style={{ transition: "stroke-dasharray .7s cubic-bezier(.16,1,.3,1), stroke .5s" }} />
-            </svg>
+        <div className="md:sticky md:top-[calc(var(--header-h)+3rem)]">
+          <p className="eyebrow flex items-center gap-2.5 text-navy/70">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
+            06 / 08 · Our approach
+          </p>
+          <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.0]">
+            Six stages, <span className="accent-word">one brief.</span>
+          </h2>
+          <p data-reveal="fade" className="mt-6 max-w-sm leading-relaxed text-navy/65">
+            Every discipline works from the same brief, so nothing gets lost between design, build and launch — and you always know which stage your project is in.
+          </p>
+          <div className="mt-10 flex items-end gap-5" aria-hidden>
+            <span className="display-serif text-[clamp(4.5rem,8vw,7rem)] leading-[0.9] text-blue">
+              {String(active + 1).padStart(2, "0")}
+            </span>
+            <span className="serif-i pb-2 text-2xl text-navy/70">{steps[active]?.title}.</span>
           </div>
-          <p className="serif-i fs-l mt-2" style={{ color: activeColour }}>{steps[active].title}.</p>
-          <p className="mt-6 max-w-sm opacity-70">Six stages, one team. Every discipline works from the same brief, so nothing gets lost between design, build and launch.</p>
+          <div className="mt-6 flex gap-2" aria-hidden>
+            {steps.map((s, i) => (
+              <span
+                key={s.title}
+                className={`h-2 rounded-full transition-all duration-500 motion-reduce:transition-none ${
+                  i === active ? "w-8 bg-lime ring-1 ring-navy/20" : "w-2 bg-navy/20"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
-      <ol className="col-span-12 md:col-span-6 md:col-start-7">
-        {steps.map((s, i) => (
-          <li key={s.title} data-step className={`relative py-10 transition-opacity duration-500 md:py-[12vh] ${i === active ? "opacity-100" : "md:opacity-35"}`}>
-            <div className="mb-6 h-[3px] w-full rounded-full bg-current/15"><div data-step-line className="h-[3px] origin-left rounded-full" style={{ background: `linear-gradient(90deg, ${stepColours[i % stepColours.length]}, transparent)` }} /></div>
-            <div className="flex items-baseline gap-5">
-              <span className="mono" style={{ color: stepColours[i % stepColours.length] }}>0{i + 1}</span>
-              <h3 className="display fs-l">{s.title}</h3>
-            </div>
-            <p className="lede mt-5 max-w-lg opacity-80">{s.body}</p>
-          </li>
-        ))}
+
+      <ol className="col-span-12 flex flex-col gap-5 md:col-span-6 md:col-start-7" data-stagger>
+        {steps.map((s, i) => {
+          const isActive = i === active;
+          return (
+            <li
+              key={s.title}
+              data-step={i}
+              className={`rounded-[24px] border bg-white p-6 shadow-[0_24px_48px_-36px_rgba(10,28,56,.4)] transition-all duration-500 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none sm:p-8 ${
+                isActive ? "border-blue/40 opacity-100" : "border-navy/10 md:opacity-55"
+              } ${i % 2 === 1 ? "md:ml-10" : "md:mr-10"}`}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="display-serif text-5xl leading-none text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <span
+                  aria-hidden
+                  className={`mt-2 h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-500 motion-reduce:transition-none ${
+                    isActive ? "bg-lime ring-4 ring-lime/30" : "bg-navy/15"
+                  }`}
+                />
+              </div>
+              <h3 className="display-serif mt-5 text-3xl leading-tight">{s.title}</h3>
+              <p className="mt-3 max-w-lg leading-relaxed text-navy/65">{s.body}</p>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );

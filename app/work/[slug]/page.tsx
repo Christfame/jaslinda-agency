@@ -162,7 +162,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="wrap grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-6">
             <h2 className="display fs-l mb-8">Deliverables &amp; features</h2>
-            <ul className="space-y-3" data-stagger>{p.deliverables.map((d) => <li key={d} className="flex gap-3 border-t border-ink/15 pt-3 text-lg"><span className="text-vermilion">✦</span>{d}</li>)}</ul>
+            <ul className="space-y-3" data-stagger>{p.deliverables.map((d) => <li key={d} className="flex gap-3 border-t border-ink/15 pt-3 text-lg"><span aria-hidden className="bullet-diamond text-blue" />{d}</li>)}</ul>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8">
             {p.type === "client" && p.results.length > 0 ? (

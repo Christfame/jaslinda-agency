@@ -123,7 +123,7 @@ export default function FlagshipSample({ spec }: { spec: SampleSpec }) {
           <ul className="mt-4 grid gap-3">
             {receives.map((item) => (
               <li key={item} className="flex gap-3 leading-relaxed">
-                <span aria-hidden style={{ color: p.ac }}>✦</span>
+                <span aria-hidden className="bullet-diamond" style={{ color: p.ac }} />
                 <span>{item}</span>
               </li>
             ))}

@@ -3,6 +3,7 @@ import { HomepageHero, type HeroProject } from "@/components/home/HeroSamples";
 import DepartmentIndex from "@/components/home/DepartmentIndex";
 import HorizontalWork from "@/components/home/HorizontalWork";
 import Approach from "@/components/home/Approach";
+import BuildYours from "@/components/home/BuildYours";
 import { asset } from "@/lib/base";
 import Orb from "@/components/ui/Orb";
 import FinalCTA from "@/components/ui/FinalCTA";
@@ -20,6 +21,15 @@ export const metadata: Metadata = pageMetadata({
   description: "Jaslinda Agency is a creative technology studio with 10 departments and 245 services: websites, AI agents and automation, video, branding, marketing, e-commerce, publishing, virtual assistance and SEO. 7 real client projects shown first; samples labelled honestly.",
   path: "/",
 });
+
+function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+  return (
+    <p className={`eyebrow flex items-center gap-2.5 ${dark ? "text-mist/80" : "text-navy/70"}`}>
+      <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${dark ? "bg-lime" : "bg-blue"}`} />
+      {children}
+    </p>
+  );
+}
 
 export default function Home() {
   const site = getSite();
@@ -82,59 +92,85 @@ export default function Home() {
         sampleCount={all.length - clientProjects.length}
       />
 
-      {/* 2 · Introduction */}
-      <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[10vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF", background: "linear-gradient(160deg, #F6EEE6 0%, #EFE9DF 45%, #F3ECDD 100%)" }}>
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-[#E23B6B]/10 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -left-32 bottom-1/4 h-80 w-80 rounded-full bg-[#F4C06A]/20 blur-3xl" />
-        <div className="wrap relative grid grid-cols-12 gap-x-6 gap-y-14">
-          <p className="mono col-span-12 text-[#B81F52] md:col-span-3">{site.intro.kicker}</p>
-          <h2 data-split className="col-span-12 text-[clamp(1.9rem,3.8vw,3.9rem)] font-medium leading-[1.08] tracking-[-0.025em] md:col-span-9">{site.intro.statement}</h2>
-          <div className="relative col-span-12 h-[60vh] min-h-[420px] md:col-span-7">
-            {[d1, d2, d3].map((d, i) => (
-              <div
-                key={d.slug}
-                className="absolute overflow-hidden rounded-[20px] shadow-[0_40px_80px_-40px_rgba(0,0,0,.5)]"
-                style={{ background: d.theme.bg, color: d.theme.fg, width: ["58%", "46%", "40%"][i], aspectRatio: ["4/5", "1/1", "3/4"][i], left: ["0%", "48%", "22%"][i], top: ["0%", "14%", "46%"][i], zIndex: i === 2 ? 3 : i }}
-              >
-                <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
-                  <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" decoding="async" width={900} height={1100} className="h-full w-full object-cover" />
-                </div>
-                <span className={`mono absolute rounded-full border-l-4 bg-ink/75 px-3 py-1.5 text-paper backdrop-blur ${["left-3 top-3", "right-3 top-3", "bottom-3 left-3"][i]}`} style={{ borderLeftColor: d.theme.accent }}>{["Developers", "Designers", "Writers"][i]} · {d.shortName}</span>
-              </div>
-            ))}
+      {/* 01 · Introduction */}
+      <section id="intro" className="relative overflow-hidden bg-white pb-[8vh] pt-[12vh] text-navy">
+        <div className="wrap relative">
+          <div className="grid grid-cols-12 gap-x-6 gap-y-8">
+            <div className="col-span-12 md:col-span-3">
+              <Eyebrow>01 / 08 · {site.intro.kicker}</Eyebrow>
+            </div>
+            <h2 data-split className="display-serif col-span-12 text-[clamp(2rem,4vw,3.75rem)] leading-[1.08] md:col-span-9">
+              {site.intro.statement}
+            </h2>
           </div>
-          <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4 md:col-start-9">
-            <p data-reveal="fade" className="lede">{site.intro.body}</p>
-            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/15 bg-ink/15 text-sm" data-stagger>
-              {[[String(clientProjects.length), "real client projects", "#C9330D"], [String(all.length - clientProjects.length), "labelled samples & concepts", "#1F6B4A"], ["1", "shared brief", "#B81F52"], ["1", "design standard", "#2F4BD7"]].map(([n, l, c]) => (
-                <li key={l} className="border-t-4 bg-paper p-4" style={{ borderTopColor: c }}><span className="display block text-4xl" style={{ color: c }}>{n}</span><span className="opacity-65">{l}</span></li>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-12">
+            <div className="grid gap-5 sm:grid-cols-3 lg:col-span-7 lg:pb-12" data-stagger>
+              {[d1, d2, d3].map((d, i) => (
+                <figure
+                  key={d.slug}
+                  className={`rounded-[24px] border border-navy/10 bg-white p-2 shadow-[0_30px_60px_-40px_rgba(10,28,56,.45)] ${i === 1 ? "lg:translate-y-12" : ""} ${i === 2 ? "lg:translate-y-6" : ""}`}
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
+                    <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
+                      <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" decoding="async" width={900} height={1100} className="h-full w-full object-cover" />
+                    </div>
+                  </div>
+                  <figcaption className="mono flex items-center gap-2 px-3 py-3 text-navy/70">
+                    <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: d.theme.accent }} />
+                    {["Developers", "Designers", "Writers"][i]} · {d.shortName}
+                  </figcaption>
+                </figure>
               ))}
-            </ul>
-            <Link href="/about" className="btn btn-ghost w-fit">About the agency <span className="arrow">→</span></Link>
+            </div>
+
+            <div className="flex flex-col justify-end gap-8 lg:col-span-4 lg:col-start-9">
+              <p data-reveal="fade" className="text-lg leading-relaxed text-navy/70">{site.intro.body}</p>
+              <ul className="grid grid-cols-2 gap-3" data-stagger>
+                {[[String(clientProjects.length), "real client projects"], [String(all.length - clientProjects.length), "labelled samples & concepts"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l], i) => (
+                  <li key={l} className="rounded-[20px] bg-mist p-5">
+                    <span className="display-serif flex items-baseline gap-2 text-4xl leading-none">
+                      {n}
+                      <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${i % 2 ? "bg-blue" : "bg-lime ring-1 ring-navy/15"}`} />
+                    </span>
+                    <span className="mt-2 block text-sm leading-snug text-navy/60">{l}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/about" className="btn btn-ghost w-fit">About the agency <span className="arrow">→</span></Link>
+            </div>
           </div>
         </div>
-        <div aria-hidden className="mt-[12vh] overflow-hidden border-y border-ink/15 py-5">
+
+        <div aria-hidden className="mt-[12vh] overflow-hidden border-y border-navy/10 py-5">
           <div className="marquee" style={{ ["--dur" as string]: "70s" }}>
             {Array.from({ length: 2 }, (_, k) => (
               <span key={k} className="flex shrink-0 items-center">
-                {categories.map((c, i) => <span key={c.slug + k} className="display-cond flex items-center pr-8 text-[clamp(2rem,4vw,3.6rem)]">{c.label}<span className="ml-8" style={{ color: ["#F2471B", "#E23B6B", "#2F6FED", "#1F6B4A", "#B81F52", "#8A5A00"][i % 6] }}>✺</span></span>)}
+                {categories.map((c, i) => (
+                  <span key={c.slug + k} className="display-serif flex items-center pr-8 text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none">
+                    {c.label}
+                    <span aria-hidden className={`ml-8 inline-block h-2.5 w-2.5 shrink-0 rotate-45 rounded-[2px] ${i % 2 ? "bg-lime" : "bg-blue"}`} />
+                  </span>
+                ))}
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3 · What we do */}
-      <section className="relative overflow-hidden py-[14vh] text-paper" style={{ background: "linear-gradient(150deg, #0D0C0A 0%, #10131F 55%, #0E2A2B 115%)" }}>
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-[#2B3BFF]/15 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#E23B6B]/10 blur-3xl" />
+      {/* 02 · What we do */}
+      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy">
         <div className="wrap relative">
           <div className="mb-14 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-8">
-              <p className="mono mb-6 text-[#7CF2C4]">What we do</p>
-              <h2 data-split className="display fs-xl">Ten departments.<br /><span className="serif-i text-gradient-light font-normal tracking-normal">One</span> studio.</h2>
+              <Eyebrow>02 / 08 · What we do</Eyebrow>
+              <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+                Ten departments. <span className="accent-word">One studio.</span>
+              </h2>
             </div>
-            <p data-reveal="fade" className="col-span-12 max-w-md text-paper/70 md:col-span-4">Each department is a specialist practice with its own team, tools and portfolio — and every one of them can draw on the others.</p>
+            <p data-reveal="fade" className="col-span-12 max-w-md leading-relaxed text-navy/65 md:col-span-4">
+              Each department is a specialist practice with its own team, tools and portfolio — and every one of them can draw on the others, so the parts arrive already working together.
+            </p>
           </div>
           <DepartmentIndex
             departments={departments.map((d) => ({ slug: d.slug, number: d.number, name: d.name, shortName: d.shortName, tagline: d.tagline, theme: d.theme, motif: d.motif, count: d.services.length, top: d.services.slice(0, 4).map((s) => s.name) }))}
@@ -142,8 +178,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4 · Featured projects */}
-      <section className="border-t border-paper/10 py-[8vh] text-paper min-[900px]:py-0" style={{ background: "linear-gradient(140deg, #130B09 0%, #1C1016 52%, #0D0C0A 100%)" }}>
+      {/* 03 · Featured projects */}
+      <section className="blueprint relative overflow-hidden bg-navy py-[14vh] text-mist">
         <HorizontalWork
           projects={featured.map((p) => ({
             slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, url: p.url, images: p.images, video: p.video, videoVertical: p.videoVertical,
@@ -152,53 +188,82 @@ export default function Home() {
         />
       </section>
 
-      {/* 5 · AI & innovation */}
-      <section className="relative overflow-hidden py-[14vh]" style={{ background: "linear-gradient(145deg, #0A0F1C 0%, #0D1230 55%, #0E2A2B 115%)", color: "#E7ECF5", ["--accent" as string]: "#7CF2C4", ["--fg" as string]: "#E7ECF5", ["--bg" as string]: "#0A0F1C" }}>
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-[#2B3BFF]/25 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#E23B6B]/15 blur-3xl" />
-        <div className="wrap relative grid grid-cols-12 items-center gap-y-10">
-          <div className="relative col-span-12 aspect-square md:col-span-6">
-            <Orb className="absolute inset-0" />
-            <span className="mono absolute bottom-4 left-0 text-[#7CF2C4]">Move your pointer — it listens.</span>
+      {/* 04 · Build yours */}
+      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy" aria-label="Build your project">
+        <div className="wrap relative">
+          <BuildYours
+            departments={departments.map((d) => ({
+              slug: d.slug,
+              shortName: d.shortName,
+              label: chipLabels[d.slug] ?? d.shortName,
+              accent: d.theme.accent,
+              count: d.services.length,
+            }))}
+          />
+        </div>
+      </section>
+
+      {/* 05 · AI & innovation */}
+      <section className="blueprint relative overflow-hidden bg-navy py-[14vh] text-mist">
+        <div className="wrap relative grid grid-cols-12 items-center gap-y-12">
+          <div className="relative col-span-12 md:col-span-6">
+            <div className="relative aspect-square overflow-hidden rounded-[28px] border border-mist/10 bg-navy-2">
+              <Orb className="absolute inset-0" />
+              <span className="mono absolute bottom-5 left-5 flex items-center gap-2.5 text-mist/80">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />
+                Move your pointer — it listens.
+              </span>
+            </div>
           </div>
-          <div className="col-span-12 md:col-span-6 md:pl-8">
-            <p className="mono mb-6 text-[#7CF2C4]">AI & Innovation</p>
-            <h2 data-split className="display fs-xl">Intelligence,<br /><span className="serif-i text-gradient-light font-normal tracking-normal">applied.</span></h2>
-            <p data-reveal="fade" className="lede mt-6 max-w-lg opacity-80">We build assistants, agents, automated workflows and generative media pipelines — and we show them working. Try the demos rather than reading about them.</p>
-            <ul className="mt-10 border-t border-white/15" data-stagger>
-              {aiDemos.map((d, i) => (
-                <li key={d.k} className="border-b border-white/15">
+          <div className="col-span-12 md:col-span-6 md:pl-12">
+            <Eyebrow dark>05 / 08 · AI &amp; Innovation</Eyebrow>
+            <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+              Intelligence, <span className="serif-i text-lime">applied.</span>
+            </h2>
+            <p data-reveal="fade" className="mt-6 max-w-lg text-lg leading-relaxed text-mist/75">
+              We build assistants, agents, automated workflows and generative media pipelines — and we show them working. Try the demos rather than reading about them.
+            </p>
+            <ul className="mt-10 border-t border-mist/15" data-stagger>
+              {aiDemos.map((d) => (
+                <li key={d.k} className="border-b border-mist/15">
                   <Link href={d.href} className="group flex items-center justify-between gap-4 py-4">
-                    <span className="flex items-baseline gap-4"><span className="mono w-28 shrink-0" style={{ color: ["#7CF2C4", "#8FB4FF", "#FF8FB4", "#F4C06A", "#C6F432", "#FF8A3D"][i % 6] }}>{d.k}</span><span className="text-lg">{d.t}</span></span>
-                    <span className="transition-transform duration-500 group-hover:translate-x-2">→</span>
+                    <span className="flex min-w-0 items-baseline gap-4">
+                      <span className="mono w-28 shrink-0 text-lime">{d.k}</span>
+                      <span className="text-lg leading-snug">{d.t}</span>
+                    </span>
+                    <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-mist/25 transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-navy motion-reduce:transition-none">→</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <Magnetic className="mt-10"><Link href="/ai-innovation" className="btn btn-solid">Enter the AI lab <span className="arrow">→</span></Link></Magnetic>
+            <Magnetic className="mt-10">
+              <Link href="/ai-innovation" className="inline-flex items-center gap-2.5 rounded-full bg-lime px-6 py-3.5 font-semibold text-navy transition-colors duration-300 hover:bg-white motion-reduce:transition-none">
+                Enter the AI lab <span className="arrow">→</span>
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </section>
 
-      {/* 6 · Approach */}
-      <section className="env-paper relative overflow-hidden py-[14vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF", background: "linear-gradient(155deg, #E6ECE4 0%, #EFE9DF 52%, #E6E8EC 100%)" }}>
-        <div aria-hidden className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-[#C6F432]/20 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#2F6FED]/10 blur-3xl" />
+      {/* 06 · Approach */}
+      <section className="blueprint-light relative overflow-hidden bg-mist py-[14vh] text-navy">
         <div className="wrap relative"><Approach steps={site.approach} /></div>
       </section>
 
-      {/* 7 · Team */}
-      <section className="relative overflow-hidden py-[14vh] text-paper" style={{ background: "linear-gradient(150deg, #0D0C0A 0%, #0E2A2B 60%, #10131F 110%)" }}>
-        <div aria-hidden className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-[#F4C06A]/12 blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-[#7CF2C4]/12 blur-3xl" />
+      {/* 07 · Team */}
+      <section className="relative overflow-hidden bg-white py-[14vh] text-navy">
         <div className="wrap relative">
           <div className="mb-14 grid grid-cols-12 items-end gap-6">
             <div className="col-span-12 md:col-span-7">
-              <p className="mono mb-6 text-[#F4C06A]">The people</p>
-              <h2 data-split className="display fs-xl">Specialists who<br /><span className="serif-i text-gradient-warm font-normal tracking-normal">share a brief.</span></h2>
+              <Eyebrow>07 / 08 · The people</Eyebrow>
+              <h2 data-split className="display-serif mt-6 text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.0]">
+                Specialists who <span className="accent-word">share a brief.</span>
+              </h2>
             </div>
             <div className="col-span-12 md:col-span-5">
-              <p data-reveal="fade" className="text-paper/70">Designers, developers, editors, writers, marketers, automation engineers, researchers and assistants — organised by department, collaborating on every project.</p>
+              <p data-reveal="fade" className="max-w-md leading-relaxed text-navy/65">
+                Designers, developers, editors, writers, marketers, automation engineers, researchers and assistants — organised by department, collaborating on every project.
+              </p>
               <Link href="/team" className="btn btn-ghost mt-6">Meet the team <span className="arrow">→</span></Link>
             </div>
           </div>
@@ -206,8 +271,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 08 · Answers & questions */}
       <AnswerCards
-        eyebrow="Jaslinda Agency, in short"
+        eyebrow="08 / 08 · Jaslinda Agency, in short"
         title="What is Jaslinda Agency?"
         items={[
           { question: "What is Jaslinda Agency?", answer: "A creative technology studio with 10 departments and 245 services under one brief — so a website, its branding, content, marketing and automation are designed to work together instead of being split across disconnected freelancers." },
