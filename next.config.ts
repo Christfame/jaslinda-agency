@@ -12,6 +12,8 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const nextConfig: NextConfig = isStatic
   ? {
       reactStrictMode: true,
+      compress: true,
+      poweredByHeader: false,
       output: "export",
       trailingSlash: true,
       basePath: basePath || undefined,
@@ -20,6 +22,8 @@ const nextConfig: NextConfig = isStatic
     }
   : {
       reactStrictMode: true,
+      compress: true,
+      poweredByHeader: false,
       images: { formats: ["image/avif", "image/webp"] },
       async rewrites() {
         return [{ source: "/admin", destination: "/admin/index.html" }];

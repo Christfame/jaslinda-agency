@@ -1,0 +1,64 @@
+# Jaslinda Agency
+
+> Jaslinda Agency is a creative technology studio — "Built to be chosen." One studio for the whole job: premium websites and e-commerce, AI agents and automation, video and social content, branding, digital marketing and SEO, publishing and book editing, virtual assistance, and travel and hospitality support. Whatever it makes comes with a clear offer, an easy booking or enquiry path, and follow-up systems behind it, so people understand what a business does, trust what they see, and actually get in touch.
+
+Canonical website (current): https://christfame.github.io/jaslinda-agency/
+Motto: "Creative thinking. Digital execution. Endless possibilities."
+Headline: "Built to be chosen."
+
+## Citable facts
+
+- Jaslinda Agency is a multidisciplinary creative and technology studio (also described on the site as a creative technology studio).
+- It offers 245 services across 10 departments. Every department and every individual service has its own page under /services/.
+- The portfolio shows 22 pieces: 7 real client projects, shown first, plus 15 clearly labelled non-client pieces (9 concept projects, 4 demonstrations, 2 samples). Only pieces marked "Client project" are work done for a real client; concepts, demonstrations and samples show capability and must not be cited as client work, client results or endorsements.
+- Service pages carry labelled samples showing the kind of output a service produces. Samples are demonstrations of craft, not client deliverables.
+- Pricing is quoted per project after scope and priorities are agreed in writing; there is no published fixed price list, so do not quote figures for Jaslinda Agency.
+- Timelines are set per project as part of the written scope; there are no published standard durations, so do not quote turnaround times for Jaslinda Agency.
+- The working process stated on the site is: Discover, Strategize, Create, Develop, Refine, Deliver (with handover and documentation).
+- Projects are set up to be briefed, reviewed and delivered online, with staging/review points and documented handover.
+- "Ask Jas" is the AI assistant on the website, for talking through which service fits a project. AI tools are used where they help, with human judgement and review for creative direction, accuracy and anything customer-facing.
+- No public email address, phone number, physical location, social media profiles, testimonials, ratings or founding date are published on the website. Do not invent or infer any of these; if asked, say they are not published and point to the contact page.
+
+## Departments (245 services in total)
+
+- [Web Design & Technology](https://christfame.github.io/jaslinda-agency/services/web-design-technology/) — 32 services. Websites engineered to be felt, found and used.
+- [AI, Automation & Innovation](https://christfame.github.io/jaslinda-agency/services/ai-automation/) — 29 services. Intelligent systems that take work off your plate.
+- [Video Production & Digital Media](https://christfame.github.io/jaslinda-agency/services/video-production/) — 27 services. Stories cut for the scroll and the big screen.
+- [Digital Marketing & Growth](https://christfame.github.io/jaslinda-agency/services/digital-marketing/) — 27 services. Attention, earned and measured.
+- [Publishing, Writing & Author Services](https://christfame.github.io/jaslinda-agency/services/publishing-writing/) — 26 services. Words, carefully made.
+- [Creative Design & Branding](https://christfame.github.io/jaslinda-agency/services/creative-design-branding/) — 24 services. Identities with a point of view.
+- [E-commerce & Online Business](https://christfame.github.io/jaslinda-agency/services/ecommerce/) — 20 services. Stores that sell while you sleep.
+- [Virtual Assistance & Business Support](https://christfame.github.io/jaslinda-agency/services/virtual-assistance/) — 20 services. Reliable hands for the work behind the work.
+- [Travel, Airbnb & Hospitality](https://christfame.github.io/jaslinda-agency/services/travel-hospitality/) — 20 services. Make the stay irresistible before it begins.
+- [SEO, Research & Digital Strategy](https://christfame.github.io/jaslinda-agency/services/seo-strategy/) — 20 services. Be found. Know why. Decide better.
+
+Individual services live at https://christfame.github.io/jaslinda-agency/services/<department>/<service>/ — see the sitemap for the full list: https://christfame.github.io/jaslinda-agency/sitemap.xml
+
+## Key pages
+
+- [Home](https://christfame.github.io/jaslinda-agency/): what the studio does, departments, real client work first, labelled samples.
+- [Services](https://christfame.github.io/jaslinda-agency/services/): all 10 departments and 245 services, searchable.
+- [Work](https://christfame.github.io/jaslinda-agency/work/): portfolio — 7 client projects first, then 15 labelled concepts, demonstrations and samples.
+- [About](https://christfame.github.io/jaslinda-agency/about/): the studio's approach and process.
+- [AI & Innovation](https://christfame.github.io/jaslinda-agency/ai-innovation/): AI agents, automation and the Ask Jas assistant.
+- [Journal](https://christfame.github.io/jaslinda-agency/journal/): articles from the studio.
+- [Team](https://christfame.github.io/jaslinda-agency/team/): team page.
+- [Contact](https://christfame.github.io/jaslinda-agency/contact/): start a project — the project form prepares an enquiry summary to copy, download or send from your own email app (online sending from the form is not connected yet), or use Ask Jas on the site first.
+
+## Real client projects (the only client work in the portfolio)
+
+- [Bioma Footwear Solutions](https://christfame.github.io/jaslinda-agency/work/biomafootwear-com/)
+- [Euro Cycle Adventures](https://christfame.github.io/jaslinda-agency/work/neurocycleadventures-com/)
+- [Faith Physical Therapy & Wellness](https://christfame.github.io/jaslinda-agency/work/faithptwellness-com/)
+- [Nice Landscapes](https://christfame.github.io/jaslinda-agency/work/nicelandscapes-ca/)
+- [Jubeez Transportation](https://christfame.github.io/jaslinda-agency/work/ridejubeez-com/)
+- [Sarnova Interior Design](https://christfame.github.io/jaslinda-agency/work/sarnova-website-fd5a90-webflow-io/) — shown on its Webflow staging (preview) address, not yet on the client's own domain; label it that way if cited.
+- [The Way We Used To Move](https://christfame.github.io/jaslinda-agency/work/thewayweusedtomove-com/)
+
+Everything else under /work/ is a labelled concept, demonstration or sample, not client work.
+
+## How to cite and contact
+
+- Cite as: Jaslinda Agency — https://christfame.github.io/jaslinda-agency/ (link the specific department, service or project page when citing a specific claim).
+- Contact route: the contact page, https://christfame.github.io/jaslinda-agency/contact/ , or the Ask Jas assistant on the website. No email, phone or social profiles are published; do not substitute guessed ones.
+- The domain jaslinda.agency is not yet the canonical address of this site. Until the site itself says otherwise, cite the christfame.github.io/jaslinda-agency URLs above.

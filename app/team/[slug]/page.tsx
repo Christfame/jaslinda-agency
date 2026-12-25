@@ -6,6 +6,9 @@ import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartment, getProject, getTeam } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
 import { asset } from "@/lib/base";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { ORG_ID, absoluteAsset, absoluteUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -17,7 +20,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const m = getTeam().find((x) => x.slug === slug);
-  return m ? { title: `${m.name} — ${m.role}`, description: m.bio } : {};
+  return m
+    ? pageMetadata({ title: `${m.name} — ${m.role}`, description: m.bio, path: `/team/${m.slug}`, type: "profile", image: m.photo || undefined, imageAlt: `Portrait of ${m.name}` })
+    : pageMetadata({ title: "Team profile", description: "Team profile not found.", path: "/team", noIndex: true });
 }
 
 export default async function MemberPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,12 +33,28 @@ export default async function MemberPage({ params }: { params: Promise<{ slug: s
   const highlights = m.highlights.map(getProject).filter(Boolean);
   return (
     <div style={d ? themeVars(d.theme) : undefined} className={d ? "" : "env-ink"}>
+      <JsonLd data={[
+        webPageSchema({ path: `/team/${m.slug}`, name: `${m.name} — ${m.role}`, description: m.bio, type: "ProfilePage" }),
+        {
+          "@type": "Person",
+          "@id": `${absoluteUrl(`/team/${m.slug}`)}#person`,
+          name: m.name,
+          jobTitle: m.role,
+          description: m.bio,
+          url: absoluteUrl(`/team/${m.slug}`),
+          worksFor: { "@id": ORG_ID },
+          knowsAbout: [...m.specializations, ...m.skills],
+          ...(m.photo ? { image: absoluteAsset(m.photo) } : {}),
+          ...(m.links.some((l) => l.url) ? { sameAs: m.links.filter((l) => l.url).map((l) => l.url) } : {}),
+        },
+      ]} />
       <section className="pb-[10vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-5">
-            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-black/20">{m.photo && <img src={asset(m.photo)} alt={`Portrait of ${m.name}`} className="h-full w-full object-cover" />}</div>
+            <div className="aspect-[3/4] overflow-hidden rounded-[22px] bg-black/20">{m.photo && <img src={asset(m.photo)} alt={`Portrait of ${m.name}, ${m.role} at Jaslinda Agency`} width={900} height={1200} decoding="async" className="h-full w-full object-cover" />}</div>
           </div>
           <div className="col-span-12 flex flex-col justify-end md:col-span-7 md:pl-8">
+            <Breadcrumbs crumbs={[{ name: "Team", path: "/team" }, { name: m.name, path: `/team/${m.slug}` }]} className="mb-6" />
             <Link href="/team" className="mono ulink mb-8 w-fit opacity-70">← Team</Link>
             {d && <p className="mono mb-4" style={{ color: d.theme.accent }}>{d.number} — {d.name}</p>}
             <h1 data-split="load" className="display fs-xl">{m.name}</h1>

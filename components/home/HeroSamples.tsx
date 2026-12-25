@@ -74,14 +74,51 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
   const videoEl = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [src, setSrc] = useState(video.src);
+  // Performance: neither the poster nor the film itself is fetched until the
+  // frame is near the viewport (poster) / the visitor presses play (film),
+  // so neither competes with the hero LCP image. preload="none" alone is
+  // only a hint; deferring src/poster guarantees no download.
+  const [near, setNear] = useState(false);
+  const [started, setStarted] = useState(false);
   useEffect(() => {
     if (window.matchMedia("(max-width: 767px)").matches && video.srcMobile) setSrc(video.srcMobile);
   }, [video.srcMobile]);
 
+  useEffect(() => {
+    const el = videoEl.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const play = () => {
     setPlaying(true);
-    requestAnimationFrame(() => void videoEl.current?.play().catch(() => setPlaying(false)));
+    if (started) {
+      // Replay after the film ended: src is already set, play directly.
+      void videoEl.current?.play().catch(() => setPlaying(false));
+    } else {
+      setStarted(true);
+    }
   };
+
+  // Once started, src is set; begin playback (also covers replay after end
+  // via the native controls, which keep working as before).
+  useEffect(() => {
+    if (started) void videoEl.current?.play().catch(() => setPlaying(false));
+  }, [started]);
 
   return (
     <figure className="overflow-hidden rounded-[20px] border border-[#7CF2C4]/25 bg-ink-2 shadow-[0_50px_100px_-50px_rgba(0,0,0,.9),0_24px_60px_-40px_rgba(124,242,196,.45)]">
@@ -89,8 +126,10 @@ function FilmFrame({ video, caption, tall = false }: { video: HeroVideo; caption
         <video
           ref={videoEl}
           className="absolute inset-0 h-full w-full object-cover"
-          src={asset(src)}
-          poster={asset(video.poster) || undefined}
+          src={started ? asset(src) : undefined}
+          poster={near ? asset(video.poster) || undefined : undefined}
+          width={1600}
+          height={900}
           muted
           playsInline
           preload="none"
@@ -133,8 +172,11 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
       <span className="relative block aspect-[16/10] overflow-hidden">
         <img
           src={asset(project.image)}
-          alt={`${project.title} website`}
+          alt={decorative ? "" : `${project.title} website`}
+          width={1440}
+          height={900}
           loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "low"}
           decoding="async"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
         />
@@ -159,8 +201,13 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
   );
 }
 
-/** Real client cards stacked like printed plates — shared by Sample B and the homepage hero. */
-function EditorialCards({ projects }: { projects: HeroProject[] }) {
+/**
+ * Real client cards stacked like printed plates — shared by Sample B and the
+ * homepage hero. Only the homepage instance passes `priority`, so exactly one
+ * image on the page (the lead hero card, the likely LCP element) is eager +
+ * fetchPriority="high"; every other card image is lazy + low priority.
+ */
+function EditorialCards({ projects, priority = false }: { projects: HeroProject[]; priority?: boolean }) {
   const [lead, second, third] = [projects[5] ?? projects[0], projects[1] ?? projects[0], projects[2] ?? projects[0]];
   if (!lead) return null;
   return (
@@ -168,7 +215,7 @@ function EditorialCards({ projects }: { projects: HeroProject[] }) {
       <div aria-hidden className="pointer-events-none absolute -right-10 top-6 h-72 w-72 rounded-full bg-[#2F6FED]/20 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-6 bottom-10 h-64 w-64 rounded-full bg-[#E23B6B]/15 blur-3xl" />
       <div className="relative grid gap-5 sm:grid-cols-2 lg:block">
-        <ProjectCard project={lead} accent="#F4C06A" className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
+        <ProjectCard project={lead} accent="#F4C06A" className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager={priority} />
         {second && <ProjectCard project={second} accent="#7CF2C4" className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />}
         {third && <ProjectCard project={third} accent="#F2471B" className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />}
       </div>
@@ -249,7 +296,7 @@ export function HomepageHero({
             </dl>
           </div>
           <div className="lg:col-span-6">
-            <EditorialCards projects={projects} />
+            <EditorialCards projects={projects} priority />
           </div>
         </div>
       </section>
@@ -317,7 +364,8 @@ export function HeroSampleA({ projects, video }: SampleProps) {
             <div className="marquee gap-5 pr-5" style={{ ["--dur" as string]: "58s" }}>
               {marquee.map((project, i) => (
                 <div key={`${project.slug}-${i}`} aria-hidden={i >= projects.length} className="w-[78vw] max-w-[340px] shrink-0 sm:w-[340px]">
-                  <ProjectCard project={project} eager={i === 0} decorative={i >= projects.length} />
+                  {/* Samples page only — never eager; the homepage lead card is the sole high-priority image. */}
+                  <ProjectCard project={project} decorative={i >= projects.length} />
                 </div>
               ))}
             </div>
@@ -419,7 +467,10 @@ export function HeroSampleC({ projects, video }: SampleProps) {
                       <img
                         src={asset(project.mobileImage || project.image)}
                         alt={`${project.title} website`}
+                        width={800}
+                        height={600}
                         loading="lazy"
+                        fetchPriority="low"
                         decoding="async"
                         className="h-full w-full object-cover object-top opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                       />

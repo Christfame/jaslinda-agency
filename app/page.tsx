@@ -9,6 +9,17 @@ import FinalCTA from "@/components/ui/FinalCTA";
 import TeamGrid from "@/components/ui/TeamGrid";
 import Magnetic from "@/components/motion/Magnetic";
 import { getCategories, getDepartments, getProjects, getSite, getTeam, typeLabel } from "@/lib/content";
+import type { Metadata } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import { AnswerCards, FaqSection } from "@/components/seo/FaqSection";
+import { generalFaqs } from "@/lib/faq";
+import { itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Websites, AI Automation, Video, Branding & SEO Studio",
+  description: "Jaslinda Agency is a creative technology studio with 10 departments and 245 services: websites, AI agents and automation, video, branding, marketing, e-commerce, publishing, virtual assistance and SEO. 7 real client projects shown first; samples labelled honestly.",
+  path: "/",
+});
 
 export default function Home() {
   const site = getSite();
@@ -57,6 +68,10 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={[
+        webPageSchema({ path: "/", name: "Jaslinda Agency — creative technology studio", description: site.description }),
+        itemListSchema("Jaslinda Agency departments", departments.map((d) => ({ name: d.name, path: `/services/${d.slug}`, description: d.tagline }))),
+      ]} />
       <HomepageHero
         projects={heroProjects}
         video={site.hero.video}
@@ -82,7 +97,7 @@ export default function Home() {
                 style={{ background: d.theme.bg, color: d.theme.fg, width: ["58%", "46%", "40%"][i], aspectRatio: ["4/5", "1/1", "3/4"][i], left: ["0%", "48%", "22%"][i], top: ["0%", "14%", "46%"][i], zIndex: i === 2 ? 3 : i }}
               >
                 <div data-parallax={[6, 14, 10][i]} className="absolute -inset-[6%]">
-                  <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={asset(`/media/intro/${["developers", "designers", "writers"][i]}.jpg`)} alt={["A client website on a laptop", "A designer at work", "An open book"][i]} loading="lazy" decoding="async" width={900} height={1100} className="h-full w-full object-cover" />
                 </div>
                 <span className={`mono absolute rounded-full border-l-4 bg-ink/75 px-3 py-1.5 text-paper backdrop-blur ${["left-3 top-3", "right-3 top-3", "bottom-3 left-3"][i]}`} style={{ borderLeftColor: d.theme.accent }}>{["Developers", "Designers", "Writers"][i]} · {d.shortName}</span>
               </div>
@@ -191,6 +206,17 @@ export default function Home() {
         </div>
       </section>
 
+      <AnswerCards
+        eyebrow="Jaslinda Agency, in short"
+        title="What is Jaslinda Agency?"
+        items={[
+          { question: "What is Jaslinda Agency?", answer: "A creative technology studio with 10 departments and 245 services under one brief — so a website, its branding, content, marketing and automation are designed to work together instead of being split across disconnected freelancers." },
+          { question: "What services does Jaslinda offer?", answer: "Websites and e-commerce, AI agents and automation, video and social content, branding, digital marketing and SEO, publishing and book editing, virtual assistance, and travel and hospitality support.", href: "/services", linkLabel: "Browse all 245 services" },
+          { question: "Who is Jaslinda for?", answer: "Service businesses and growing brands that need more than one digital discipline done well — a clear offer, an easy booking or enquiry path, and follow-up systems behind it." },
+          { question: "How does working with Jaslinda start?", answer: "With a project enquiry describing what you need. We review what exists, agree scope and priorities in writing, then create, develop, refine and deliver with review points you can respond to.", href: "/contact", linkLabel: "Start a project" },
+        ]}
+      />
+      <FaqSection faqs={generalFaqs.slice(4)} eyebrow="Questions, answered directly" title="Frequently asked questions" />
       <FinalCTA headline={site.cta.headline} button={site.cta.button} />
     </>
   );

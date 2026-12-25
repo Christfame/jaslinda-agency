@@ -7,6 +7,9 @@ import FinalCTA from "@/components/ui/FinalCTA";
 import Magnetic from "@/components/motion/Magnetic";
 import { getCategories, getDepartment, getDepartments, projectsFor } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { ORG_ID, absoluteUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getDepartments().map((d) => ({ department: d.slug }));
@@ -14,7 +17,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ department: string }> }): Promise<Metadata> {
   const d = getDepartment((await params).department);
-  return d ? { title: d.name, description: `${d.tagline} ${d.intro}` } : {};
+  return d
+    ? pageMetadata({
+        title: `${d.name} Services (${d.services.length})`,
+        description: `${d.tagline} ${d.intro} Explore ${d.services.length} ${d.shortName.toLowerCase()} services from Jaslinda Agency, including ${d.services.slice(0, 4).map((s) => s.name.toLowerCase()).join(", ")}.`,
+        path: `/services/${d.slug}`,
+        image: `/media/dept/${d.slug}.jpg`,
+        imageAlt: `${d.name} at Jaslinda Agency`,
+      })
+    : {};
 }
 
 export default async function DepartmentPage({ params }: { params: Promise<{ department: string }> }) {
@@ -30,11 +41,31 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
 
   return (
     <div style={themeVars(d.theme)}>
+      <JsonLd data={[
+        webPageSchema({ path: `/services/${d.slug}`, name: `${d.name} services`, description: d.intro, type: "CollectionPage" }),
+        {
+          "@type": "Service",
+          "@id": `${absoluteUrl(`/services/${d.slug}`)}#service`,
+          name: d.name,
+          serviceType: d.name,
+          description: d.intro,
+          url: absoluteUrl(`/services/${d.slug}`),
+          provider: { "@id": ORG_ID },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${d.name} services`,
+            itemListElement: d.services.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.name, description: s.summary, url: absoluteUrl(`/services/${d.slug}/${s.slug}`) },
+            })),
+          },
+        },
+      ]} />
       {/* Hero */}
       <section className="relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+10vh)]">
         <div className="wrap grid grid-cols-12 items-end gap-y-8">
           <div className="col-span-12 lg:col-span-8">
-            <nav aria-label="Breadcrumb" className="mono mb-10 flex gap-2 opacity-70"><Link href="/services" className="ulink">Services</Link><span>/</span><span>{d.number}</span></nav>
+            <Breadcrumbs crumbs={[{ name: "Services", path: "/services" }, { name: d.name, path: `/services/${d.slug}` }]} className="mb-10" />
             <p className="display-cond text-[clamp(5rem,14vw,13rem)] leading-[0.8]" style={{ color: d.theme.accent }} data-split="load">{d.number}</p>
             <h1 data-split="load" data-delay="0.2" className="display fs-xl mt-4">{d.name}</h1>
             <p data-split="load" data-delay="0.45" className="serif-i fs-m mt-6 max-w-2xl opacity-85">{d.tagline}</p>

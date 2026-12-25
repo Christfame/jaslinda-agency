@@ -5,16 +5,30 @@ import ServiceSearch from "@/components/ui/ServiceSearch";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartments } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { AnswerCards, FaqSection } from "@/components/seo/FaqSection";
+import { servicesFaqs } from "@/lib/faq";
+import { itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Services", description: "Ten specialist departments and 245 individual services — web, AI, video, branding, marketing, e-commerce, publishing, hospitality, virtual assistance and SEO." };
+export const metadata: Metadata = pageMetadata({
+  title: "Services — 245 Services Across 10 Departments",
+  description: "Browse all 245 Jaslinda Agency services across 10 departments: web design, AI agents and automation, video, branding, digital marketing, e-commerce, publishing and book editing, travel and hospitality, virtual assistance, and SEO and strategy.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const departments = getDepartments();
   const total = departments.reduce((a, d) => a + d.services.length, 0);
   return (
     <>
+      <JsonLd data={[
+        webPageSchema({ path: "/services", name: "Jaslinda Agency services", description: "245 services across 10 departments at Jaslinda Agency.", type: "CollectionPage" }),
+        itemListSchema("Jaslinda Agency departments", departments.map((d) => ({ name: d.name, path: `/services/${d.slug}`, description: d.tagline }))),
+      ]} />
       <section className="env-ink pb-[10vh] pt-[calc(var(--header-h)+14vh)]">
         <div className="wrap">
+          <Breadcrumbs crumbs={[{ name: "Services", path: "/services" }]} className="mb-8" />
           <p className="mono mb-8 text-vermilion">Services — {departments.length} departments · {total} services</p>
           <h1 data-split="load" className="display fs-mega">Capabilities<span className="text-vermilion">.</span></h1>
           <p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-3xl text-paper/80">Every department is its own practice. Choose one to explore — or search everything we do below.</p>
@@ -50,6 +64,17 @@ export default function ServicesPage() {
           />
         </div>
       </section>
+      <AnswerCards
+        eyebrow="Choosing a service"
+        title="What services does Jaslinda Agency offer?"
+        items={[
+          { question: "How many services does Jaslinda offer?", answer: "245 individual services across 10 departments, each with its own page explaining what it is, the problems it solves, what we deliver and relevant examples." },
+          { question: "Can I hire Jaslinda for just one service?", answer: "Yes. Start with a single service, or combine departments when a problem spans design, content, marketing and automation — the team shares one brief either way.", href: "/contact", linkLabel: "Start a project" },
+          { question: "Where do I see examples?", answer: "7 real client projects lead the portfolio with live-site links. Concepts, demonstrations and samples are labelled separately as not client work, and many service pages include a finished sample deliverable.", href: "/work", linkLabel: "See real client work" },
+          { question: "Not sure which service fits?", answer: "Describe the outcome you need in a project enquiry, or ask Jas, the assistant on this site. We will point you to the right department before any commitment.", href: "/contact", linkLabel: "Ask about a project" },
+        ]}
+      />
+      <FaqSection faqs={servicesFaqs} eyebrow="Questions, answered directly" title="Frequently asked questions" />
       <FinalCTA />
     </>
   );

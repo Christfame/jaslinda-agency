@@ -11,24 +11,37 @@ import WhatsApp from "@/components/layout/WhatsApp";
 import VoiceGuide from "@/components/guide/VoiceGuide";
 import { getDepartments, getSite } from "@/lib/content";
 import { asset } from "@/lib/base";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL, organizationSchema, websiteSchema } from "@/lib/seo";
 
-// Fonts are bundled in app/fonts (Archivo, Instrument Serif, JetBrains Mono — all SIL Open Font
-// License) so builds never depend on downloading them.
+// One matching site font: Archivo (bundled, SIL Open Font License), preloaded.
+// Instrument Serif / JetBrains Mono are sample/demo-internal only and are
+// not preloaded, so normal pages never download them.
 const archivo = localFont({ src: "./fonts/archivo.woff2", weight: "100 900", variable: "--font-archivo", display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }] });
-const instrument = localFont({ src: [{ path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" }, { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }], variable: "--font-instrument", display: "swap" });
-const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap" });
+const instrument = localFont({ src: [{ path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" }, { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }], variable: "--font-instrument", display: "swap", preload: false });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap", preload: false });
 
 const site = getSite();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || site.siteUrl),
-  title: { default: `${site.name} — Creative technology studio`, template: `%s — ${site.name}` },
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${site.name} — Websites, AI Automation, Video, Branding & SEO`, template: `%s — ${site.name}` },
   description: site.description,
-  openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description },
-  robots: { index: true, follow: true },
-  icons: { icon: asset("/favicon.svg") },
+  applicationName: site.name,
+  authors: [{ name: site.name, url: `${SITE_URL}/` }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Creative technology studio",
+  openGraph: { type: "website", siteName: site.name, locale: "en_GB", url: `${SITE_URL}/`, title: site.name, description: site.description, images: [{ url: `${SITE_URL}/uploads/video/welcome.jpg`, alt: `${site.name} — creative technology studio` }] },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description, images: [`${SITE_URL}/uploads/video/welcome.jpg`] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  icons: { icon: asset("/favicon.svg"), shortcut: asset("/favicon.svg"), apple: asset("/favicon.svg") },
+  manifest: asset("/manifest.webmanifest"),
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0d0c0a", width: "device-width", initialScale: 1 };
@@ -41,10 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${archivo.variable} ${instrument.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: site.name, description: site.description, url: site.siteUrl, slogan: site.motto }) }}
-        />
+        <JsonLd data={[organizationSchema(site), websiteSchema(site.description)]} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>

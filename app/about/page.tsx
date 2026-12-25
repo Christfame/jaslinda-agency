@@ -4,8 +4,17 @@ import Motif from "@/components/art/Motif";
 import DeptMedia from "@/components/ui/DeptMedia";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartments, getSite } from "@/lib/content";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { AnswerCards, FaqSection } from "@/components/seo/FaqSection";
+import { generalFaqs } from "@/lib/faq";
+import { pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About Us", description: "Who Jaslinda Agency is, why it exists and how a multidisciplinary team approaches digital problems." };
+export const metadata: Metadata = pageMetadata({
+  title: "About Jaslinda Agency — One Studio, Ten Departments",
+  description: "Jaslinda Agency is a multidisciplinary creative technology studio: 10 departments and 245 services across websites, AI automation, video, branding, marketing, e-commerce, publishing, hospitality, virtual assistance and SEO, working to one brief and one standard.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   const site = getSite();
@@ -18,8 +27,10 @@ export default function AboutPage() {
   ];
   return (
     <>
+      <JsonLd data={webPageSchema({ path: "/about", name: "About Jaslinda Agency", description: site.description, type: "AboutPage" })} />
       <section className="env-ink relative overflow-hidden pb-[10vh] pt-[calc(var(--header-h)+14vh)]">
         <div className="wrap">
+          <Breadcrumbs crumbs={[{ name: "About", path: "/about" }]} className="mb-8" />
           <p className="mono mb-8 text-vermilion">About Jaslinda Agency</p>
           <h1 className="fs-xxl">
             <span data-split="load" className="display block">Many disciplines.</span>
@@ -103,6 +114,17 @@ export default function AboutPage() {
           <p data-split className="serif col-span-12 text-[clamp(1.8rem,3.4vw,3.4rem)] leading-[1.06] md:col-span-9">We want to be the studio businesses call when they need more than one thing done well — a partner that grows with them, adopts new technology thoughtfully, and keeps raising the standard of what digital work can be.</p>
         </div>
       </section>
+      <AnswerCards
+        eyebrow="The short version"
+        title="Jaslinda Agency, answered directly"
+        items={[
+          { question: "What is Jaslinda Agency?", answer: "A creative technology studio organised into 10 departments — web, AI and automation, video, branding, marketing, e-commerce, publishing, travel and hospitality, virtual assistance, and SEO — sharing one brief and one design standard." },
+          { question: "Why one studio instead of separate freelancers?", answer: "Digital problems rarely respect department boundaries. A slow-selling product may need better photography, clearer copy, a faster page and an email flow; one coordinated team can see and fix the whole picture." },
+          { question: "Is the portfolio real client work?", answer: "7 real client projects are shown first and labelled as client work with links to live sites. 15 concepts, demonstrations and samples are kept separate and labelled as not client work.", href: "/work", linkLabel: "See the portfolio" },
+          { question: "How do projects run?", answer: "Discover, strategize, create, develop, refine, deliver — with scope agreed in writing and review points at each stage.", href: "/contact", linkLabel: "Start a project" },
+        ]}
+      />
+      <FaqSection faqs={generalFaqs.slice(4)} eyebrow="Questions, answered directly" title="Frequently asked questions" />
       <FinalCTA />
     </>
   );

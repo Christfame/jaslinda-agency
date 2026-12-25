@@ -7,12 +7,23 @@ import FinalCTA from "@/components/ui/FinalCTA";
 import { getCategories, getDepartments, getProject, getProjects } from "@/lib/content";
 import { displayHost, liveLinkLabel, liveLinkNote, typeLabelMap } from "@/lib/labels";
 import { asset } from "@/lib/base";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { ORG_ID, absoluteAsset, absoluteUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() { return getProjects().map((p) => ({ slug: p.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? { title: `${p.title} — ${p.subtitle}`, description: p.summary } : {};
+  return p
+    ? pageMetadata({
+        title: `${p.title} — ${p.subtitle}${p.type === "client" ? " (Client Project)" : ` (${typeLabelMap[p.type]}, Not Client Work)`}`,
+        description: p.summary,
+        path: `/work/${p.slug}`,
+        image: p.images[0],
+        imageAlt: `${p.title} — ${p.subtitle}`,
+      })
+    : {};
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -30,8 +41,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article>
+      <JsonLd data={[
+        webPageSchema({ path: `/work/${p.slug}`, name: `${p.title} case study`, description: p.summary }),
+        {
+          "@type": "CreativeWork",
+          "@id": `${absoluteUrl(`/work/${p.slug}`)}#work`,
+          name: p.title,
+          headline: p.subtitle,
+          description: p.summary,
+          url: absoluteUrl(`/work/${p.slug}`),
+          creator: { "@id": ORG_ID },
+          publisher: { "@id": ORG_ID },
+          ...(p.images[0] ? { image: absoluteAsset(p.images[0]) } : {}),
+          keywords: [...p.tools, ...svc.map((s) => s.name)].join(", "),
+          about: p.departments.map((slug) => depts.find((x) => x.slug === slug)?.name).filter(Boolean),
+          additionalProperty: { "@type": "PropertyValue", name: "Portfolio type", value: p.type === "client" ? "Real client project" : `${typeLabelMap[p.type]} — not client work` },
+          ...(p.url ? { sameAs: [p.url] } : {}),
+        },
+      ]} />
       <header className="pb-[6vh] pt-[calc(var(--header-h)+10vh)]" style={{ background: a.bg, color: a.fg }}>
         <div className="wrap">
+          <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }, { name: p.title, path: `/work/${p.slug}` }]} className="mb-6" />
           <div className="mb-10 flex flex-wrap items-center gap-3">
             <Link href="/work" className="mono ulink opacity-70">← All work</Link>
             <TypeBadge type={p.type} />
@@ -52,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <div style={{ background: a.bg }}>
         <div className="wrap pb-[6vh]">
           <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden rounded-[24px] md:aspect-[16/9]">
-            <ProjectMedia p={p} alt={p.title} top />
+            <ProjectMedia p={p} alt={`${p.title} — ${p.subtitle}`} top />
           </div>
         </div>
       </div>
@@ -98,13 +128,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {(p.images.length > 1 || p.video) && (
         <section className="env-ink py-[10vh]">
           <div className="wrap grid gap-6 md:grid-cols-12">
-            {p.video && <video className="rounded-2xl md:col-span-12" src={asset(p.video)} controls playsInline preload="metadata" />}
+            {p.video && <video className="rounded-2xl md:col-span-12" src={asset(p.video)} controls playsInline preload="none" poster={p.images[0] ? asset(p.images[0]) : undefined} />}
             {p.images.slice(1).map((src, i) => {
               const host = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : p.title;
               if (/-mobile\.(jpe?g|png|webp)$/.test(src)) return (
                 <figure key={src} className="flex flex-col items-center md:col-span-4">
                   <div className="w-full max-w-[300px] rounded-[38px] bg-black p-[10px] shadow-2xl">
-                    <div className="overflow-hidden rounded-[30px] bg-white"><img src={asset(src)} alt={`${p.title} on a phone`} loading="lazy" className="block h-auto w-full" /></div>
+                    <div className="overflow-hidden rounded-[30px] bg-white"><img src={asset(src)} alt={`${p.title} website on a phone`} loading="lazy" decoding="async" width={780} height={1688} className="block h-auto w-full" /></div>
                   </div>
                   <figcaption className="mono mt-4 text-xs opacity-60">Mobile view</figcaption>
                 </figure>
@@ -113,14 +143,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <figure key={src} className="md:col-span-8">
                   <div className="overflow-hidden rounded-2xl bg-white shadow-2xl">
                     <div className="flex items-center gap-3 bg-[#ECEAE6] px-4 py-2.5"><span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28C840]" /></span><span className="mono flex-1 truncate rounded-md bg-white px-3 py-1 text-[11px] text-ink/60">{host}</span></div>
-                    <div className="max-h-[78vh] overflow-y-auto overscroll-contain" data-lenis-prevent tabIndex={0} aria-label="Full page screenshot, scrollable"><img src={asset(src)} alt={`${p.title} — full page`} loading="lazy" className="block w-full" /></div>
+                    <div className="max-h-[78vh] overflow-y-auto overscroll-contain" data-lenis-prevent tabIndex={0} aria-label="Full page screenshot, scrollable"><img src={asset(src)} alt={`${p.title} — full-page website screenshot`} loading="lazy" decoding="async" className="block w-full" /></div>
                   </div>
                   <figcaption className="mono mt-4 text-xs opacity-60">Full page — scroll inside the window</figcaption>
                 </figure>
               );
               return (
                 <figure key={src} className={i === 0 ? "md:col-span-4" : "md:col-span-8"}>
-                  <img src={asset(src)} alt={`${p.title} — view ${i + 2}`} loading="lazy" className="w-full rounded-2xl" />
+                  <img src={asset(src)} alt={`${p.title} — ${p.subtitle}, view ${i + 2}`} loading="lazy" decoding="async" className="w-full rounded-2xl" />
                 </figure>
               );
             })}

@@ -11,6 +11,9 @@ import Sample from "@/components/samples/Sample";
 import { getSample } from "@/lib/samples";
 import { getCategories, getDepartments, getService, getSite, projectsFor } from "@/lib/content";
 import { themeVars } from "@/lib/theme";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { ORG_ID, absoluteUrl, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getDepartments().flatMap((d) => d.services.map((s) => ({ department: d.slug, service: s.slug })));
@@ -19,7 +22,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ department: string; service: string }> }): Promise<Metadata> {
   const { department, service } = await params;
   const r = getService(department, service);
-  return r ? { title: `${r.service.name} — ${r.department.shortName}`, description: r.service.summary } : {};
+  return r
+    ? pageMetadata({
+        title: `${r.service.name} (${r.department.shortName})`,
+        description: `${r.service.summary} ${r.service.name} from Jaslinda Agency's ${r.department.name} department — what it is, problems it solves, what you receive and honest examples.`,
+        path: `/services/${r.department.slug}/${r.service.slug}`,
+        image: `/media/dept/${r.department.slug}.jpg`,
+        imageAlt: `${r.service.name} — ${r.department.name} at Jaslinda Agency`,
+      })
+    : {};
 }
 
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -46,13 +57,24 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
 
   return (
     <div style={themeVars(d.theme)}>
+      <JsonLd data={[
+        webPageSchema({ path: `/services/${d.slug}/${s.slug}`, name: `${s.name} services`, description: s.summary }),
+        {
+          "@type": "Service",
+          "@id": `${absoluteUrl(`/services/${d.slug}/${s.slug}`)}#service`,
+          name: s.name,
+          serviceType: s.name,
+          category: d.name,
+          description: what,
+          url: absoluteUrl(`/services/${d.slug}/${s.slug}`),
+          provider: { "@id": ORG_ID },
+          isRelatedTo: related.map((x) => ({ "@type": "Service", name: x.name, url: absoluteUrl(`/services/${d.slug}/${x.slug}`) })),
+        },
+      ]} />
       {/* Hero — three layout variants keep 245 pages from feeling identical */}
       <section className="relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+8vh)]">
         <div className="wrap">
-          <nav aria-label="Breadcrumb" className="mono mb-10 flex flex-wrap gap-2 opacity-70">
-            <Link href="/services" className="ulink">Services</Link><span>/</span>
-            <Link href={`/services/${d.slug}`} className="ulink">{d.number} {d.shortName}</Link><span>/</span><span aria-current="page">{s.name}</span>
-          </nav>
+          <Breadcrumbs crumbs={[{ name: "Services", path: "/services" }, { name: d.name, path: `/services/${d.slug}` }, { name: s.name, path: `/services/${d.slug}/${s.slug}` }]} className="mb-10" />
           {variant === 0 && (
             <div className="grid grid-cols-12 items-end gap-6">
               <div className="col-span-12 lg:col-span-9">{Title}<p data-split="load" data-delay="0.4" className="serif-i fs-m mt-8 max-w-3xl opacity-85">{s.summary}</p></div>
@@ -78,6 +100,29 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
             {sample && <Link href="#sample" className="btn btn-ghost">See a sample</Link>}
             {s.demo && <Link href="#demo" className="btn btn-ghost">Try the demo</Link>}
             <Link href={`/services/${d.slug}`} className="btn btn-ghost">More in {d.shortName}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Direct answer — what it is, who it is for, what you receive (AEO) */}
+      <section className="border-t border-current/15 py-[8vh]" aria-label={`About ${s.name}`}>
+        <div className="wrap">
+          <h2 className="display fs-l mb-8">What is {s.name.toLowerCase()}?</h2>
+          <div className="grid gap-px overflow-hidden rounded-[20px] border border-current/15 bg-current/15 md:grid-cols-3">
+            <div className="p-7" style={{ background: d.theme.bg }}>
+              <h3 className="mono mb-3" style={{ color: d.theme.accent }}>What it is</h3>
+              <p className="leading-relaxed opacity-85">{what}</p>
+            </div>
+            <div className="p-7" style={{ background: d.theme.bg }}>
+              <h3 className="mono mb-3" style={{ color: d.theme.accent }}>Who it is for</h3>
+              <p className="leading-relaxed opacity-85">Businesses that recognise the problems below and want {s.name.toLowerCase()} handled as part of a joined-up {d.shortName.toLowerCase()} effort — on its own, or combined with other Jaslinda departments under one brief.</p>
+            </div>
+            <div className="p-7" style={{ background: d.theme.bg }}>
+              <h3 className="mono mb-3" style={{ color: d.theme.accent }}>What you receive</h3>
+              <ul className="space-y-2 leading-relaxed opacity-85">
+                {creates.slice(0, 5).map((c) => <li key={c} className="flex gap-2"><span aria-hidden style={{ color: d.theme.accent }}>✦</span>{c}</li>)}
+              </ul>
+            </div>
           </div>
         </div>
       </section>

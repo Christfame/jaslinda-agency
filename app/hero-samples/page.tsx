@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroSampleA, HeroSampleB, HeroSampleC, type HeroProject } from "@/components/home/HeroSamples";
 import { getProjects, getSite } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hero samples",
-  description: "Three premium homepage hero directions for Jaslinda Agency, using real client portfolio work.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Hero samples (preview)",
+  description: "Preview page — not indexed.",
+  path: "/hero-samples",
+  noIndex: true,
+});
 
 export default function HeroSamplesPage() {
   const site = getSite();

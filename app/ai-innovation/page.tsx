@@ -9,8 +9,17 @@ import ProjectMedia from "@/components/ui/ProjectMedia";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { serviceKB } from "@/components/demos/Demo";
 import { getDepartment, getProject } from "@/lib/content";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { ORG_ID, absoluteUrl, itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "AI & Innovation", description: "Working demonstrations of AI assistants, automation workflows, AI UGC, AI video and intelligent business systems." };
+export const metadata: Metadata = pageMetadata({
+  title: "AI & Innovation — AI Agents, Chatbots & Automation Demos",
+  description: "Working demonstrations from Jaslinda Agency: AI assistants and chatbots, task-focused AI agents, workflow automation, AI UGC, AI video, avatars, voice and AI product photography — with human approval and disclosure by default.",
+  path: "/ai-innovation",
+  image: "/media/dept/ai-automation.jpg",
+  imageAlt: "Jaslinda Agency AI and automation work",
+});
 
 const AI = "#7CF2C4";
 
@@ -33,6 +42,12 @@ export default function AIPage() {
         <Orb className="absolute inset-0 opacity-90" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,transparent,#0A0F1C_85%)]" />
         <div className="wrap pointer-events-none relative z-10 flex min-h-[calc(100svh-var(--header-h))] flex-col justify-end pb-[10vh]">
+          <JsonLd data={[
+            webPageSchema({ path: "/ai-innovation", name: "AI and innovation at Jaslinda Agency", description: "Working demonstrations of AI assistants, agents, automation, AI UGC and AI video." }),
+            { "@type": "Service", "@id": `${absoluteUrl("/ai-innovation")}#service`, name: "AI agents, chatbots and automation", serviceType: "AI, Automation & Innovation", provider: { "@id": ORG_ID }, url: absoluteUrl("/services/ai-automation"), description: ai.intro },
+            itemListSchema("AI capabilities", capabilities.map((c) => ({ name: c.t, path: `/services/${ai.slug}/${c.s}`, description: c.b }))),
+          ]} />
+          <Breadcrumbs crumbs={[{ name: "AI & Innovation", path: "/ai-innovation" }]} className="pointer-events-auto mb-8" />
           <p className="mono mb-6" style={{ color: AI }}>AI & Innovation · Lab</p>
           <h1 data-split="load" className="display fs-mega">Applied<br />intelligence<span style={{ color: AI }}>.</span></h1>
           <div className="mt-8 grid gap-6 md:grid-cols-2">

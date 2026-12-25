@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import EnquiryForm from "@/components/ui/EnquiryForm";
 import { getDepartments, getSite } from "@/lib/content";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contact", description: "Start a project with Jaslinda Agency. Tell us what you need — one service or several departments." };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact — Start a Project",
+  description: "Start a project with Jaslinda Agency: websites, AI automation, video, branding, marketing, e-commerce, publishing, virtual assistance or SEO. Tell us what you need — one service or several departments.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const site = getSite();
@@ -12,9 +19,11 @@ export default function ContactPage() {
   const socials = site.socials.filter((s) => s.url);
   return (
     <section className="env-ink min-h-screen pb-[14vh] pt-[calc(var(--header-h)+12vh)]">
+      <JsonLd data={webPageSchema({ path: "/contact", name: "Contact Jaslinda Agency", description: "Start a project with Jaslinda Agency.", type: "ContactPage" })} />
       <div className="wrap grid grid-cols-12 gap-x-6 gap-y-16">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
+            <Breadcrumbs crumbs={[{ name: "Contact", path: "/contact" }]} className="mb-8" />
             <p className="mono mb-8 text-vermilion">Start a project</p>
             <h1 className="fs-xl"><span data-split="load" className="display block">Let&apos;s make</span><span data-split="load" data-delay="0.2" className="serif-i block">something remarkable.</span></h1>
             <p data-reveal="fade" className="lede mt-8 text-paper/75">Tell us what you&apos;re working on. One service or several departments — we&apos;ll assemble the right team. {contact.responseNote}</p>

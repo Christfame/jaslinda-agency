@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import WorkGrid from "@/components/ui/WorkGrid";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getCategories, getProjects } from "@/lib/content";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import JsonLd from "@/components/seo/JsonLd";
+import { itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Our Work", description: "Real client websites first, each with a case study and a link to the live site — then clearly labelled concept projects, demonstrations and samples." };
+export const metadata: Metadata = pageMetadata({
+  title: "Portfolio — 7 Real Client Projects, Samples Labelled",
+  description: "Jaslinda Agency portfolio: 7 real client projects first, each with a case study and live-site link, then 15 concept projects, demonstrations and samples clearly labelled as not client work.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   const projects = getProjects();
@@ -12,8 +19,13 @@ export default function WorkPage() {
   const otherCount = projects.length - clientCount;
   return (
     <>
+      <JsonLd data={[
+        webPageSchema({ path: "/work", name: "Jaslinda Agency portfolio", description: "7 real client projects first, then 15 labelled concepts, demonstrations and samples.", type: "CollectionPage" }),
+        itemListSchema("Jaslinda Agency portfolio", projects.map((p) => ({ name: `${p.title} — ${p.type === "client" ? "client project" : `${p.type}, not client work`}`, path: `/work/${p.slug}`, description: p.summary }))),
+      ]} />
       <section className="env-ink pb-[8vh] pt-[calc(var(--header-h)+14vh)]">
         <div className="wrap grid grid-cols-12 items-end gap-6">
+          <Breadcrumbs crumbs={[{ name: "Work", path: "/work" }]} className="col-span-12" />
           <h1 data-split="load" className="display fs-mega col-span-12">Our work<span className="text-vermilion">.</span></h1>
           <p data-split="load" data-delay="0.35" className="serif-i fs-m col-span-12 max-w-3xl text-paper/80 md:col-span-8">Real client work first — then the concepts.</p>
           <div data-reveal="fade" className="col-span-12 rounded-2xl border border-paper/15 p-5 text-sm text-paper/70 md:col-span-4">
