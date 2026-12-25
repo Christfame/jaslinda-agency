@@ -173,10 +173,10 @@ export function HeroSampleA({ projects, video }: SampleProps) {
           <div className="lg:col-span-6">
             <Eyebrow>Websites + automation for service businesses</Eyebrow>
             <h3 className="display mt-7 max-w-[11ch] text-[clamp(2.65rem,5.2vw,4.75rem)] leading-[0.98] tracking-[-0.04em]">
-              Websites with presence. <span className="serif-i font-normal tracking-[-0.02em]">Systems</span> that follow up.
+              Websites that <span className="serif-i font-normal tracking-[-0.02em]">win work.</span>
             </h3>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/75">
-              Jaslinda designs premium websites for service businesses, then connects the booking, enquiry and follow-up systems behind them — so interest becomes conversations.
+              Jaslinda is a creative technology studio for service businesses. We design premium websites with a clear offer and an easy booking or enquiry path, then connect the automation behind them — replies, reminders and follow-up — so visitors understand what you do, trust what they see, and actually get in touch while you are busy doing the work.
             </p>
             <div className="mt-9"><Ctas /></div>
             <p className="mono mt-9 text-paper/60">7 real client projects · samples labelled honestly</p>
@@ -226,11 +226,11 @@ export function HeroSampleB({ projects }: SampleProps) {
           <div className="lg:col-span-6">
             <Eyebrow dark={false}>Jaslinda Agency · Creative technology studio</Eyebrow>
             <h3 className="mt-8 max-w-[12ch] text-[clamp(2.7rem,5vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-              A beautiful website is only the <span className="serif-i font-normal">beginning.</span>
+              Built to be <span className="serif-i font-normal">chosen.</span>
             </h3>
             <div aria-hidden className="mt-9 h-px w-24 bg-vermilion" />
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-              We build websites and follow-up systems for service businesses: a clear offer, an easy enquiry path, and automation that replies while you work.
+              A beautiful website is only the beginning. Jaslinda pairs premium design with the systems behind it — clear services, simple booking and enquiry routes, and thoughtful automation that replies and follows up — so a service business does not just look established online, it turns attention into real conversations and booked work.
             </p>
             <div className="mt-9"><Ctas dark={false} /></div>
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-ink/15 pt-6">
@@ -277,11 +277,11 @@ export function HeroSampleC({ projects, video }: SampleProps) {
               <span aria-hidden className="h-px w-10 bg-paper/30" />
             </p>
             <h3 className="mt-8 text-[clamp(2.6rem,4.8vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.04em]">
-              Creative thinking.
-              <span className="serif-i block font-normal">Digital execution.</span>
+              Made to be
+              <span className="serif-i block font-normal">remembered.</span>
             </h3>
             <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-paper/72">
-              Premium websites and follow-up systems for service businesses — designed to be felt, found and used, then connected so enquiries do not go quiet.
+              Creative thinking, digital execution. Jaslinda designs premium websites for service businesses and connects them to booking, enquiry and follow-up automation — work that is felt, found and used, with real client projects below and every sample honestly labelled, so you can judge the standard before you ever speak to us.
             </p>
             <div className="mt-9 flex justify-center"><Ctas secondary="View the portfolio" /></div>
           </div>
