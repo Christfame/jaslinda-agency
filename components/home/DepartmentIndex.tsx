@@ -37,15 +37,14 @@ export default function DepartmentIndex({ departments }: { departments: D[] }) {
               <div className="flex items-center">
                 <Link
                   href={`/services/${dep.slug}`}
-                  data-cursor="Explore"
-                  className={`flex min-w-0 flex-1 items-baseline gap-3 py-5 pr-3 transition-[opacity,color] duration-500 md:gap-8 md:py-7 ${active !== null && active !== i ? "md:opacity-25" : ""}`}
+                  className={`flex min-w-0 flex-1 items-baseline gap-3 py-5 pr-3 transition-[opacity,color] duration-500 md:gap-8 md:py-7 ${active !== null && active !== i ? "md:opacity-75" : ""}`}
                 >
                   <span className="mono w-6 shrink-0 md:w-8" style={{ color: dep.theme.accent === "#0D0C0A" ? undefined : dep.theme.accent }}>{dep.number}</span>
                   <span className="display min-w-0 text-[clamp(1.55rem,5.2vw,5.4rem)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] md:group-hover:translate-x-6">
                     {dep.shortName}
                   </span>
-                  <span className="serif-i ml-auto hidden max-w-xs text-right text-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70 lg:block">{dep.tagline}</span>
-                  <span className="mono hidden shrink-0 opacity-50 md:block">{dep.count} services</span>
+                  <span className="serif-i ml-auto hidden max-w-xs text-right text-xl opacity-75 transition-opacity duration-500 group-hover:opacity-100 lg:block">{dep.tagline}</span>
+                  <span className="mono hidden shrink-0 opacity-75 md:block">{dep.count} services</span>
                 </Link>
                 <button
                   className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-current/25 md:hidden"

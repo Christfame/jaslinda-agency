@@ -20,9 +20,6 @@ export default function MotionProvider({ children }: { children: React.ReactNode
   const pathname = usePathname();
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const [reduced, setReduced] = useState(false);
-  const curtain = useRef<HTMLDivElement>(null);
-  const curtainLabel = useRef<HTMLSpanElement>(null);
-  const transitioning = useRef(false);
   const firstPath = useRef(true);
 
   /* ── Smooth scroll ─────────────────────────────────────────── */
@@ -41,28 +38,16 @@ export default function MotionProvider({ children }: { children: React.ReactNode
     return () => { gsap.ticker.remove(tick); l.destroy(); };
   }, []);
 
-  /* ── Page transitions (intercept every internal link) ─────── */
+  /* ── Navigation: immediate, non-blocking ───────────────────
+     Stage 1 removed the full-screen curtain. A page change should feel
+     instant; reduced-motion visitors get exactly the same behaviour. */
   const navigate = useCallback((href: string) => {
-    if (transitioning.current) return;
-    const { gsap } = registerGsap();
-    const el = curtain.current;
     const url = new URL(BASE_PATH + href, window.location.href);
     if (url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "") && url.search === window.location.search) {
-      if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: "smooth" });
+      if (url.hash) document.querySelector(url.hash)?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       return;
     }
-    if (prefersReducedMotion() || !el) { router.push(href); return; }
-    transitioning.current = true;
-    if (curtainLabel.current) {
-      const seg = url.pathname.split("/").filter(Boolean);
-      curtainLabel.current.textContent = seg.length ? seg[seg.length - 1].replace(/-/g, " ") : "Home";
-    }
-    gsap.set(el, { display: "flex", clipPath: "inset(100% 0% 0% 0%)" });
-    gsap.to(el, {
-      clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power4.inOut",
-      onComplete: () => router.push(href),
-    });
-    gsap.fromTo(el.querySelector("[data-curtain-label]"), { yPercent: 110 }, { yPercent: 0, duration: 0.6, delay: 0.2, ease: "power4.out" });
+    router.push(href);
   }, [router]);
 
   useEffect(() => {
@@ -86,20 +71,11 @@ export default function MotionProvider({ children }: { children: React.ReactNode
   /* ── On each route: reveal curtain, reset scroll, run reveals ── */
   useEffect(() => {
     const { gsap, ScrollTrigger } = registerGsap();
-    const el = curtain.current;
     if (!firstPath.current) lenis?.scrollTo(0, { immediate: true, force: true });
     if (!firstPath.current && !window.location.hash) window.scrollTo(0, 0);
     firstPath.current = false;
-    if (el && transitioning.current) {
-      gsap.to(el, {
-        clipPath: "inset(0% 0% 100% 0%)", duration: 0.7, ease: "power4.inOut", delay: 0.05,
-        onComplete: () => { gsap.set(el, { display: "none" }); transitioning.current = false; },
-      });
-    }
-
     const reduce = prefersReducedMotion();
-    const introEnds = (window as unknown as { __jasIntro?: number }).__jasIntro ?? 0;
-    const introDelay = Math.max(0, (introEnds - performance.now()) / 1000);
+    const introDelay = 0;
     const ctx = gsap.context(() => {
       document.querySelectorAll<HTMLElement>("[data-split]").forEach((node) => {
         const words = splitWords(node);
@@ -153,16 +129,6 @@ export default function MotionProvider({ children }: { children: React.ReactNode
   return (
     <MotionContext.Provider value={{ lenis, reduced, navigate, scrollTo }}>
       {children}
-      <div
-        ref={curtain}
-        aria-hidden
-        className="fixed inset-0 z-[90] hidden items-end bg-vermilion p-[var(--gutter)] text-ink"
-        style={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      >
-        <span className="block overflow-hidden">
-          <span ref={curtainLabel} data-curtain-label className="display fs-xxl block capitalize" />
-        </span>
-      </div>
     </MotionContext.Provider>
   );
 }

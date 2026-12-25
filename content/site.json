@@ -4,9 +4,9 @@
   "description": "Jaslinda Agency is a multidisciplinary creative and technology agency for web design, AI automation, video, branding, marketing, e-commerce, publishing, hospitality, virtual assistance and SEO.",
   "siteUrl": "https://jaslinda.agency",
   "hero": {
-    "eyebrow": "Creative technology studio",
-    "headline": "Welcome to Jaslinda Agency.",
-    "statement": "Where creativity, technology and intelligent digital solutions come together to shape what comes next.",
+    "eyebrow": "Websites + automation for service businesses",
+    "headline": "Websites and follow-up systems that turn visitors into enquiries.",
+    "statement": "For service businesses that need more than a pretty site: a clear offer, an easy booking or enquiry path, and automation that replies and follows up while you work.",
     "video": {
       "src": "/uploads/video/welcome.mp4",
       "srcMobile": "/uploads/video/welcome-mobile.mp4",

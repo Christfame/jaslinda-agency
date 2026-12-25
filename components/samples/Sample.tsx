@@ -4,6 +4,7 @@ import Scaler from "./Scaler";
 import * as M from "./mocks";
 import { CoversSample, FilmSample, WebsiteSample } from "./RealSamples";
 import { AutomationRun, ChatDemo } from "./Interactive";
+import FlagshipSample from "./FlagshipSample";
 
 const R: Record<string, (p: { s: any }) => React.ReactNode> = {
   site: M.Site, store: M.Store, social: M.Social, thumbs: M.Thumbs, ads: M.Ads, video: M.Video, email: M.Email,
@@ -19,7 +20,8 @@ export default function Sample({ spec, accent, onAccent = "#fff" }: { spec: Samp
     : spec.kind === "film" ? <FilmSample id={spec.id as string} vertical={spec.vertical as boolean} brand={spec.brand} />
     : spec.kind === "covers" ? <CoversSample featured={spec.featured as string} />
     : spec.kind === "flow" ? <AutomationRun s={spec as any} />
-    : spec.kind === "chat" ? <ChatDemo s={spec as any} /> : null;
+    : spec.kind === "chat" ? <ChatDemo s={spec as any} />
+    : spec.kind === "flagship" ? <FlagshipSample spec={spec} /> : null;
   if (!Render && !real) return null;
   return (
     <figure className="m-0">

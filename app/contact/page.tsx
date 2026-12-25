@@ -36,6 +36,7 @@ export default function ContactPage() {
               budgets={site.budgets}
               timelines={site.timelines}
               fallbackEmail={contact.email}
+              responseNote={contact.responseNote}
             />
           </Suspense>
         </div>

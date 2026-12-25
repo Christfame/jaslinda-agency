@@ -31,7 +31,7 @@ export default function Home() {
 
   return (
     <>
-      <HeroFilm eyebrow={site.hero.eyebrow} statement={site.hero.statement} video={site.hero.video} />
+      <HeroFilm eyebrow={site.hero.eyebrow} headline={site.hero.headline} statement={site.hero.statement} video={site.hero.video} />
 
       {/* 2 · Introduction */}
       <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[16vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
@@ -55,7 +55,7 @@ export default function Home() {
           <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4 md:col-start-9">
             <p data-reveal="fade" className="lede">{site.intro.body}</p>
             <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/15 bg-ink/15 text-sm" data-stagger>
-              {[["10", "departments"], ["245", "individual services"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l]) => (
+              {[["7", "real client projects"], ["15", "labelled samples & concepts"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l]) => (
                 <li key={l} className="bg-paper p-4"><span className="display block text-4xl">{n}</span><span className="opacity-60">{l}</span></li>
               ))}
             </ul>

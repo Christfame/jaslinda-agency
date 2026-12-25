@@ -69,7 +69,9 @@ export default function VoiceGuide() {
   const [chips, setChips] = useState<string[]>(AI ? STARTERS : INTENTS.map((i) => i.chip));
   const [thinking, setThinking] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [voiceOn, setVoiceOn] = useState(true);
+  const [voiceOn, setVoiceOn] = useState(false); // Voice is opt-in only.
+  const [dismissed, setDismissed] = useState(false);
+  const [scrolling, setScrolling] = useState(false);
   const [handsFree, setHandsFree] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [text, setText] = useState("");
@@ -99,7 +101,9 @@ export default function VoiceGuide() {
     void loadVoices();
     setMicOK(!!makeRecognizer());
     try {
-      if (localStorage.getItem("jas-voice") === "off") setVoiceOn(false);
+      if (localStorage.getItem("jas-voice") === "on") setVoiceOn(true);
+      const dismissedAt = Number(localStorage.getItem("jas-dismissed-at") || 0);
+      if (dismissedAt && Date.now() - dismissedAt < 30 * 24 * 60 * 60 * 1000) setDismissed(true);
       const saved = localStorage.getItem("jas-lang");
       setLang(pickLang(saved || navigator.language));
       const conv = JSON.parse(sessionStorage.getItem("jas-conv") || "null");
@@ -223,19 +227,8 @@ export default function VoiceGuide() {
     void say(hello, "en-US", AI ? "hello-ai" : "hello");
   }, [say]);
 
-  // Pop up after the welcome film finishes (home page), or after a short while elsewhere. Once per visit.
-  useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem("jas-greeted") === "1"; } catch {}
-    if (seen) { greeted.current = true; return; }
-    const home = path === "/" || path === "";
-    const fire = () => { if (!greeted.current) void greet(); };
-    const onScroll = () => { if (home && window.scrollY > window.innerHeight * 0.9) fire(); };
-    window.addEventListener("jaslinda:film-done", fire);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    const t = window.setTimeout(fire, home ? 55000 : 15000);
-    return () => { window.removeEventListener("jaslinda:film-done", fire); window.removeEventListener("scroll", onScroll); clearTimeout(t); };
-  }, [path, greet]);
+  // Jas never auto-opens. The launcher is the only invitation; opening it is
+  // always a deliberate visitor action, and closing it is remembered below.
 
   function go(href: string) { router.push(href); }
 
@@ -307,14 +300,31 @@ export default function VoiceGuide() {
 
   const toggleVoice = () => { const v = !voiceOn; setVoiceOn(v); if (!v) stop(); try { localStorage.setItem("jas-voice", v ? "on" : "off"); } catch {} };
   const reset = () => { stop(); setTurns([]); setMsgs([{ who: "jas", text: AI ? HELLO : HELLO_SCRIPTED }]); setChips(AI ? STARTERS : INTENTS.map((i) => i.chip)); };
+  const close = () => {
+    setOpen(false); stop(); setDismissed(true);
+    try { localStorage.setItem("jas-dismissed-at", String(Date.now())); } catch {}
+  };
+  // On phones, shrink the launcher while scrolling so it never sits over cards/text.
+  useEffect(() => {
+    let timer = 0;
+    const onScroll = () => {
+      if (window.innerWidth >= 768) return;
+      setScrolling(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setScrolling(false), 700);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(timer); };
+  }, []);
 
   return (
     <>
       {/* Launcher */}
-      <button type="button" data-no-translate onClick={() => (open ? (setOpen(false), stop()) : void greet())} aria-expanded={open} aria-label={open ? "Close Jas, the AI assistant" : "Talk to Jas, the AI assistant"} data-cursor="Ask Jas"
-        className={`jas-launch fixed bottom-5 left-5 z-[75] flex items-center gap-3 rounded-full bg-ink/90 py-1.5 pl-1.5 pr-4 text-paper shadow-[0_20px_50px_-15px_rgba(0,0,0,.7)] backdrop-blur transition-all duration-500 ${open ? "pointer-events-none translate-y-4 opacity-0" : ""}`}>
-        <Avatar size={46} level={0} speaking={false} />
-        <span className="text-left leading-tight"><span className="block text-sm font-semibold">Ask Jas</span><span className="mono block text-[0.55rem] opacity-60">AI assistant · voice</span></span>
+      <button type="button" data-no-translate onClick={() => void greet()} aria-expanded={open} aria-label="Talk to Jas, the AI assistant"
+        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[75] flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-ink/90 py-1.5 pl-1.5 pr-3 text-paper shadow-[0_20px_50px_-15px_rgba(0,0,0,.7)] backdrop-blur transition-all duration-300 sm:right-5 ${open ? "pointer-events-none translate-y-4 opacity-0" : ""} ${scrolling && !open ? "scale-90 opacity-70" : ""}`}>
+        <Avatar size={38} level={0} speaking={false} />
+        {!dismissed && <span className="text-left leading-tight"><span className="block text-sm font-semibold">Ask Jas</span><span className="mono block text-[0.55rem] opacity-60">AI assistant · text first</span></span>}
+        {dismissed && <span className="sr-only">Ask Jas</span>}
       </button>
 
       {trBusy && (
@@ -328,7 +338,7 @@ export default function VoiceGuide() {
 
       {/* Panel */}
       <div role="dialog" aria-label="Jas, the AI assistant" aria-hidden={!open} data-no-translate
-        className={`fixed bottom-4 left-4 z-[80] flex max-h-[min(680px,calc(100svh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#0d0c0a]/95 text-paper shadow-[0_40px_100px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
+        className={`fixed bottom-4 right-4 z-[80] flex max-h-[min(680px,calc(100svh-2rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#0d0c0a]/95 text-paper shadow-[0_40px_100px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
         <div className="relative flex items-center gap-3 overflow-hidden px-5 pb-3 pt-5">
           <div aria-hidden className="pointer-events-none absolute -left-10 -top-16 h-48 w-48 rounded-full bg-[#7CF2C4]/20 blur-3xl" />
           <Avatar size={84} level={level} speaking={speaking || listening} />
@@ -338,7 +348,7 @@ export default function VoiceGuide() {
             <button type="button" onClick={() => setShowLangs((s) => !s)} className="mono mt-1.5 rounded-full border border-white/15 px-2.5 py-1 text-[0.55rem] hover:border-[#7CF2C4]" aria-expanded={showLangs}>🌐 {langLabel(lang)} ▾</button>
           </div>
           <div className="relative flex flex-col gap-1.5">
-            <button type="button" onClick={() => { setOpen(false); stop(); }} className="grid h-8 w-8 place-items-center rounded-full border border-white/15" aria-label="Close Jas">✕</button>
+            <button type="button" onClick={close} className="grid h-8 w-8 place-items-center rounded-full border border-white/15" aria-label="Close Jas">✕</button>
             <button type="button" onClick={toggleVoice} className="grid h-8 w-8 place-items-center rounded-full border border-white/15" aria-label={voiceOn ? "Turn Jas's voice off" : "Turn Jas's voice on"} title={voiceOn ? "Voice on" : "Voice off"}>
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M2 6h3l4-3v10l-4-3H2z" />{voiceOn ? <path d="M11.5 5.5a3.5 3.5 0 010 5M13 3.5a6 6 0 010 9" /> : <path d="M11 6l4 4M15 6l-4 4" />}</svg>
             </button>
@@ -394,7 +404,7 @@ export default function VoiceGuide() {
           <p className="mt-1.5 text-[0.6rem] leading-snug text-paper/40">
             {AI
               ? "Jas is an AI assistant and can make mistakes; the team confirms prices and details. Messages are processed by our AI provider and not stored by this site. Speech recognition is done by your browser."
-              : "Jas is a scripted AI guide: it matches what you say to our services and speaks with an AI voice. Nothing is stored. The mic uses your browser's speech recognition."}
+              : "Jas is a scripted AI guide: it matches what you say to our services. Voice only plays if you turn it on. Nothing is stored. The mic uses your browser's speech recognition."}
           </p>
         </div>
       </div>
@@ -402,7 +412,6 @@ export default function VoiceGuide() {
         @keyframes jasSpin{to{transform:rotate(360deg)}}
         @keyframes jasBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
         @keyframes jasFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
-        .jas-launch{animation:jasFloat 4s ease-in-out infinite}
       `}</style>
     </>
   );

@@ -82,24 +82,47 @@ export default async function ServicePage({ params }: { params: Promise<{ depart
         </div>
       </section>
 
-      {/* Sample deliverable */}
+      {/* Sample deliverable — finished/interactive first, honest label, one CTA */}
       {sample && (
-        <section id="sample" className="scroll-mt-20 border-t border-current/15 py-[9vh]">
+        <section id="sample" className="scroll-mt-20 border-t border-current/15 py-[9vh]" aria-label={`Sample of ${s.name}`}>
           <div className="wrap">
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="mono mb-3" style={{ color: d.theme.accent }}>What you get</p>
-                <h2 data-split className="display fs-l">A sample of {s.name.toLowerCase()}.</h2>
+            <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <p className="mono mb-3" style={{ color: d.theme.accent }}>Sample deliverable · not client work</p>
+                <h2 data-split className="display fs-l">See what {s.name.toLowerCase()} looks like.</h2>
               </div>
-              <p className="max-w-sm text-sm opacity-65">{({
+              <p className="max-w-md leading-relaxed opacity-75 lg:col-span-4">{({
                 website: "A finished, working sample website you can use right here. The brand is invented, and nothing you enter is sent.",
                 flow: "A working demo: press Run and watch each step execute. The brand is invented and the run is simulated in your browser.",
                 chat: "A working demo conversation you can step through. The brand is invented and the replies are scripted.",
                 film: "A finished sample film made by our team. The brand is invented.",
                 covers: "Finished sample cover designs. The titles and authors are invented.",
+                flagship: "A finished, interactive sample made for this service. Choose a scenario and step through it — the brand is invented and nothing is sent anywhere.",
               } as Record<string, string>)[sample.kind] ?? "An illustrative mock-up of the kind of deliverable this service produces. The brand is invented and any figures are sample data."}</p>
             </div>
-            <Sample spec={sample} accent={d.theme.accent} onAccent={d.theme.bg} />
+
+            <div className="grid items-start gap-8 lg:grid-cols-12">
+              <div className="min-w-0 lg:col-span-8">
+                <Sample spec={sample} accent={d.theme.accent} onAccent={d.theme.bg} />
+              </div>
+              <aside className="rounded-[22px] border border-current/15 p-6 md:p-8 lg:sticky lg:top-28 lg:col-span-4" aria-label="What you receive">
+                <p className="mono" style={{ color: d.theme.accent }}>What you receive</p>
+                <ul className="mt-5 grid gap-3">
+                  {((sample.receives as string[] | undefined) ?? creates).slice(0, 6).map((item) => (
+                    <li key={item} className="flex gap-3 leading-relaxed">
+                      <span aria-hidden style={{ color: d.theme.accent }}>✦</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 border-t border-current/15 pt-5 text-sm leading-relaxed opacity-70">
+                  Honest label: sample work with an invented brand. Real client projects are marked separately in our portfolio.
+                </p>
+                <Link href={enquire} className="btn btn-solid mt-6 w-full justify-center">
+                  Start a project like this <span className="arrow">→</span>
+                </Link>
+              </aside>
+            </div>
           </div>
         </section>
       )}

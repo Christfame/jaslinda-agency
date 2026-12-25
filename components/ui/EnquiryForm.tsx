@@ -7,7 +7,7 @@ import { BASE_PATH, IS_STATIC } from "@/lib/base";
 type Dept = { slug: string; number: string; shortName: string; accent: string; services: string[] };
 type Errors = Partial<Record<"name" | "email" | "services" | "description" | "file", string>>;
 
-export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, endpoint = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; endpoint?: string }) {
+export default function EnquiryForm({ departments, budgets, timelines, fallbackEmail, endpoint = "", responseNote = "" }: { departments: Dept[]; budgets: string[]; timelines: string[]; fallbackEmail: string; endpoint?: string; responseNote?: string }) {
   const params = useSearchParams();
   const [selected, setSelected] = useState<string[]>([]);
   const [q, setQ] = useState("");
@@ -16,7 +16,10 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
   const [file, setFile] = useState<File | null>(null);
   const [drag, setDrag] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "prepared" | "error">("idle");
+  const [summary, setSummary] = useState("");
+  const [copied, setCopied] = useState(false);
+  const connected = Boolean(endpoint) || !IS_STATIC;
   const [message, setMessage] = useState("");
   const [viaMail, setViaMail] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -64,12 +67,29 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
     fd.set("budget", budget); fd.set("timeline", timeline); fd.set("source", window.location.href);
     if (file) fd.set("file", file); else fd.delete("file");
     if (fd.get("website")) { setState("sent"); return; } // honeypot
-    // Static hosting with no form service configured: hand over to the visitor's email app.
+    // Static hosting with no form service configured: never pretend to send.
+    // Prepare a clean summary the visitor can copy, download, or open in email.
     if (!endpoint && IS_STATIC) {
-      if (!fallbackEmail) { setState("error"); setMessage("Online enquiries aren't connected yet. Please use WhatsApp or our social channels for now."); return; }
-      const body = ["Name: " + fd.get("name"), "Email: " + fd.get("email"), "Company: " + (fd.get("company") || "—"), "Services: " + selected.join(", "), "Budget: " + (budget || "—"), "Timeline: " + (timeline || "—"), "", String(fd.get("description") ?? ""), file ? "\n(I have a file to share — I'll attach it to this email.)" : ""].join("\n");
-      window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent("Project enquiry — " + fd.get("name"))}&body=${encodeURIComponent(body)}`;
-      setViaMail(true); setState("sent"); return;
+      const body = [
+        "Project enquiry — Jaslinda Agency",
+        "",
+        "Name: " + fd.get("name"),
+        "Email: " + fd.get("email"),
+        "Company: " + (fd.get("company") || "—"),
+        "Services: " + selected.join(", "),
+        "Budget: " + (budget || "—"),
+        "Timeline: " + (timeline || "—"),
+        "",
+        "Project description:",
+        String(fd.get("description") ?? ""),
+        file ? "\nAttachment to share: " + file.name + " (attach it when sending)" : "",
+      ].filter(Boolean).join("\n");
+      setSummary(body);
+      setCopied(false);
+      setState("prepared");
+      setMessage("");
+      window.setTimeout(() => document.getElementById("enquiry-prepared")?.focus(), 50);
+      return;
     }
     if (endpoint) { fd.set("_subject", `Project enquiry — ${fd.get("name")}`); fd.set("_replyto", String(fd.get("email") ?? "")); fd.set("services", selected.join(", ")); }
     setState("sending"); setMessage("");
@@ -81,6 +101,38 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
     } catch (err) {
       setState("error"); setMessage((err as Error).message);
     }
+  }
+
+  if (state === "prepared") {
+    const mailto = fallbackEmail
+      ? `mailto:${fallbackEmail}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent(summary)}`
+      : "";
+    return (
+      <div className="rounded-[24px] border border-paper/20 bg-paper/[0.04] p-6 md:p-10" role="status">
+        <p className="mono text-vermilion">Not sent yet</p>
+        <h2 id="enquiry-prepared" tabIndex={-1} className="display fs-l mt-5 outline-none">Your enquiry summary is ready.</h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-paper/75">
+          Online sending is not connected on this site yet, so nothing has been sent or stored. Copy or download this summary and send it through your usual email or messaging app{fallbackEmail ? ", or open it in your email app below" : ""}. {responseNote}
+        </p>
+        <label className="mt-8 block">
+          <span className="mono mb-3 block text-paper/60">Enquiry summary</span>
+          <textarea id="enquiry-summary" readOnly value={summary} rows={14} className="w-full rounded-2xl border border-paper/20 bg-ink p-4 text-sm leading-relaxed text-paper outline-none focus:border-vermilion" />
+        </label>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button type="button" className="btn btn-solid" onClick={async () => {
+            try { await navigator.clipboard.writeText(summary); setCopied(true); }
+            catch { document.querySelector<HTMLTextAreaElement>("#enquiry-summary")?.select(); }
+          }}>{copied ? "Copied ✓" : "Copy summary"}</button>
+          <button type="button" className="btn btn-ghost" onClick={() => {
+            const url = URL.createObjectURL(new Blob([summary], { type: "text/plain;charset=utf-8" }));
+            const a = document.createElement("a"); a.href = url; a.download = "jaslinda-enquiry.txt"; a.click();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }}>Download .txt</button>
+          {mailto && <a className="btn btn-ghost" href={mailto}>Open in email app</a>}
+          <button type="button" className="ulink px-2 py-3 font-semibold" onClick={() => setState("idle")}>Edit enquiry</button>
+        </div>
+      </div>
+    );
   }
 
   if (state === "sent") {
@@ -101,6 +153,11 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="space-y-16" encType="multipart/form-data">
+      {!connected && (
+        <div className="rounded-2xl border border-vermilion/50 bg-vermilion/10 p-5 text-sm leading-relaxed" role="note">
+          <strong>Online sending is not connected yet.</strong> Fill this in and we will prepare a clean enquiry summary for you to copy, download, or open in your email app. Nothing is sent or stored by this page. {responseNote}
+        </div>
+      )}
       <fieldset>
         <legend className="mono mb-8 flex items-center gap-3 text-paper/60"><span className="text-vermilion">01</span> About you</legend>
         <div className="grid gap-8 md:grid-cols-2">
@@ -173,9 +230,9 @@ export default function EnquiryForm({ departments, budgets, timelines, fallbackE
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="flex flex-col gap-4 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between">
-        <p className="max-w-md text-sm text-paper/50">By sending, you agree we may store your details to reply to this enquiry. We never share them.</p>
+        <p className="max-w-md text-sm text-paper/50">{connected ? "By sending, you agree we may store your details to reply to this enquiry. We never share them." : "Your details stay in your browser until you copy, download, or email the prepared summary yourself."}</p>
         <button disabled={state === "sending"} className="btn btn-solid justify-center !px-10 !py-5 text-base disabled:opacity-60">
-          {state === "sending" ? "Sending…" : <>Send enquiry <span className="arrow">→</span></>}
+          {state === "sending" ? "Sending…" : connected ? <>Send enquiry <span className="arrow">→</span></> : <>Prepare my enquiry summary <span className="arrow">→</span></>}
         </button>
       </div>
       <div role="alert" aria-live="assertive">

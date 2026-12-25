@@ -10,6 +10,7 @@ import { VIDEO } from "./video";
 import { WEB } from "./web";
 import type { SampleSpec } from "./types";
 import { AI_NOTE, covers, film, site } from "./real";
+import { FLAGSHIP } from "./flagship";
 
 export type { SampleSpec } from "./types";
 
@@ -119,8 +120,11 @@ const REAL: Record<string, Record<string, SampleSpec>> = {
 
 /** The sample deliverable for a service, or undefined if none is defined. */
 export function getSample(department: string, service: string): SampleSpec | undefined {
-  return REAL[department]?.[service] ?? BY_DEPT[department]?.[service];
+  return FLAGSHIP[department]?.[service] ?? REAL[department]?.[service] ?? BY_DEPT[department]?.[service];
 }
 
 /** Whether every override points at a service that exists (used by checks). */
 export const REAL_KEYS = Object.entries(REAL).flatMap(([d, m]) => Object.keys(m).map((s) => `${d}/${s}`));
+
+/** Stage 1 flagship sample keys, used by the sample audit. */
+export const FLAGSHIP_KEYS = Object.entries(FLAGSHIP).flatMap(([d, m]) => Object.keys(m).map((s) => `${d}/${s}`));

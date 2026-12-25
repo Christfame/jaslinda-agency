@@ -2,8 +2,8 @@ export default function WhatsApp({ number, message }: { number: string; message:
   if (!number) return null;
   const href = `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
   return (
-    <a href={href} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" data-cursor="WhatsApp"
-      className="fixed bottom-5 right-5 z-[70] grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-ink shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] transition-transform duration-500 hover:scale-110">
+    <a href={href} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"
+      className="fixed bottom-24 right-5 z-[70] grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-ink shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] transition-transform duration-500 hover:scale-110">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
     </a>
   );

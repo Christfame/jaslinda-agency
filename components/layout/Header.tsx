@@ -43,9 +43,9 @@ export default function Header({ departments, socials, email }: { departments: D
     if (open) {
       lenis?.stop();
       gsap.set(el, { display: "flex" });
-      gsap.fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: reduce ? 0 : 0.8, ease: "power4.inOut" });
-      gsap.fromTo(el.querySelectorAll("[data-mi]"), { yPercent: 110 }, { yPercent: 0, duration: reduce ? 0 : 1, ease: "expo.out", stagger: 0.04, delay: reduce ? 0 : 0.3 });
-      gsap.fromTo(el.querySelectorAll("[data-mf]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: reduce ? 0 : 0.55, stagger: 0.05 });
+      gsap.fromTo(el, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: reduce ? 0 : 0.28, ease: "power4.inOut" });
+      gsap.fromTo(el.querySelectorAll("[data-mi]"), { yPercent: 110 }, { yPercent: 0, duration: reduce ? 0 : 0.28, ease: "expo.out", stagger: 0.02, delay: 0 });
+      gsap.fromTo(el.querySelectorAll("[data-mf]"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: reduce ? 0 : 0.25, delay: 0, stagger: 0.05 });
       const first = el.querySelector<HTMLElement>("a");
       first?.focus({ preventScroll: true });
       const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); button.current?.focus(); } };
@@ -53,7 +53,7 @@ export default function Header({ departments, socials, email }: { departments: D
       return () => window.removeEventListener("keydown", onKey);
     } else {
       lenis?.start();
-      gsap.to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: reduce ? 0 : 0.7, ease: "power4.inOut", onComplete: () => { gsap.set(el, { display: "none" }); } });
+      gsap.to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: reduce ? 0 : 0.25, ease: "power4.inOut", onComplete: () => { gsap.set(el, { display: "none" }); } });
     }
   }, [open, lenis]);
 
@@ -67,7 +67,7 @@ export default function Header({ departments, socials, email }: { departments: D
         </div>
         <div className="wrap pointer-events-none absolute inset-0 flex items-center justify-end gap-3">
           <Magnetic className="pointer-events-auto hidden md:inline-block">
-            <Link href="/contact" className="btn btn-solid !py-3 text-[0.85rem]" data-cursor="Let's talk">Start a project</Link>
+            <Link href="/contact" className="btn btn-solid !py-3 text-[0.85rem]">Start a project</Link>
           </Magnetic>
           <Magnetic className="pointer-events-auto">
             <button
@@ -109,13 +109,13 @@ export default function Header({ departments, socials, email }: { departments: D
                         href={item.href}
                         onMouseEnter={() => setHovered(i)}
                         onFocus={() => setHovered(i)}
-                        className={`group flex items-baseline gap-4 py-1.5 transition-[opacity,transform] duration-500 md:py-2 ${hovered !== null && hovered !== i ? "opacity-30" : ""}`}
+                        className={`group flex items-baseline gap-4 py-1.5 transition-[opacity,transform] duration-500 md:py-2 ${hovered !== null && hovered !== i ? "opacity-75" : ""}`}
                       >
                         <span className="mono w-8 shrink-0 text-vermilion">{String(i + 1).padStart(2, "0")}</span>
                         <span className="display text-[clamp(2.2rem,6.4vw,5.6rem)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-4">
                           {item.label}
                         </span>
-                        {active && <span className="mono ml-auto self-center text-paper/50">Current</span>}
+                        {active && <span className="mono ml-auto self-center text-paper/75">Current</span>}
                       </Link>
                     </div>
                   </li>
@@ -128,7 +128,7 @@ export default function Header({ departments, socials, email }: { departments: D
               <p className="serif-i text-3xl leading-tight text-paper/90">{hovered !== null ? NAV[hovered].note : "Where would you like to go?"}</p>
             </div>
             <div data-mf>
-              <p className="mono mb-4 text-paper/50">Departments</p>
+              <p className="mono mb-4 text-paper/75">Departments</p>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                 {departments.map((d) => (
                   <li key={d.slug}>
