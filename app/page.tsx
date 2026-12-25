@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HeroFilm from "@/components/home/HeroFilm";
+import { HomepageHero, type HeroProject } from "@/components/home/HeroSamples";
 import DepartmentIndex from "@/components/home/DepartmentIndex";
 import HorizontalWork from "@/components/home/HorizontalWork";
 import Approach from "@/components/home/Approach";
@@ -19,6 +19,29 @@ export default function Home() {
   // from other departments.
   const clientProjects = all.filter((p) => p.type === "client");
   const featured = [...clientProjects, ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
+  const heroProjects: HeroProject[] = clientProjects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    sector: p.subtitle.split("·")[0].trim(),
+    image: p.images[0],
+    mobileImage: p.images[1],
+  }));
+  // Short chip labels for every department, in a visitor-friendly order.
+  const chipLabels: Record<string, string> = {
+    "web-design-technology": "Websites",
+    "ai-automation": "AI agents & automation",
+    "video-production": "Video",
+    "creative-design-branding": "Branding",
+    "digital-marketing": "Social & marketing",
+    ecommerce: "E-commerce",
+    "publishing-writing": "Publishing & editing",
+    "seo-strategy": "SEO & strategy",
+    "virtual-assistance": "Virtual assistance",
+    "travel-hospitality": "Travel & hospitality",
+  };
+  const heroServices = Object.keys(chipLabels)
+    .filter((slug) => departments.some((d) => d.slug === slug))
+    .map((slug) => ({ label: chipLabels[slug], href: `/services/${slug}` }));
   const team = getTeam();
   const bySlug = (s: string) => departments.find((d) => d.slug === s)!;
   const [d1, d2, d3] = [bySlug("web-design-technology"), bySlug("creative-design-branding"), bySlug("publishing-writing")];
@@ -34,10 +57,18 @@ export default function Home() {
 
   return (
     <>
-      <HeroFilm eyebrow={site.hero.eyebrow} headline={site.hero.headline} statement={site.hero.statement} video={site.hero.video} />
+      <HomepageHero
+        projects={heroProjects}
+        video={site.hero.video}
+        eyebrow={site.hero.eyebrow}
+        statement={site.hero.statement}
+        services={heroServices}
+        clientCount={clientProjects.length}
+        sampleCount={all.length - clientProjects.length}
+      />
 
       {/* 2 · Introduction */}
-      <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[16vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
+      <section id="intro" className="env-paper relative overflow-hidden pb-[6vh] pt-[10vh]" style={{ ["--accent" as string]: "#F2471B", ["--fg" as string]: "#0D0C0A", ["--bg" as string]: "#EFE9DF" }}>
         <div className="wrap grid grid-cols-12 gap-x-6 gap-y-14">
           <p className="mono col-span-12 text-vermilion md:col-span-3">{site.intro.kicker}</p>
           <h2 data-split className="col-span-12 text-[clamp(1.9rem,3.8vw,3.9rem)] font-medium leading-[1.08] tracking-[-0.025em] md:col-span-9">{site.intro.statement}</h2>

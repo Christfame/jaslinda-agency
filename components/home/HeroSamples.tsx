@@ -157,6 +157,114 @@ function ProjectCard({ project, className = "", eager = false, decorative = fals
   );
 }
 
+/** Real client cards stacked like printed plates — shared by Sample B and the homepage hero. */
+function EditorialCards({ projects }: { projects: HeroProject[] }) {
+  const [lead, second, third] = [projects[5] ?? projects[0], projects[1] ?? projects[0], projects[2] ?? projects[0]];
+  if (!lead) return null;
+  return (
+    <div className="relative lg:min-h-[620px]" aria-label="Real client portfolio">
+      <div className="grid gap-5 sm:grid-cols-2 lg:block">
+        <ProjectCard project={lead} className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
+        {second && <ProjectCard project={second} className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />}
+        {third && <ProjectCard project={third} className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />}
+      </div>
+      <p className="mono mt-6 text-ink/55 lg:absolute lg:-bottom-10 lg:left-2 lg:mt-0">Real client websites · no invented results</p>
+    </div>
+  );
+}
+
+export type HeroServiceChip = { label: string; href: string };
+
+/**
+ * Homepage hero — the chosen Sample B editorial split, adapted to cover every
+ * department: short professional heading, long description, service chips,
+ * real client portfolio cards, honest stats. The welcome film follows as an
+ * opt-in section (poster, play button, sound off, never autoplay).
+ */
+export function HomepageHero({
+  projects,
+  video,
+  eyebrow,
+  statement,
+  services,
+  clientCount,
+  sampleCount,
+}: {
+  projects: HeroProject[];
+  video: HeroVideo;
+  eyebrow: string;
+  statement: string;
+  services: HeroServiceChip[];
+  clientCount: number;
+  sampleCount: number;
+}) {
+  return (
+    <>
+      <section className="env-paper grain relative overflow-hidden pb-20 pt-[calc(var(--header-h)+2.5rem)] md:pb-28 md:pt-[calc(var(--header-h)+4rem)]" aria-label="Jaslinda Agency">
+        <div aria-hidden className="pointer-events-none absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-vermilion/10 blur-3xl" />
+        <div className="wrap relative z-[3] grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Eyebrow dark={false}>{eyebrow}</Eyebrow>
+            <h1 className="mt-8 max-w-[12ch] text-[clamp(2.7rem,5vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.04em]">
+              Built to be <span className="serif-i font-normal">chosen.</span>
+            </h1>
+            <div aria-hidden className="mt-9 h-px w-24 bg-vermilion" />
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75">{statement}</p>
+            <ul className="mt-8 flex max-w-xl flex-wrap gap-2" aria-label="What we do">
+              {services.map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="mono inline-block rounded-full border border-ink/20 px-3.5 py-2 text-ink/75 transition-colors duration-300 hover:border-vermilion hover:text-vermilion"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9"><Ctas dark={false} /></div>
+            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-ink/15 pt-6">
+              {[
+                [String(clientCount), "real client projects"],
+                [String(sampleCount), "labelled samples & concepts"],
+                ["10", "departments, one studio"],
+              ].map(([n, label]) => (
+                <div key={label}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="display text-4xl tracking-[-0.04em]">{n}</dd>
+                  <dd className="mt-1 text-sm leading-snug text-ink/60">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="lg:col-span-6">
+            <EditorialCards projects={projects} />
+          </div>
+        </div>
+      </section>
+
+      {/* Welcome film — proof a visitor can choose to watch, never a gate. */}
+      <section className="env-ink relative overflow-hidden py-16 md:py-20" aria-label="Welcome film">
+        <div aria-hidden className="pointer-events-none absolute -right-48 -top-56 h-[32rem] w-[32rem] rounded-full bg-vermilion/15 blur-3xl" />
+        <div className="wrap relative z-[3] grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Eyebrow>The welcome film</Eyebrow>
+            <h2 className="mt-6 max-w-[12ch] text-[clamp(2rem,3.6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+              See the studio <span className="serif-i font-normal">in motion.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/75">
+              Websites, video, branding, automation and publishing — one team, one brief, one standard. Watch the film when you want the showreel; the offer above is the short version.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <FilmFrame video={video} caption="Our welcome film — optional, sound off until you choose it." />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 /** Sample A — cinematic, portfolio-led. Ready to lift onto the homepage. */
 export function HeroSampleA({ projects, video }: SampleProps) {
   const marquee = [...projects, ...projects];
@@ -209,9 +317,8 @@ export function HeroSampleA({ projects, video }: SampleProps) {
   );
 }
 
-/** Sample B — editorial split on paper. Ready to lift onto the homepage. */
+/** Sample B — editorial split on paper. Chosen for the homepage (see HomepageHero). */
 export function HeroSampleB({ projects }: SampleProps) {
-  const [lead, second, third] = [projects[5] ?? projects[0], projects[1] ?? projects[0], projects[2] ?? projects[0]];
   return (
     <SampleShell
       id="sample-b"
@@ -244,13 +351,8 @@ export function HeroSampleB({ projects }: SampleProps) {
             </dl>
           </div>
 
-          <div className="relative lg:col-span-6 lg:min-h-[620px]" aria-label="Real client portfolio">
-            <div className="grid gap-5 sm:grid-cols-2 lg:block">
-              <ProjectCard project={lead} className="sm:col-span-2 lg:absolute lg:right-0 lg:top-0 lg:w-[78%] lg:rotate-[1.5deg]" eager />
-              <ProjectCard project={second} className="lg:absolute lg:bottom-0 lg:left-0 lg:w-[58%] lg:-rotate-[2deg]" />
-              <ProjectCard project={third} className="lg:absolute lg:bottom-10 lg:right-2 lg:w-[46%] lg:rotate-[2.5deg]" />
-            </div>
-            <p className="mono mt-6 text-ink/55 lg:absolute lg:-bottom-10 lg:left-2 lg:mt-0">Real client websites · no invented results</p>
+          <div className="lg:col-span-6">
+            <EditorialCards projects={projects} />
           </div>
         </div>
       </div>
