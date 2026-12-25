@@ -7,10 +7,6 @@
     "dev": "npm run knowledge && wrangler dev",
     "deploy": "npm run knowledge && wrangler deploy"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "latest",
-    "zod": "^4"
-  },
   "devDependencies": {
     "wrangler": "^4"
   }

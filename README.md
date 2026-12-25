@@ -153,41 +153,26 @@ If neither is set the API returns 503 and the form tells the visitor online enqu
 
 ## AI assistant (Jas)
 
-**Jas** (`components/guide/VoiceGuide.tsx`) pops up once per visit: on the home page when the welcome film ends, elsewhere after about 15 seconds. The "Ask Jas" button stays at the bottom left. It works in two modes.
+**Jas** (`components/guide/VoiceGuide.tsx`) never auto-opens and voice is off by default; the "Ask Jas" button is the only invitation, and closing it is remembered for 30 days.
 
-### 1. AI mode: real assistant (after the one-time setup below)
-- **Consultation:** Jas asks about the visitor's business and problem, one question at a time. It then recommends the right services and explains what they involve.
-- **Answers questions:** it uses the site's own content: 10 departments, 245 services, process and portfolio. The knowledge is rebuilt from `content/` on every deploy, so edits made in `/admin` reach Jas automatically.
-- **Never invents details:** it doesn't make up prices, guarantees, clients or contact details. When something isn't on the site, it says the team will confirm.
-- **Any language:** visitors can type or speak in any language (English with any accent, Yorùbá, Igbo, Hausa, Spanish, French, Arabic, Chinese…). Jas replies in that language.
-- **Translates the page:** the website is translated into the visitor's language automatically when their browser is set to another language, when they pick one in Jas's 🌐 menu, or when they start talking in one. A "Show English" pill switches it back. Translations are cached in the visitor's browser.
-- **Navigates:** it opens the right pages. When the visitor wants a quote, Jas collects their name, email and the need, then opens the project form already filled in. The visitor checks it and presses send.
-- **Voice:**
-  - The English greeting uses the same Kokoro voice as the welcome film. Live replies use the best voice installed on the visitor's device for that language.
-  - If a device has no voice for a language (common for Yorùbá), Jas says so and replies in text.
-  - *Hands-free conversation* (a checkbox) makes Jas listen again after each spoken reply.
-- **Listening:** this uses the browser's speech recognition (Chrome, Edge, Safari) in the language picked in 🌐; Jas switches automatically once it detects the language.
-  - Accents are handled by choosing the matching variant (UK, Nigeria, India, etc.).
-  - Some browsers can't listen in some languages (often Yorùbá, Igbo and Hausa). Jas then asks the visitor to type, and it understands typed text in any language.
-  - For guaranteed speech recognition in every language, a speech-to-text service can be added to the worker later; it needs its own API key.
+### AI mode (default, live)
+- **Real conversation with memory:** the full history plus a compact visitor profile (business, need, budget, timeline, name, email) is carried across turns and page reloads within the visit, so Jas remembers earlier details, handles follow-ups and sudden topic changes, and never makes visitors repeat themselves.
+- **Consultation:** Jas asks about the visitor's business and problem, one question at a time, then recommends specific services and explains what they involve.
+- **Answers from the site's own content:** 10 departments, 245 services, process and portfolio (7 real client projects; concepts/samples always labelled as not client work). Knowledge is rebuilt from `content/` by `worker/build-knowledge.mjs`; only the entries relevant to the conversation are sent to the model each turn.
+- **Never invents details:** no made-up prices (there are no published prices — budget ranges are form options only), guarantees, clients, results or contact details. Unknowns are referred to the team.
+- **Any language:** type or speak in any language; Jas replies in it and can translate the page (cached in the browser).
+- **Enquiry handoff:** when a visitor wants to start, Jas collects name, email, need, budget and timeline, then opens `/contact` pre-filled for them to check and send. Jas cannot send email or book calls itself.
+- **Voice:** opt-in only. Live replies use the best device voice for the language; listening uses the browser's speech recognition.
 
-**How it's built:** `worker/` is a Cloudflare Worker that calls Anthropic's Claude API (model `claude-opus-5-5`). The API key stays secret on the server and is never in the website. Only the origins listed in `worker/wrangler.toml` (`ALLOWED_ORIGINS`) can use it, and each visitor is limited to 30 requests a minute. Every message costs a small amount of API usage. Set a monthly spend limit in the Anthropic Console.
+**How it's built:** `worker/` is a Cloudflare Worker using **Workers AI** (`env.AI`, primary model `@cf/google/gemma-4-26b-a4b-it`, with fallbacks) — no API key and no paid plan. It is deployed at `https://jaslinda-jas.christfame.workers.dev` and the website uses that endpoint by default (`NEXT_PUBLIC_JAS_ENDPOINT` overrides; `off` forces scripted mode). Only origins in `ALLOWED_ORIGINS` (`worker/wrangler.toml`) may use it; each visitor is rate-limited to 20 requests/minute.
 
-**One-time setup:**
-1. **Anthropic API key:** create one at console.anthropic.com → API keys, and set a spend limit.
-2. **Cloudflare (free plan is fine):**
-   - Create an account.
-   - Create an API token with the "Edit Cloudflare Workers" template.
-   - Copy your Account ID from the dashboard sidebar.
-3. **GitHub secrets:** in the repository, go to **Settings → Secrets and variables → Actions → Secrets** and add `ANTHROPIC_API_KEY`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. **Deploy Jas:** go to **Actions → Deploy AI assistant → Run workflow**. The log prints the worker URL, for example `https://jaslinda-jas.<your-subdomain>.workers.dev`.
-5. **Connect the website:** under **Variables**, add `JAS_ENDPOINT` = that URL. Then go to **Actions → Publish website → Run workflow**.
-6. **Custom domain:** if you add one, put it in `ALLOWED_ORIGINS` in `worker/wrangler.toml`.
+**Free-tier limits, honestly:** Workers AI includes **10,000 neurons/day** for the whole Cloudflare account (resets 00:00 UTC). With knowledge retrieval each chat turn uses roughly 40–70 neurons, so the allowance covers roughly 150–250 chat turns a day. On Workers Free, exceeding the allowance makes AI calls fail rather than billing — Jas then replies with a graceful fallback and the site drops to scripted guide mode. Page translation uses more allowance per page. Monitor usage in the Cloudflare Workers AI dashboard.
 
-### 2. Scripted mode (until the setup is done)
-- Jas greets visitors, matches keywords to the right department and opens it.
+**Redeploying Jas:** `cd worker && npm run deploy` (regenerates knowledge from `../content` first; needs Wrangler login). Add any custom domain to `ALLOWED_ORIGINS` first.
+
+### Scripted mode (fallback only)
+- Keyword matching to the right department. Used only if the AI endpoint is unreachable or disabled.
 - It cannot hold a conversation.
-- Page translation only works where the browser has a built-in translator (recent Chrome); otherwise visitors can use their browser's own "Translate" option.
 
 ## Media sources
 

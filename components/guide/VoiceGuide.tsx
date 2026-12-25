@@ -11,11 +11,13 @@ import {
 /*
  * Jas — the site's AI assistant.
  *
- * AI mode (NEXT_PUBLIC_JAS_ENDPOINT set → the Cloudflare Worker in /worker): Jas holds a real
- * conversation, runs a consultation (asks about the visitor's business and problem, recommends
- * services), answers questions from the site's own content, replies in the visitor's language,
- * translates the page, opens pages, and pre-fills the project form.
- * Scripted mode (no endpoint configured): keyword matching to the right department.
+ * AI mode (default → the deployed Cloudflare Worker in /worker, Workers AI):
+ * Jas holds a real multi-turn conversation with session memory (visitor
+ * profile + full history), runs a consultation, answers from the site's own
+ * content, replies in the visitor's language, translates the page, opens
+ * pages, and pre-fills the project form.
+ * Scripted mode: keyword matching, only if the endpoint is unreachable or
+ * NEXT_PUBLIC_JAS_ENDPOINT=off.
  */
 
 type Intent = { id: string; chip: string; href: string; reply: string; words: string[] };
@@ -44,7 +46,11 @@ const STARTERS = ["I need a website", "My business needs more customers", "I wan
 type Msg = { who: "jas" | "you" | "note"; text: string };
 type Turn = { role: "user" | "assistant"; content: string };
 type Enquiry = { name: string; email: string; services: string[]; description: string; budget: string; timeline: string };
-type AIReply = { reply: string; language: string; navigate: string | null; suggestions: string[]; translate_page: boolean; enquiry: Enquiry | null; error?: string };
+/** What Jas remembers about this visitor during the session (business, need,
+ *  budget, timeline, name, email) — updated by the worker every turn and sent
+ *  back with the history, so Jas never makes the visitor repeat themselves. */
+type Profile = { name: string; email: string; business: string; need: string; services: string[]; budget: string; timeline: string; notes: string };
+type AIReply = { reply: string; language: string; navigate: string | null; suggestions: string[]; translate_page: boolean; enquiry: Enquiry | null; profile?: Profile; error?: string };
 
 const AI = !!JAS_ENDPOINT;
 
@@ -66,6 +72,7 @@ export default function VoiceGuide() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [turns, setTurns] = useState<Turn[]>([]);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [chips, setChips] = useState<string[]>(AI ? STARTERS : INTENTS.map((i) => i.chip));
   const [thinking, setThinking] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -107,10 +114,10 @@ export default function VoiceGuide() {
       const saved = localStorage.getItem("jas-lang");
       setLang(pickLang(saved || navigator.language));
       const conv = JSON.parse(sessionStorage.getItem("jas-conv") || "null");
-      if (conv?.msgs?.length) { setMsgs(conv.msgs); setTurns(conv.turns ?? []); greeted.current = true; }
+      if (conv?.msgs?.length) { setMsgs(conv.msgs); setTurns(conv.turns ?? []); if (conv.profile) setProfile(conv.profile); greeted.current = true; }
     } catch {}
   }, []);
-  useEffect(() => { try { sessionStorage.setItem("jas-conv", JSON.stringify({ msgs: msgs.slice(-40), turns: turns.slice(-30) })); } catch {} }, [msgs, turns]);
+  useEffect(() => { try { sessionStorage.setItem("jas-conv", JSON.stringify({ msgs: msgs.slice(-40), turns: turns.slice(-30), profile })); } catch {} }, [msgs, turns, profile]);
 
   /* ── Page translation ───────────────────────────────────── */
   const runTranslate = useCallback(async (target: string) => {
@@ -249,16 +256,19 @@ export default function VoiceGuide() {
     let r: AIReply;
     try {
       const res = await fetch(`${JAS_ENDPOINT}/chat`, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: history, page: path, lang: langRef.current }) });
+        body: JSON.stringify({ messages: history, page: path, lang: langRef.current, profile }) });
       r = await res.json();
       if (!res.ok) throw new Error(r.error || `Error ${res.status}`);
     } catch (err) {
+      // Endpoint unreachable (offline, quota, outage): fall back to the
+      // scripted guide for this message rather than dead-ending the visitor.
       setThinking(false);
-      setMsgs((m) => [...m, { who: "note", text: `I couldn't reach my AI service (${err instanceof Error ? err.message : "error"}). You can still browse with the buttons below or use the project form.` }]);
-      setChips(INTENTS.map((i) => i.chip));
+      setMsgs((m) => [...m, { who: "note", text: "My AI brain is unreachable just now, so I'm in simple guide mode for this reply. Your conversation so far is saved here." }]);
+      void scripted(match(said), true);
       return;
     }
     setThinking(false);
+    if (r.profile) setProfile(r.profile);
     setTurns((t) => [...t, { role: "assistant", content: r.reply }]);
     setMsgs((m) => [...m, { who: "jas", text: r.reply }]);
     setChips(r.suggestions?.slice(0, 4) ?? []);
@@ -299,7 +309,7 @@ export default function VoiceGuide() {
   };
 
   const toggleVoice = () => { const v = !voiceOn; setVoiceOn(v); if (!v) stop(); try { localStorage.setItem("jas-voice", v ? "on" : "off"); } catch {} };
-  const reset = () => { stop(); setTurns([]); setMsgs([{ who: "jas", text: AI ? HELLO : HELLO_SCRIPTED }]); setChips(AI ? STARTERS : INTENTS.map((i) => i.chip)); };
+  const reset = () => { stop(); setTurns([]); setProfile(null); setMsgs([{ who: "jas", text: AI ? HELLO : HELLO_SCRIPTED }]); setChips(AI ? STARTERS : INTENTS.map((i) => i.chip)); };
   const close = () => {
     setOpen(false); stop(); setDismissed(true);
     try { localStorage.setItem("jas-dismissed-at", String(Date.now())); } catch {}

@@ -5,9 +5,9 @@ import { useEffect, useRef } from "react";
 import type { Project } from "@/lib/types";
 import ProjectMedia from "@/components/ui/ProjectMedia";
 import { registerGsap, prefersReducedMotion } from "@/lib/motion";
-import { asset } from "@/lib/base";
+import { displayHost, liveLinkLabel } from "@/lib/labels";
 
-type P = Pick<Project, "slug" | "title" | "subtitle" | "summary" | "art" | "type" | "images" | "video" | "videoVertical"> & { typeLabel: string; category: string };
+type P = Pick<Project, "slug" | "title" | "subtitle" | "summary" | "art" | "type" | "url" | "images" | "video" | "videoVertical"> & { typeLabel: string; category: string };
 
 /** Pinned horizontal showcase on desktop; a native swipe rail on touch / small screens. */
 export default function HorizontalWork({ projects }: { projects: P[] }) {
@@ -41,33 +41,44 @@ export default function HorizontalWork({ projects }: { projects: P[] }) {
     <div ref={section} className="relative overflow-hidden min-[900px]:h-[100svh]">
       <div ref={track} className="flex h-full snap-x snap-mandatory items-center gap-5 overflow-x-auto px-[var(--gutter)] pb-10 min-[900px]:snap-none min-[900px]:gap-[4vw] min-[900px]:overflow-visible min-[900px]:pb-0" data-lenis-prevent-touch>
         <div className="flex w-[78vw] shrink-0 snap-start flex-col justify-center min-[900px]:w-[30vw]">
-          <p className="mono mb-6 text-vermilion">Selected work</p>
+          <p className="mono mb-6 text-vermilion">Real client work first</p>
           <h2 className="display fs-xl">Work that<br /><span className="serif-i font-normal tracking-normal">shows,</span> not tells.</h2>
-          <p className="mt-6 max-w-sm text-paper/70">Live websites we&apos;ve built for clients come first, followed by concept projects and demonstrations from our other departments — each one clearly labelled.</p>
+          <p className="mt-6 max-w-sm text-paper/70">All {projects.filter((p) => p.type === "client").length} of our real client websites come first — open the case study, or visit the live site. A couple of clearly labelled concepts from our other departments follow.</p>
           <Link href="/work" className="btn btn-ghost mt-8 w-fit">Full portfolio <span className="arrow">→</span></Link>
         </div>
         {projects.map((p, i) => (
-          <Link
+          <article
             key={p.slug}
-            href={`/work/${p.slug}`}
-            data-cursor="View"
             className="group relative flex w-[82vw] shrink-0 snap-center flex-col gap-5 min-[900px]:w-[56vw]"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[18px]">
+            <Link href={`/work/${p.slug}`} data-cursor="View" className="relative block aspect-[16/10] overflow-hidden rounded-[18px]" aria-label={`${p.title} — read the case study`}>
               <div data-art className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]">
                 <ProjectMedia p={p} />
               </div>
-              <span className="mono absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1.5 text-[0.62rem] text-paper backdrop-blur">{p.typeLabel}</span>
-            </div>
+              <span className={`mono absolute left-4 top-4 rounded-full px-3 py-1.5 text-[0.62rem] backdrop-blur ${p.type === "client" ? "bg-vermilion text-ink" : "bg-ink/70 text-paper"}`}>
+                {p.typeLabel}{p.type === "client" ? "" : " · not client work"}
+              </span>
+            </Link>
             <div className="flex items-start justify-between gap-6">
               <div>
-                <p className="mono mb-2 text-paper/50">{String(i + 1).padStart(2, "0")} · {p.category}</p>
-                <h3 className="display text-[clamp(1.8rem,3.4vw,3.4rem)]">{p.title}</h3>
+                <p className="mono mb-2 text-paper/50">{String(i + 1).padStart(2, "0")} · {p.category} · {p.subtitle}</p>
+                <h3 className="display text-[clamp(1.8rem,3.4vw,3.4rem)]">
+                  <Link href={`/work/${p.slug}`} className="ulink">{p.title}</Link>
+                </h3>
                 <p className="mt-2 max-w-xl text-paper/70">{p.summary}</p>
+                {/* Separate from the case-study links above — never nested. */}
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <Link href={`/work/${p.slug}`} className="ulink mono text-xs">Read the case study →</Link>
+                  {p.url && (
+                    <a href={p.url} target="_blank" rel="noreferrer" className="ulink mono text-xs text-vermilion">
+                      {liveLinkLabel(p.url)} · {displayHost(p.url)} ↗
+                    </a>
+                  )}
+                </div>
               </div>
-              <span className="mt-8 grid h-14 w-14 shrink-0 place-items-center rounded-full border border-paper/25 transition-all duration-500 group-hover:rotate-[-45deg] group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-ink">→</span>
+              <Link href={`/work/${p.slug}`} aria-label={`${p.title} — read the case study`} className="mt-8 grid h-14 w-14 shrink-0 place-items-center rounded-full border border-paper/25 transition-all duration-500 group-hover:rotate-[-45deg] group-hover:border-vermilion group-hover:bg-vermilion group-hover:text-ink">→</Link>
             </div>
-          </Link>
+          </article>
         ))}
         <div className="w-[1vw] shrink-0" />
       </div>

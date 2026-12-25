@@ -1,5 +1,12 @@
 // Builds src/knowledge.ts from the website's own content files, so Jas only ever
 // talks about services, work and details that are actually on the site.
+//
+// Output is split for the free Workers AI allowance:
+//   CORE    — compact always-on facts (positioning, process, contact, departments,
+//             real client portfolio). Sent on every chat turn.
+//   ENTRIES — one retrievable entry per service and portfolio project. The worker
+//             scores these against the conversation and only sends the relevant
+//             few, instead of the whole 245-service catalogue on every turn.
 // Run: npm run knowledge   (deploy runs it automatically)
 import fs from "node:fs";
 import path from "node:path";
@@ -10,35 +17,60 @@ const site = read(path.join(C, "site.json"));
 const depts = fs.readdirSync(path.join(C, "departments")).filter((f) => f.endsWith(".json"))
   .map((f) => read(path.join(C, "departments", f))).sort((a, b) => a.order - b.order);
 const projects = fs.readdirSync(path.join(C, "projects")).filter((f) => f.endsWith(".json"))
-  .map((f) => read(path.join(C, "projects", f)));
+  .map((f) => read(path.join(C, "projects", f)))
+  .sort((a, b) => (a.type === "client" ? 0 : 1) - (b.type === "client" ? 0 : 1) || (a.order ?? 99) - (b.order ?? 99));
+const clients = projects.filter((p) => p.type === "client");
+const others = projects.filter((p) => p.type !== "client");
+const kind = (p) => p.type === "client" ? "REAL CLIENT PROJECT"
+  : p.type === "concept" ? "concept project (fictional brand, NOT client work)"
+  : p.type === "demonstration" ? "demonstration (NOT client work)"
+  : "sample work (NOT client work)";
 
 const L = [];
-L.push(`# ${site.name}`, site.description, `Motto: ${site.motto}`, "", `About: ${site.intro.statement} ${site.intro.body}`, "");
-L.push("## How we work");
+L.push(`# ${site.name}`, site.description);
+L.push(`Positioning (homepage): ${site.hero.eyebrow}. ${site.hero.headline} ${site.hero.statement}`);
+L.push(`About: ${site.intro.statement} ${site.intro.body}`);
+L.push("", "## How we work (6 stages)");
 for (const s of site.approach) L.push(`- ${s.title}: ${s.body}`);
-L.push("", "## Budget ranges offered on the enquiry form", site.budgets.join(" | "),
-  "## Timeline options on the enquiry form", site.timelines.join(" | "), "");
+L.push("", `Budget ranges on the enquiry form (these are form options, NOT prices or quotes): ${site.budgets.join(" | ")}`);
+L.push(`Timeline options on the enquiry form: ${site.timelines.join(" | ")}`);
 const c = site.contact;
-L.push("## Contact details",
-  `Email: ${c.email || "(not published yet; use the project form at /contact)"}`,
+L.push("", "## Contact details (only what is published — never invent others)",
+  `Email: ${c.email || "(not published yet — use the project form at /contact)"}`,
   `Phone: ${c.phone || "(not published yet)"}`,
-  `WhatsApp: ${c.whatsapp ? "available via the green WhatsApp button on every page" : "(not set up yet)"}`,
-  `Location: ${c.location || "(not published)"}`, `Hours: ${c.hours || "(not published)"}`, c.responseNote || "", "");
-L.push("## Pages", "/ home · /services all departments · /work portfolio · /about · /ai-innovation AI demos · /contact project form (accepts ?service=<service name>&department=<slug>)", "");
-L.push("## Departments and services (page: /services/<dept-slug>/<service-slug>)");
+  `WhatsApp: ${c.whatsapp ? "available via the WhatsApp button on the site" : "(not set up yet)"}`,
+  `Location: ${c.location || "(not published)"}`,
+  `Hours: ${c.hours || "(not published)"}`,
+  c.responseNote || "");
+L.push("", "## Pages",
+  "/ home · /services all departments · /work portfolio (real client work first) · /about · /team · /journal · /ai-innovation AI demos · /contact project form");
+L.push("", `## Departments (${depts.length}) — flagship proof is website design; other departments are capabilities, some shown through labelled samples`);
+for (const d of depts) L.push(`- ${d.name} [/services/${d.slug}] (${d.services.length} services): ${d.tagline}`);
+L.push("", `## Real client portfolio (${clients.length} client projects, all website design — the agency's proven work)`);
+for (const p of clients) {
+  L.push(`- ${p.title} — ${p.subtitle} [${kind(p)}] case study /work/${p.slug}${p.url ? ` live site ${p.url}` : ""}: ${p.summary} Objective: ${p.objective} Delivered: ${(p.deliverables || []).join("; ")}`);
+}
+L.push("", `## Concept / demonstration / sample portfolio (${others.length} pieces — created by the agency to show craft; NEVER describe these as client work, clients, testimonials or results)`);
+for (const p of others) L.push(`- ${p.title} — ${p.subtitle} [${kind(p)}] /work/${p.slug}: ${p.summary}`);
+
+const entries = [];
 for (const d of depts) {
-  L.push("", `### ${d.name} — /services/${d.slug}`, `${d.tagline} ${d.intro}`);
-  if (d.tools?.length) L.push(`Tools: ${d.tools.join(", ")}`);
-  if (d.problems?.length) L.push(`Problems solved: ${d.problems.map((p) => (typeof p === "string" ? p : p.title ?? JSON.stringify(p))).join("; ")}`);
+  entries.push([d.name, `/services/${d.slug}`, "department",
+    `${d.tagline} Services: ${d.services.map((s) => s.name).join(", ")}.`]);
   for (const s of d.services) {
-    L.push(`- ${s.name} [/services/${d.slug}/${s.slug}]: ${s.summary}${s.whatItIs ? " " + s.whatItIs : ""}`);
+    entries.push([s.name, `/services/${d.slug}/${s.slug}`, "service",
+      `${d.name}. ${s.summary}${s.creates?.length ? ` Creates: ${s.creates.join("; ")}.` : ""}`.slice(0, 340)]);
   }
 }
-L.push("", "## Portfolio (/work/<slug>)");
-for (const p of projects.sort((a, b) => (a.type === "client" ? -1 : 1) - (b.type === "client" ? -1 : 1))) {
-  const kind = p.type === "client" ? "REAL CLIENT PROJECT" : p.type === "concept" ? "concept (not client work)" : p.type === "demonstration" ? "demonstration (not client work)" : "sample (not client work)";
-  L.push(`- ${p.title} — ${p.subtitle} [${kind}] /work/${p.slug}${p.url ? " live: " + p.url : ""}: ${p.summary}`);
+for (const p of projects) {
+  entries.push([p.title, `/work/${p.slug}`, "project",
+    `${p.subtitle} [${kind(p)}]${p.url ? ` live site ${p.url}` : ""}. ${p.summary}`.slice(0, 420)]);
 }
-const out = `// Generated by build-knowledge.mjs from ../content. Do not edit by hand.\nexport const KNOWLEDGE = ${JSON.stringify(L.join("\n"))};\n`;
+
+const out = `// Generated by build-knowledge.mjs from ../content. Do not edit by hand.
+export const CORE = ${JSON.stringify(L.join("\n"))};
+export type Entry = [title: string, path: string, type: string, text: string];
+export const ENTRIES: Entry[] = ${JSON.stringify(entries)};
+`;
 fs.writeFileSync("src/knowledge.ts", out);
-console.log(`knowledge: ${L.join("\n").length} characters, ${depts.length} departments, ${depts.reduce((n, d) => n + d.services.length, 0)} services, ${projects.length} projects`);
+console.log(`knowledge: core ${L.join("\n").length} chars, ${entries.length} retrievable entries (${depts.length} departments, ${depts.reduce((n, d) => n + d.services.length, 0)} services, ${projects.length} projects, ${clients.length} client)`);

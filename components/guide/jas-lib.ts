@@ -1,7 +1,13 @@
 "use client";
 
-/** Where the Jas AI service (worker/) is deployed. Empty = scripted fallback mode. */
-export const JAS_ENDPOINT = (process.env.NEXT_PUBLIC_JAS_ENDPOINT || "").replace(/\/$/, "");
+/**
+ * Where the Jas AI service (worker/) is deployed. Defaults to the live
+ * Cloudflare Worker (Workers AI, free allowance) so the GitHub Pages build
+ * gets the real conversational Jas with no extra configuration.
+ * NEXT_PUBLIC_JAS_ENDPOINT overrides it; set it to "off" for scripted mode.
+ */
+const configured = (process.env.NEXT_PUBLIC_JAS_ENDPOINT || "").replace(/\/$/, "");
+export const JAS_ENDPOINT = configured === "off" ? "" : configured || "https://jaslinda-jas.christfame.workers.dev";
 
 export type Lang = { code: string; label: string };
 /** Languages offered for speaking and for translating the page. Typing works in any language. */
@@ -145,7 +151,7 @@ export async function translatePage(lang: string, onProgress?: (done: number, to
   const total = unique.length; let doneN = 0;
   if (JAS_ENDPOINT) {
     const chunks: string[][] = [];
-    for (let i = 0; i < unique.length; i += 90) chunks.push(unique.slice(i, i + 90));
+    for (let i = 0; i < unique.length; i += 40) chunks.push(unique.slice(i, i + 40));
     let ok = true;
     for (let i = 0; i < chunks.length; i += 3) {
       await Promise.all(chunks.slice(i, i + 3).map(async (c) => {

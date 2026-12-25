@@ -5,6 +5,7 @@ import ProjectMedia from "@/components/ui/ProjectMedia";
 import TypeBadge from "@/components/ui/TypeBadge";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getCategories, getDepartments, getProject, getProjects } from "@/lib/content";
+import { displayHost, liveLinkLabel, liveLinkNote, typeLabelMap } from "@/lib/labels";
 import { asset } from "@/lib/base";
 
 export function generateStaticParams() { return getProjects().map((p) => ({ slug: p.slug })); }
@@ -38,7 +39,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <h1 data-split="load" className="display fs-xxl">{p.title}</h1>
           <p data-split="load" data-delay="0.3" className="serif-i fs-m mt-4 opacity-85">{p.subtitle}</p>
-          {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid mt-8 inline-flex">Visit the live site <span className="arrow">↗</span></a>}
+          {p.url && (
+            <div className="mt-8">
+              <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid inline-flex">{liveLinkLabel(p.url)} <span className="arrow">↗</span></a>
+              <p className="mono mt-3 text-xs opacity-70">{displayHost(p.url)}</p>
+              {liveLinkNote(p.url) && <p className="mt-2 max-w-xl text-sm opacity-75">{liveLinkNote(p.url)}</p>}
+            </div>
+          )}
         </div>
       </header>
 
@@ -57,11 +64,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div><dt className="mono mb-2 opacity-50">Departments</dt><dd className="flex flex-col">{p.departments.map((d) => { const x = depts.find((y) => y.slug === d); return x && <Link key={d} href={`/services/${d}`} className="ulink w-fit">{x.name}</Link>; })}</dd></div>
             <div><dt className="mono mb-2 opacity-50">Services</dt><dd className="flex flex-col">{svc.map((s) => <Link key={s.href} href={s.href} className="ulink w-fit">{s.name}</Link>)}</dd></div>
             <div><dt className="mono mb-2 opacity-50">Tools & platforms</dt><dd>{p.tools.join(", ")}</dd></div>
-            {p.url && <div><dt className="mono mb-2 opacity-50">Live site</dt><dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink">{p.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗</a></dd></div>}
+            {p.url && (
+              <div>
+                <dt className="mono mb-2 opacity-50">{liveLinkNote(p.url) ? "Staging site" : "Live site"}</dt>
+                <dd><a href={p.url} target="_blank" rel="noreferrer" className="ulink">{displayHost(p.url)} ↗</a></dd>
+                {liveLinkNote(p.url) && <dd className="mt-2 opacity-70">{liveLinkNote(p.url)}</dd>}
+              </div>
+            )}
           </dl>
           <div className="col-span-12 md:col-span-8">
             <p data-reveal="fade" className="serif text-[clamp(1.6rem,2.8vw,2.8rem)] leading-[1.12]">{p.summary}</p>
-            <h2 className="mono mt-14 mb-4" style={{ color: a.accent === "#C6F432" ? "#5d7a00" : a.accent }}>Objective</h2>
+            <h2 className="mono mt-14 mb-4" style={{ color: a.accent === "#C6F432" ? "#5d7a00" : a.accent }}>The objective — what it needed to do</h2>
             <p className="lede">{p.objective}</p>
           </div>
         </div>
@@ -69,7 +82,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section className="py-[10vh]" style={{ background: a.bg, color: a.fg }}>
         <div className="wrap">
-          <h2 data-split className="display fs-l mb-12">Creative decisions</h2>
+          <p className="mono mb-4 opacity-70">What was built</p>
+          <h2 data-split className="display fs-l mb-12">Key decisions</h2>
           <ol className="grid gap-px overflow-hidden rounded-[20px] md:grid-cols-2" style={{ background: `color-mix(in oklab, ${a.fg} 15%, transparent)` }} data-stagger>
             {p.decisions.map((d, i) => (
               <li key={d} className="p-8" style={{ background: a.bg }}>
@@ -117,7 +131,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="env-paper py-[10vh]">
         <div className="wrap grid grid-cols-12 gap-6">
           <div className="col-span-12 md:col-span-6">
-            <h2 className="display fs-l mb-8">Deliverables</h2>
+            <h2 className="display fs-l mb-8">Deliverables &amp; features</h2>
             <ul className="space-y-3" data-stagger>{p.deliverables.map((d) => <li key={d} className="flex gap-3 border-t border-ink/15 pt-3 text-lg"><span className="text-vermilion">✦</span>{d}</li>)}</ul>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8">
@@ -131,14 +145,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="mono mb-3 text-vermilion">About this {p.type === "concept" ? "concept" : p.type === "demonstration" ? "demonstration" : "sample"}</p>
                 <p>This piece was created by Jaslinda Agency to show our approach and craft. The brand and scenario are fictional. It is not client work and implies no client relationship, testimonial or business result.</p>
               </div>
-            ) : null}
+            ) : (
+              <div className="rounded-2xl border border-ink/20 p-8">
+                <p className="mono mb-3 text-vermilion">See it for yourself</p>
+                <p>This case study describes what was built and why. We don&apos;t publish performance figures or testimonials we can&apos;t verify — the live work is the evidence.</p>
+                {p.url && (
+                  <>
+                    <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid mt-6 inline-flex">{liveLinkLabel(p.url)} <span className="arrow">↗</span></a>
+                    {liveLinkNote(p.url) && <p className="mt-3 text-sm opacity-70">{liveLinkNote(p.url)}</p>}
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       <Link href={`/work/${next.slug}`} className="group block overflow-hidden py-[12vh]" style={{ background: next.art.bg, color: next.art.fg }} data-cursor="Next">
         <div className="wrap">
-          <p className="mono mb-4 opacity-70">Next project</p>
+          <p className="mono mb-4 opacity-70">Next project · {typeLabelMap[next.type]}{next.type === "client" ? "" : " — not client work"}</p>
           <p className="display fs-xxl transition-transform duration-700 group-hover:translate-x-4">{next.title} <span style={{ color: next.art.accent }}>→</span></p>
         </div>
       </Link>

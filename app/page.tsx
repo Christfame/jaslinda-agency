@@ -15,7 +15,10 @@ export default function Home() {
   const departments = getDepartments();
   const categories = getCategories();
   const all = getProjects();
-  const featured = [...all.filter((p) => p.type === "client").slice(0, 6), ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
+  // Real client work leads the rail — all of it — then two labelled concepts
+  // from other departments.
+  const clientProjects = all.filter((p) => p.type === "client");
+  const featured = [...clientProjects, ...all.filter((p) => p.type !== "client" && p.featured && !p.departments.includes("web-design-technology")).slice(0, 2)];
   const team = getTeam();
   const bySlug = (s: string) => departments.find((d) => d.slug === s)!;
   const [d1, d2, d3] = [bySlug("web-design-technology"), bySlug("creative-design-branding"), bySlug("publishing-writing")];
@@ -55,7 +58,7 @@ export default function Home() {
           <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4 md:col-start-9">
             <p data-reveal="fade" className="lede">{site.intro.body}</p>
             <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/15 bg-ink/15 text-sm" data-stagger>
-              {[["7", "real client projects"], ["15", "labelled samples & concepts"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l]) => (
+              {[[String(clientProjects.length), "real client projects"], [String(all.length - clientProjects.length), "labelled samples & concepts"], ["1", "shared brief"], ["1", "design standard"]].map(([n, l]) => (
                 <li key={l} className="bg-paper p-4"><span className="display block text-4xl">{n}</span><span className="opacity-60">{l}</span></li>
               ))}
             </ul>
@@ -93,7 +96,7 @@ export default function Home() {
       <section className="env-ink border-t border-paper/10 py-[8vh] min-[900px]:py-0">
         <HorizontalWork
           projects={featured.map((p) => ({
-            slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, images: p.images, video: p.video, videoVertical: p.videoVertical,
+            slug: p.slug, title: p.title, subtitle: p.subtitle, summary: p.summary, art: p.art, type: p.type, url: p.url, images: p.images, video: p.video, videoVertical: p.videoVertical,
             typeLabel: typeLabel[p.type], category: categories.find((c) => c.slug === p.categories[0])?.label ?? "",
           }))}
         />
