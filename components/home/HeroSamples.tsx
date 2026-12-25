@@ -244,10 +244,102 @@ function EditorialCards({ projects, priority = false }: { projects: HeroProject[
 export type HeroServiceChip = { label: string; href: string };
 
 /**
- * Homepage hero — short professional heading, long description, department
- * chips, real client portfolio cards, honest stats. The welcome film follows
- * in a black section (poster, play button, sound off, never autoplay).
+ * Homepage opening — Jaslinda's own cinematic brand moment: a full-screen
+ * black scene, the welcome film as a deferred, muted, black-and-white
+ * background (poster first; the film itself only loads after idle, never
+ * with sound, and never for reduced-motion / data-saver visitors), the
+ * giant JASLINDA word in sharp white Archivo, and — in the same first
+ * frame, never behind a gate — the short heading, the long description,
+ * both CTAs, department chips and honest stats. The giant word is
+ * decorative brand type (aria-hidden); the one h1 stays
+ * "Built to be chosen." Real client cards and the opt-in full film
+ * follow immediately below.
  */
+function HeroBackdrop({ video }: { video: HeroVideo }) {
+  const videoEl = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  // Load the background film late and only when it costs the visitor
+  // nothing they did not choose: after idle, muted, no reduced-motion,
+  // no data-saver, and only in browsers that can actually decode it.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const probe = document.createElement("video");
+    if (!probe.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const chosen = mobile && video.srcMobile ? video.srcMobile : video.src;
+    let idle = 0;
+    const timer = window.setTimeout(() => setSrc(asset(chosen)), 900);
+    if ("requestIdleCallback" in window) {
+      idle = window.requestIdleCallback(() => setSrc(asset(chosen)), { timeout: 2500 });
+    }
+    return () => {
+      window.clearTimeout(timer);
+      if (idle && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
+    };
+  }, [video.src, video.srcMobile]);
+
+  // Play only while the opening is on screen; pause the moment it leaves.
+  useEffect(() => {
+    const el = videoEl.current;
+    if (!el || !src || failed) return;
+    if (typeof IntersectionObserver === "undefined") {
+      void el.play().catch(() => {});
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) void el.play().catch(() => {});
+          else el.pause();
+        }
+      },
+      { threshold: 0.08 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [src, failed]);
+
+  const treatment = "hero-drift absolute inset-0 h-full w-full object-cover opacity-55 grayscale contrast-125 brightness-[0.82]";
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden bg-ink">
+      {/* Poster is the first paint and the reduced-motion / data-saver /
+          codec-less fallback: a sharp black-and-white still. */}
+      <img
+        src={asset(video.poster)}
+        alt=""
+        width={1600}
+        height={900}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className={treatment}
+      />
+      {src && !failed && (
+        <video
+          ref={videoEl}
+          className={treatment}
+          src={src}
+          poster={asset(video.poster) || undefined}
+          muted
+          loop
+          playsInline
+          preload="none"
+          tabIndex={-1}
+          onError={() => setFailed(true)}
+        />
+      )}
+      {/* Legibility: deep black at the foot where the offer sits, a
+          lighter veil at the top for the header, edges kept sharp. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/55" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-ink/40" />
+    </div>
+  );
+}
+
 export function HomepageHero({
   projects,
   video,
@@ -267,56 +359,101 @@ export function HomepageHero({
 }) {
   return (
     <>
-      <section className="ruled relative overflow-hidden bg-paper pb-16 pt-[calc(var(--header-h)+2.5rem)] text-ink md:pb-20 md:pt-[calc(var(--header-h)+3.5rem)]" aria-label="Jaslinda Agency">
-        <div className="wrap relative grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+      <section className="env-ink relative flex min-h-svh flex-col overflow-hidden" aria-label="Jaslinda Agency">
+        <HeroBackdrop video={video} />
+        <div className="wrap relative z-10 flex w-full flex-1 flex-col pb-8 pt-[calc(var(--header-h)+1.75rem)] md:pb-10">
+          {/* Tiny labels, sharp rules — the frame around the brand word. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="display mt-7 max-w-[11ch] text-[clamp(3rem,6vw,5.25rem)] leading-[0.98]">
-              Built to be <span className="accent-word">chosen.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{statement}</p>
-            <p className="mt-5 max-w-xl border-l-[3px] border-ink pl-4 text-[15px] font-medium leading-relaxed text-ink/80">
-              For service businesses and growing brands that need more than one digital discipline done well.
+            <p className="mono hidden text-paper/70 sm:block">10 departments · Real client work first</p>
+          </div>
+
+          <div className="mt-auto pt-14 md:pt-20">
+            {/* The brand moment: giant, sharp, white. Decorative type —
+                the h1 below carries the meaning for search and readers. */}
+            <p aria-hidden className="display select-none whitespace-nowrap text-[clamp(3.1rem,14.2vw,13rem)] leading-[0.85] tracking-[-0.045em] text-paper">
+              JASLINDA
             </p>
-            <div className="mt-7"><Ctas /></div>
-            <ul className="mt-7 flex max-w-xl flex-wrap gap-2" aria-label="What we do">
+            <div aria-hidden className="mt-4 flex items-center gap-5 md:mt-5">
+              <span className="h-[3px] min-w-0 flex-1 bg-paper" />
+              <span className="mono text-[0.8rem] tracking-[0.55em] text-paper">Agency</span>
+              <span className="h-[3px] w-10 shrink-0 bg-paper/40" />
+            </div>
+
+            <div className="mt-9 grid gap-x-10 gap-y-8 md:mt-11 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <h1 className="display max-w-[11ch] text-[clamp(2.6rem,4.6vw,4.25rem)] leading-[0.98]">
+                  Built to be <span className="accent-word">chosen.</span>
+                </h1>
+                <p className="mt-5 max-w-md border-l-[3px] border-paper pl-4 text-[15px] font-medium leading-relaxed text-paper/90">
+                  For service businesses and growing brands that need more than one digital discipline done well.
+                </p>
+                <div className="mt-7"><Ctas dark /></div>
+              </div>
+              <div className="lg:col-span-7 lg:pl-4">
+                <p className="max-w-2xl text-[1.05rem] leading-relaxed text-paper/85 md:text-lg">{statement}</p>
+                <dl className="mt-7 grid max-w-2xl grid-cols-3 border-t border-paper/25">
+                  {[
+                    [String(clientCount), "real client projects"],
+                    [String(sampleCount), "labelled samples & concepts"],
+                    ["10", "departments, one studio"],
+                  ].map(([n, label]) => (
+                    <div key={label} className="border-r border-paper/15 py-4 pr-3 last:border-r-0 sm:pr-5">
+                      <dt className="sr-only">{label}</dt>
+                      <dd className="display text-4xl leading-none sm:text-5xl">{n}</dd>
+                      <dd className="mt-2 text-[13px] leading-snug text-paper/65">{label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+
+            <ul className="mt-8 flex flex-wrap gap-2" aria-label="What we do">
               {services.map((s) => (
                 <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    className="chip-accent mono inline-flex items-center gap-2 rounded-[8px] px-3.5 py-2"
-                  >
+                  <Link href={s.href} className="chip-accent mono inline-flex items-center gap-2 rounded-[8px] px-3.5 py-2">
                     <span aria-hidden className="chip-dot h-2 w-2 shrink-0 rounded-[2px]" />
                     {s.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
-              {[
-                [String(clientCount), "real client projects"],
-                [String(sampleCount), "labelled samples & concepts"],
-                ["10", "departments, one studio"],
-              ].map(([n, label], i) => (
-                <div key={label} className="rounded-[14px] border border-ink/10 bg-paper-2 p-4 shadow-[0_18px_36px_-24px_rgba(10,10,10,.35)] sm:p-5">
-                  <dt className="sr-only">{label}</dt>
-                  <dd className="display flex items-baseline gap-2 text-4xl leading-none sm:text-5xl">
-                    {n}
-                    <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rounded-[2px] ${["bg-ink", "bg-ink/50", "bg-ink/25"][i]}`} />
-                  </dd>
-                  <dd className="mt-2 text-[13px] leading-snug text-ink/60">{label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="lg:col-span-6 lg:pl-4">
-            <EditorialCards projects={projects} priority />
+
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-paper/20 pt-5">
+              <a href="#intro" className="group inline-flex items-center gap-3 text-paper">
+                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-[8px] border border-paper/40 transition-colors duration-300 group-hover:bg-paper group-hover:text-ink motion-reduce:transition-none">↓</span>
+                <span className="mono">Scroll — tour the studio</span>
+              </a>
+              <p className="mono max-w-md text-right leading-relaxed text-paper/55">
+                Background film: illustrative stock footage, not our studio or team
+              </p>
+            </div>
           </div>
         </div>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-ink" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 z-10 h-1.5 bg-paper" />
       </section>
 
-      {/* Welcome film — proof a visitor can choose to watch, never a gate. */}
+      {/* Real client work, immediately after the opening. */}
+      <section className="ruled relative overflow-hidden bg-paper py-14 text-ink md:py-20" aria-label="Real client work">
+        <div className="wrap relative grid items-start gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Eyebrow>Proof before promises</Eyebrow>
+            <h2 className="display mt-6 max-w-[12ch] text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.02]">
+              Real client work, <span className="accent-word">first.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/70">
+              Live websites for real businesses, shown before every sample and concept — and every sample is
+              labelled honestly, so you can judge the standard before you ever speak to us.
+            </p>
+            <Link href="/work" className="btn btn-ghost mt-7">See all real client work <span className="arrow">→</span></Link>
+          </div>
+          <div className="lg:col-span-8 lg:pl-4">
+            <EditorialCards projects={projects} />
+          </div>
+        </div>
+      </section>
+
+      {/* Welcome film — the full film, opt-in with sound, never a gate. */}
       <section className="env-ink ruled relative overflow-hidden py-14 md:py-20" aria-label="Welcome film">
         <div className="wrap relative grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">

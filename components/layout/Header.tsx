@@ -15,7 +15,13 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [hidden, setHidden] = useState(false);
+  // Over the homepage's black cinematic opening (and over the black menu)
+  // the header chrome inverts: transparent ground, white logo and controls.
+  // Everywhere else it is the white bar, readable on white sections.
   const pathname = usePathname();
+  // Start dark on the homepage so first paint already matches the black
+  // opening; the scroll handler corrects it if the page loads mid-scroll.
+  const [overHero, setOverHero] = useState(pathname === "/");
   const { lenis } = useMotion();
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -27,13 +33,15 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
     let last = window.scrollY;
     const handler = () => {
       const y = window.scrollY;
+      setOverHero(pathname === "/" && y < window.innerHeight * 0.82);
       if (y > 160 && y > last + 4) setHidden(true);
       else if (y < last - 4 || y < 160) setHidden(false);
       last = y;
     };
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const el = panel.current;
@@ -57,13 +65,16 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
     }
   }, [open, lenis]);
 
+  const darkChrome = open || overHero;
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[80] border-b border-ink/10 bg-paper/85 backdrop-blur-xl transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden && !open ? "-translate-y-full" : ""}`}
+        style={darkChrome ? ({ "--bg": "var(--color-ink)", "--fg": "var(--color-paper)", "--accent": "var(--color-paper)" } as React.CSSProperties) : undefined}
+        className={`fixed inset-x-0 top-0 z-[80] transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${darkChrome ? "border-b border-transparent bg-transparent" : "border-b border-ink/10 bg-paper/85 backdrop-blur-xl"} ${hidden && !open ? "-translate-y-full" : ""}`}
       >
-        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-ink" />
-        <div className="wrap flex h-[var(--header-h)] items-center justify-between text-ink">
+        <div aria-hidden className={`absolute inset-x-0 top-0 h-[3px] transition-colors duration-500 ${darkChrome ? "bg-paper" : "bg-ink"}`} />
+        <div className={`wrap flex h-[var(--header-h)] items-center justify-between transition-colors duration-500 ${darkChrome ? "text-paper" : "text-ink"}`}>
           <Link href="/" aria-label="Jaslinda Agency — home" className="relative z-10 rounded-[10px] py-2 pr-2"><Logo /></Link>
           <div className="flex items-center gap-3">
             <Magnetic className="hidden md:inline-block">
@@ -78,7 +89,7 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
                 aria-expanded={open}
                 aria-controls="site-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="group grid h-12 w-12 place-items-center rounded-[10px] border border-ink/25 bg-paper-2/80 text-ink shadow-[0_10px_24px_-14px_rgba(10,10,10,.45)] backdrop-blur-md transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
+                className={`group grid h-12 w-12 place-items-center rounded-[10px] border backdrop-blur-md transition-colors duration-300 ${darkChrome ? "border-paper/40 bg-ink/30 text-paper hover:border-paper hover:bg-paper hover:text-ink" : "border-ink/25 bg-paper-2/80 text-ink shadow-[0_10px_24px_-14px_rgba(10,10,10,.45)] hover:border-ink hover:bg-ink hover:text-paper"}`}
               >
                 <span className="relative block h-3 w-5" aria-hidden>
                   <span className={`absolute left-0 h-[2px] w-full bg-current transition-all duration-500 ${open ? "top-1/2 rotate-45" : "top-0.5"}`} />
