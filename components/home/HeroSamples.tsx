@@ -390,7 +390,11 @@ function HeroBackdrop({ video }: { video: HeroVideo }) {
     return () => io.disconnect();
   }, [src, failed]);
 
-  const treatment = "hero-drift absolute inset-0 h-full w-full object-cover opacity-55 grayscale contrast-125 brightness-[0.82]";
+  // Purely atmospheric: low opacity + blur so any text frames inside the
+  // film dissolve into illegible texture behind the crisp hero copy
+  // (the giant JASLINDA belongs to the intro title screen only).
+  // hero-drift's scale(1.04→1.14) covers the blur bleed at the edges.
+  const treatment = "hero-drift absolute inset-0 h-full w-full object-cover opacity-30 blur-[5px] grayscale contrast-125 brightness-[0.65]";
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden bg-ink">
       {/* Poster is the first paint and the reduced-motion / data-saver /
@@ -419,10 +423,12 @@ function HeroBackdrop({ video }: { video: HeroVideo }) {
           onError={() => setFailed(true)}
         />
       )}
-      {/* Legibility: deep black at the foot where the offer sits, a
-          lighter veil at the top for the header, edges kept sharp. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/55" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-ink/40" />
+      {/* Legibility: a strong black veil overall, deepest at the foot
+          where the offer sits and at the left where the heading sits,
+          so the blurred film never competes with the hero copy. */}
+      <div className="absolute inset-0 bg-ink/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/80" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/35 to-ink/60" />
     </div>
   );
 }
