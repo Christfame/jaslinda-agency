@@ -20,7 +20,7 @@ export const LOGO_PATH = "/favicon.svg";
 export const FACTS = {
   departments: 10,
   services: 245,
-  clientProjects: 7,
+  clientProjects: 8,
   labelledSamples: 15,
 } as const;
 

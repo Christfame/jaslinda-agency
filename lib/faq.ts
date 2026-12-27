@@ -50,7 +50,7 @@ export const generalFaqs: FaqItem[] = [
   {
     question: "What is the difference between client work, concepts, demonstrations and samples on this site?",
     answer:
-      "They are labelled honestly and never mixed up. The portfolio shows 7 real client projects first, followed by 15 labelled pieces of other work: concept projects (self-initiated designs for imagined brands), demonstrations (working systems built to show how something functions) and sample work (examples of a craft, such as editing or formatting). Service pages also carry labelled samples showing the kind of output a service produces. Only the pieces marked “Client project” are work done for a real client; everything else is there to show capability, not to imply a client relationship.",
+      "They are labelled honestly and never mixed up. The portfolio shows 8 real client projects first, followed by 15 labelled pieces of other work: concept projects (self-initiated designs for imagined brands), demonstrations (working systems built to show how something functions) and sample work (examples of a craft, such as editing or formatting). Service pages also carry labelled samples showing the kind of output a service produces. Only the pieces marked “Client project” are work done for a real client; everything else is there to show capability, not to imply a client relationship.",
   },
   {
     question: "How much does it cost to work with Jaslinda Agency?",

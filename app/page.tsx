@@ -18,7 +18,7 @@ import { itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Websites, AI Automation, Video, Branding & SEO Studio",
-  description: "Jaslinda Agency is a creative technology studio with 10 departments and 245 services: websites, AI agents and automation, video, branding, marketing, e-commerce, publishing, virtual assistance and SEO. 7 real client projects shown first; samples labelled honestly.",
+  description: "Jaslinda Agency is a creative technology studio with 10 departments and 245 services: websites, AI agents and automation, video, branding, marketing, e-commerce, publishing, virtual assistance and SEO. 8 real client projects shown first; samples labelled honestly.",
   path: "/",
 });
 

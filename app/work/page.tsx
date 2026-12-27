@@ -8,7 +8,7 @@ import { itemListSchema, pageMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Portfolio — 7 Real Client Projects, Samples Labelled",
-  description: "Jaslinda Agency portfolio: 7 real client projects first, each with a case study and live-site link, then 15 concept projects, demonstrations and samples clearly labelled as not client work.",
+  description: "Jaslinda Agency portfolio: 8 real client projects first, each with a case study and live-site link, then 15 concept projects, demonstrations and samples clearly labelled as not client work.",
   path: "/work",
 });
 
@@ -20,7 +20,7 @@ export default function WorkPage() {
   return (
     <>
       <JsonLd data={[
-        webPageSchema({ path: "/work", name: "Jaslinda Agency portfolio", description: "7 real client projects first, then 15 labelled concepts, demonstrations and samples.", type: "CollectionPage" }),
+        webPageSchema({ path: "/work", name: "Jaslinda Agency portfolio", description: "8 real client projects first, then 15 labelled concepts, demonstrations and samples.", type: "CollectionPage" }),
         itemListSchema("Jaslinda Agency portfolio", projects.map((p) => ({ name: `${p.title} — ${p.type === "client" ? "client project" : `${p.type}, not client work`}`, path: `/work/${p.slug}`, description: p.summary }))),
       ]} />
       <section className="env-paper relative overflow-hidden pb-[8vh] pt-[calc(var(--header-h)+10vh)]">

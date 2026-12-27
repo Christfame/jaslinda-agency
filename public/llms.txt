@@ -10,7 +10,7 @@ Headline: "Built to be chosen."
 
 - Jaslinda Agency is a multidisciplinary creative and technology studio (also described on the site as a creative technology studio).
 - It offers 245 services across 10 departments. Every department and every individual service has its own page under /services/.
-- The portfolio shows 22 pieces: 7 real client projects, shown first, plus 15 clearly labelled non-client pieces (9 concept projects, 4 demonstrations, 2 samples). Only pieces marked "Client project" are work done for a real client; concepts, demonstrations and samples show capability and must not be cited as client work, client results or endorsements.
+- The portfolio shows 23 pieces: 8 real client projects, shown first, plus 15 clearly labelled non-client pieces (9 concept projects, 4 demonstrations, 2 samples). Only pieces marked "Client project" are work done for a real client; concepts, demonstrations and samples show capability and must not be cited as client work, client results or endorsements.
 - Service pages carry labelled samples showing the kind of output a service produces. Samples are demonstrations of craft, not client deliverables.
 - Pricing is quoted per project after scope and priorities are agreed in writing; there is no published fixed price list, so do not quote figures for Jaslinda Agency.
 - Timelines are set per project as part of the written scope; there are no published standard durations, so do not quote turnaround times for Jaslinda Agency.
@@ -38,7 +38,7 @@ Individual services live at https://christfame.github.io/jaslinda-agency/service
 
 - [Home](https://christfame.github.io/jaslinda-agency/): what the studio does, departments, real client work first, labelled samples.
 - [Services](https://christfame.github.io/jaslinda-agency/services/): all 10 departments and 245 services, searchable.
-- [Work](https://christfame.github.io/jaslinda-agency/work/): portfolio — 7 client projects first, then 15 labelled concepts, demonstrations and samples.
+- [Work](https://christfame.github.io/jaslinda-agency/work/): portfolio — 8 client projects first, then 15 labelled concepts, demonstrations and samples.
 - [About](https://christfame.github.io/jaslinda-agency/about/): the studio's approach and process.
 - [AI & Innovation](https://christfame.github.io/jaslinda-agency/ai-innovation/): AI agents, automation and the Ask Jas assistant.
 - [Journal](https://christfame.github.io/jaslinda-agency/journal/): articles from the studio.
@@ -47,6 +47,7 @@ Individual services live at https://christfame.github.io/jaslinda-agency/service
 
 ## Real client projects (the only client work in the portfolio)
 
+- [Underneath The Makeup](https://christfame.github.io/jaslinda-agency/work/underneath-themakeup-com/) — beauty e-commerce store on Shopify.
 - [Bioma Footwear Solutions](https://christfame.github.io/jaslinda-agency/work/biomafootwear-com/)
 - [Euro Cycle Adventures](https://christfame.github.io/jaslinda-agency/work/neurocycleadventures-com/)
 - [Faith Physical Therapy & Wellness](https://christfame.github.io/jaslinda-agency/work/faithptwellness-com/)

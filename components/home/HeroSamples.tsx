@@ -582,7 +582,7 @@ export function HeroSampleA({ projects, video }: SampleProps) {
               Jaslinda is a creative technology studio for service businesses. We design premium websites with a clear offer and an easy booking or enquiry path, then connect the automation behind them — replies, reminders and follow-up — so visitors understand what you do, trust what they see, and actually get in touch while you are busy doing the work.
             </p>
             <div className="mt-9"><Ctas dark /></div>
-            <p className="mono mt-9 text-paper/60">7 real client projects · samples labelled honestly</p>
+            <p className="mono mt-9 text-paper/60">8 real client projects · samples labelled honestly</p>
           </div>
           <div className="lg:col-span-6 lg:pl-4">
             <FilmFrame video={video} caption="Our welcome film — proof you can choose to watch." />
@@ -691,7 +691,7 @@ export function HeroSampleC({ projects, video }: SampleProps) {
           <div className="mt-14 border-t border-paper/15 pt-7 md:mt-16">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
               <p className="mono text-paper/65">Real client portfolio</p>
-              <p className="mono text-paper/50">7 client projects · concepts labelled separately</p>
+              <p className="mono text-paper/50">8 client projects · concepts labelled separately</p>
             </div>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
               {projects.map((project) => (

@@ -126,7 +126,7 @@ export default function ServicesPage() {
         items={[
           { question: "How many services does Jaslinda offer?", answer: "245 individual services across 10 departments, each with its own page explaining what it is, the problems it solves, what we deliver and relevant examples." },
           { question: "Can I hire Jaslinda for just one service?", answer: "Yes. Start with a single service, or combine departments when a problem spans design, content, marketing and automation — the team shares one brief either way.", href: "/contact", linkLabel: "Start a project" },
-          { question: "Where do I see examples?", answer: "7 real client projects lead the portfolio with live-site links. Concepts, demonstrations and samples are labelled separately as not client work, and many service pages include a finished sample deliverable.", href: "/work", linkLabel: "See real client work" },
+          { question: "Where do I see examples?", answer: "8 real client projects lead the portfolio with live-site links. Concepts, demonstrations and samples are labelled separately as not client work, and many service pages include a finished sample deliverable.", href: "/work", linkLabel: "See real client work" },
           { question: "Not sure which service fits?", answer: "Describe the outcome you need in a project enquiry, or ask Jas, the assistant on this site. We will point you to the right department before any commitment.", href: "/contact", linkLabel: "Ask about a project" },
         ]}
       />

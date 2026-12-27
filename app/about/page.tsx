@@ -184,7 +184,7 @@ export default function AboutPage() {
         items={[
           { question: "What is Jaslinda Agency?", answer: "A creative technology studio organised into 10 departments — web, AI and automation, video, branding, marketing, e-commerce, publishing, travel and hospitality, virtual assistance, and SEO — sharing one brief and one design standard." },
           { question: "Why one studio instead of separate freelancers?", answer: "Digital problems rarely respect department boundaries. A slow-selling product may need better photography, clearer copy, a faster page and an email flow; one coordinated team can see and fix the whole picture." },
-          { question: "Is the portfolio real client work?", answer: "7 real client projects are shown first and labelled as client work with links to live sites. 15 concepts, demonstrations and samples are kept separate and labelled as not client work.", href: "/work", linkLabel: "See the portfolio" },
+          { question: "Is the portfolio real client work?", answer: "8 real client projects are shown first and labelled as client work with links to live sites. 15 concepts, demonstrations and samples are kept separate and labelled as not client work.", href: "/work", linkLabel: "See the portfolio" },
           { question: "How do projects run?", answer: "Discover, strategize, create, develop, refine, deliver — with scope agreed in writing and review points at each stage.", href: "/contact", linkLabel: "Start a project" },
         ]}
       />

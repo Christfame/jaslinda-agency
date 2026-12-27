@@ -22,7 +22,7 @@ export default function NotFound() {
         </h1>
         <div aria-hidden className="mt-10 h-[3px] max-w-xl bg-ink" />
         <p className="lede mt-8 max-w-2xl text-ink/75">
-          The link may be old or mistyped. Explore 245 services across 10 departments, see 7 real client
+          The link may be old or mistyped. Explore 245 services across 10 departments, see 8 real client
           projects with samples labelled honestly, or tell us what you need.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
