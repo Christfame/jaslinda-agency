@@ -13,7 +13,7 @@ binding = "AI"
 
 [vars]
 # Only these sites may use the assistant (comma-separated, no trailing slash).
-ALLOWED_ORIGINS = "https://christfame.github.io,http://localhost:3000,http://127.0.0.1:3000"
+ALLOWED_ORIGINS = "https://jaslinda-agency.pages.dev,https://christfame.github.io,http://localhost:3000,http://127.0.0.1:3000"
 # Optional model override; worker falls back through its built-in list.
 # JAS_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 
