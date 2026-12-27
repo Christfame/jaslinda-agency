@@ -43,7 +43,7 @@ L.push("", "## Contact details (only what is published — never invent others)"
   `Hours: ${c.hours || "(not published)"}`,
   c.responseNote || "");
 L.push("", "## Pages",
-  "/ home · /services all departments · /work portfolio (real client work first) · /about · /team · /journal · /ai-innovation AI demos · /contact project form");
+  "/ home · /services all departments · /work portfolio (real client work first) · /about · /team · /journal · /ai-innovation AI demos · /contact project form · /missed-call-texts-for-heating-companies offer page: missed-call text-back for heating companies (customer gets a text in seconds, owner alerted who to call first; examples on that page are made up, calculator is an estimate; free to try 14 days once texts are switched on)");
 L.push("", `## Departments (${depts.length}) — flagship proof is website design; other departments are capabilities, some shown through labelled samples`);
 for (const d of depts) L.push(`- ${d.name} [/services/${d.slug}] (${d.services.length} services): ${d.tagline}`);
 L.push("", `## Real client portfolio (${clients.length} client projects, all website design — the agency's proven work)`);

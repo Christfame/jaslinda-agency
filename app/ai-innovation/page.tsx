@@ -261,6 +261,24 @@ export default function AIPage() {
           </ul>
         </div>
       </section>
+      {/* Offer page — missed-call texts for heating companies */}
+      <section className="bg-paper py-[10vh] text-ink">
+        <div className="wrap grid grid-cols-12 gap-x-6 gap-y-8">
+          <div className="col-span-12 lg:col-span-7">
+            <p className="eyebrow">For heating companies</p>
+            <h2 className="display mt-5 text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.02]">
+              You missed the call. <span className="accent-word">Not the job.</span>
+            </h2>
+            <p className="mt-6 max-w-2xl leading-relaxed text-stone">
+              When a heating company can&apos;t pick up, the customer gets a text back in seconds and the owner gets an
+              alert telling them who to call first. See the examples and work out what missed calls are costing you.
+            </p>
+            <Link href="/missed-call-texts-for-heating-companies" className="btn btn-ghost mt-8">
+              Missed-call texts for heating companies <span className="arrow">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
       <FinalCTA headline="Curious what AI could take off your plate? Let's map it together." button="Book a discovery chat" />
     </>
   );

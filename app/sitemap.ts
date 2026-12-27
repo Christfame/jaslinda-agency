@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/work", priority: 0.9, changeFrequency: "weekly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/ai-innovation", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/missed-call-texts-for-heating-companies", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
     { path: "/journal", priority: 0.7, changeFrequency: "weekly" },
     { path: "/team", priority: 0.6, changeFrequency: "monthly" },
