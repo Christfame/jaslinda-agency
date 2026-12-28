@@ -273,7 +273,7 @@ export default function AIPage() {
               When a heating company can&apos;t pick up, the customer gets a text back in seconds and the owner gets an
               alert telling them who to call first. See the examples and work out what missed calls are costing you.
             </p>
-            <Link href="/missed-call-texts-for-heating-companies" className="btn btn-ghost mt-8">
+            <Link href="/heating" className="btn btn-ghost mt-8">
               Missed-call texts for heating companies <span className="arrow">→</span>
             </Link>
           </div>
