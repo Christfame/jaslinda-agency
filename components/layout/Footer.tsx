@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NAV } from "@/lib/nav";
 import type { Department, SiteSettings } from "@/lib/types";
+import SiteLink from "@/components/ui/SiteLink";
 import Newsletter from "./Newsletter";
 import { IS_STATIC } from "@/lib/base";
 
@@ -25,7 +26,7 @@ export default function Footer({ site, departments }: { site: SiteSettings; depa
         </div>
         <nav className="col-span-6 md:col-span-4 lg:col-span-2" aria-label="Footer">
           <p className="mono mb-5 text-paper/50">Navigate</p>
-          <ul className="space-y-2.5">{NAV.map((n) => <li key={n.href}><Link className="ulink text-paper/85 transition-colors hover:text-paper-2" href={n.href}>{n.label}</Link></li>)}</ul>
+          <ul className="space-y-2.5">{NAV.map((n) => <li key={n.href}><SiteLink className="ulink text-paper/85 transition-colors hover:text-paper-2" href={n.href}>{n.label}</SiteLink></li>)}</ul>
         </nav>
         <div className="col-span-6 md:col-span-4 lg:col-span-3">
           <p className="mono mb-5 text-paper/50">Departments</p>

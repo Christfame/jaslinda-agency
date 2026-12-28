@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/nav";
+import SiteLink from "@/components/ui/SiteLink";
 import Logo from "./Logo";
 import Magnetic from "@/components/motion/Magnetic";
 import { useMotion } from "@/components/motion/MotionProvider";
@@ -119,7 +120,7 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
                 return (
                   <li key={item.href} className="overflow-hidden border-b border-paper/10">
                     <div data-mi>
-                      <Link
+                      <SiteLink
                         href={item.href}
                         onMouseEnter={() => setHovered(i)}
                         onFocus={() => setHovered(i)}
@@ -135,7 +136,7 @@ export default function Header({ departments, socials, email, phone, whatsapp }:
                             Current
                           </span>
                         )}
-                      </Link>
+                      </SiteLink>
                     </div>
                   </li>
                 );

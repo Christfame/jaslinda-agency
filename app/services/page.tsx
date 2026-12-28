@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DeptMedia from "@/components/ui/DeptMedia";
 import ServiceSearch from "@/components/ui/ServiceSearch";
+import HeatingOffer from "@/components/home/HeatingOffer";
 import FinalCTA from "@/components/ui/FinalCTA";
 import { getDepartments } from "@/lib/content";
 import Breadcrumbs from "@/components/seo/Breadcrumbs";
@@ -86,6 +87,9 @@ export default function ServicesPage() {
           })}
         </ul>
       </section>
+
+      {/* Missed-call texts for heating companies */}
+      <HeatingOffer className="bg-sand" />
 
       {/* Every service A–Z — paper-2 band; each result labelled with its
           department so same-named services stay unambiguous. */}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DeptMedia from "@/components/ui/DeptMedia";
 import ProjectCard from "@/components/ui/ProjectCard";
+import HeatingOffer from "@/components/home/HeatingOffer";
 import FinalCTA from "@/components/ui/FinalCTA";
 import Magnetic from "@/components/motion/Magnetic";
 import { getCategories, getDepartment, getDepartments, projectsFor } from "@/lib/content";
@@ -152,6 +153,8 @@ export default async function DepartmentPage({ params }: { params: Promise<{ dep
           </div>
         </section>
       )}
+
+      {d.slug === "ai-automation" && <HeatingOffer />}
 
       {/* All services — paper band, white list panel */}
       <section id="all-services" className="scroll-mt-24 bg-paper py-[10vh] text-ink">

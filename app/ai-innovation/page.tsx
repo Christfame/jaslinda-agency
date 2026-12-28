@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteLink from "@/components/ui/SiteLink";
 import Orb from "@/components/ui/Orb";
 import ChatDemo from "@/components/demos/ChatDemo";
 import WorkflowDemo from "@/components/demos/WorkflowDemo";
@@ -273,9 +274,9 @@ export default function AIPage() {
               When a heating company can&apos;t pick up, the customer gets a text back in seconds and the owner gets an
               alert telling them who to call first. See the examples and work out what missed calls are costing you.
             </p>
-            <Link href="/heating" className="btn btn-ghost mt-8">
+            <SiteLink href="/heating/" className="btn btn-ghost mt-8">
               Missed-call texts for heating companies <span className="arrow">→</span>
-            </Link>
+            </SiteLink>
           </div>
         </div>
       </section>

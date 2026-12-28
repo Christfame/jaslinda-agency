@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HomepageHero, type HeroProject } from "@/components/home/HeroSamples";
 import DepartmentTour from "@/components/home/DepartmentTour";
 import HorizontalWork from "@/components/home/HorizontalWork";
+import HeatingOffer from "@/components/home/HeatingOffer";
 import Approach from "@/components/home/Approach";
 import BuildYours from "@/components/home/BuildYours";
 import { asset } from "@/lib/base";
@@ -181,6 +182,9 @@ export default function Home() {
           }))}
         />
       </section>
+
+      {/* Missed-call texts for heating companies */}
+      <HeatingOffer />
 
       {/* Featured projects — black */}
       <section className="env-ink ruled relative overflow-hidden section-pad">
